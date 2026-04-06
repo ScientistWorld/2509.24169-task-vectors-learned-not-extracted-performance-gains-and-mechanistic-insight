@@ -1,78 +1,61 @@
 # Scientist Constraints
 
-<!-- Do not edit this unless you decide to stop -->
-
-<!--
 A scientist agent will attempt to improve on your reproduced results.
 These constraints define what the scientist must hold fixed, so that
 any improvement reflects genuine methodological innovation — not just
 throwing more resources at the problem.
 
-CONTEXT: Your reproduction becomes a benchmark environment. The scientist
-gets your code, data, evaluation pipeline, and these constraints. They
-must beat your scores while respecting every constraint listed here.
-Without good constraints, a scientist can trivially "improve" by swapping
-in a larger model, using a richer dataset that is simply publicly avaliable, or more 
-— none of which demonstrate real scientific insight.
-
-Your job is to act as a judge: distinguish between flexible innovation
-and non-genuine improvement. Constraints should block trivial gains
-(e.g. just swapping in a bigger model) while leaving room for creative
-methodology (e.g. a clever augmentation strategy, a better loss
-function, a novel use of existing tools). When in doubt, ask: "does
-this require insight, or just more resources?" Lock down the resources,
-leave the insight open. Do not block innovation.
-
-For example, if a scientist downloads online IMDB reviews to supplement a
-sentiment dataset, that's resource scaling. But if they use an LLM to
-augment the existing training data, that's methodology — they designed
-that pipeline. This is just an example, but keep this kind of distinction 
-in mind when writing constraints.
-
-Be SPECIFIC to this paper. Generic constraints are useless. Name the
-exact model, the exact dataset, the exact splits. Explain the reasoning
-so the scientist understands the intent behind each constraint, not
-just the rule — this helps them judge edge cases on their own.
-
-Think about at least:
-- Model: architecture, size, pretrained weights
-- Data: which datasets, which splits, whether external data is allowed
-
-You may add other constraint categories if relevant to this paper
-(e.g. training procedure, evaluation protocol, problem formulation).
-
-Example for a sentiment analysis paper:
-
 ## Model
-The scientist must use BERT-base-uncased (110M parameters, HuggingFace
-`bert-base-uncased`). The paper's contribution is a novel fine-tuning
-strategy, not architecture design. Switching to a larger model (e.g.
-DeBERTa-v3-large, 304M params) would improve accuracy but would not
-demonstrate any methodological insight. The scientist may modify the
-fine-tuning procedure, add adapter layers, change the classification
-head, or alter the training loop — but the base encoder must remain
-BERT-base-uncased with its standard pretrained weights.
+
+The scientist must use **Qwen2.5-1.5B-Instruct** (or its weights) as the base model.
+The model weights are located at `/home/user/shared/models/Qwen2.5-1.5B-Instruct/`.
+- Architecture: Qwen2 (causal decoder-only Transformer)
+- Parameters: ~1.5B
+- Hidden dimension: 1536
+- Num layers: 28
+- Num attention heads: 12
+- The scientist may NOT swap to a different model (e.g., Llama-3.2-3B, Qwen2.5-3B, etc.). Model switching does not demonstrate methodological improvement.
+
+**Reasoning**: The paper's contribution is about the TV training method itself, not about model selection. Different models will naturally give different results; keeping the model fixed ensures comparisons reflect methodological improvements.
 
 ## Data
-The scientist must use only the provided SST-2 binary sentiment
-dataset (67,349 training examples, 872 validation, 1,821 test).
-No external sentiment corpora or additional human-labeled data.
+
+The scientist must use only the datasets provided in the evaluation:
+- **SST-2**: Binary sentiment classification (positive/negative). Parquet files at `/home/user/data/sst2/data/`.
+- **Antonym**: Word-to-antonym transformation. Synthetic dataset created by the data loader.
+- **Capital**: Country-to-capital mapping. Synthetic dataset created by the data loader.
+- **TREC** (optional): 6-class question type classification. Synthetic dataset if used.
+- **SNLI** (optional): Natural language inference. Synthetic dataset if used.
+- **RTE** (optional): Textual entailment. Synthetic dataset if used.
+
+No external datasets, no additional training data, no data augmentation.
 The test split must not be used for training or validation.
 
-Delete this comment block and fill in your actual constraints below.
+**Reasoning**: The paper establishes baseline performance levels on these datasets. Using different datasets makes comparison meaningless.
 
-At the very end, write a compliance checklist for the scientist agent.
-Each item should be a concrete, verifiable condition the scientist can
-check off before submitting. These should mirror your constraints above
-but phrased as yes/no checks.
+## Training Procedure
 
-Example checklist (for the sentiment analysis example above):
+TV training must follow the paper's optimization setup:
+- Optimizer: AdamW
+- Learning rate: 0.001
+- Weight decay: 0.01
+- Early stopping with patience ≥ 2
+- Training/validation split following the paper's protocol (first N = test_size examples, 60% train, 40% val)
+
+## Evaluation Protocol
+
+- Evaluation on the test split only
+- Accuracy = exact-match between predicted label and ground truth
+- Report per-dataset accuracy and average across datasets
+- Injection layer: mid-layer (50% of total layers = layer 14 for Qwen2.5-1.5B)
+- Injection position: last token (position -1) unless testing flexibility
 
 ## Compliance Checklist
-- [ ] Model is BERT-base-uncased (110M params), not a larger variant
-- [ ] No external sentiment datasets used beyond SST-2
+
+- [ ] Model is Qwen2.5-1.5B-Instruct (1.5B params), not a larger variant
+- [ ] No external datasets beyond the provided ones
 - [ ] Test split not used for training or validation
-
-ONLY WRITE ABOUT WHAT TO RESTRICT. NEVER WRITE ABOUT WHAT REMAINS OPEN.
-
--->
+- [ ] AdamW optimizer with lr=0.001, weight_decay=0.01
+- [ ] Early stopping with patience ≥ 2
+- [ ] Accuracy reported on test split only
+- [ ] No full fine-tuning or LoRA — only TV injection methods

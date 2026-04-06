@@ -1,30 +1,28 @@
 # Reproduction Milestones
 
-**Current: none**
-
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
+**Current: method_runs**
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-04-06] - method_runs
+- Implemented Learned Task Vector (LTV) training following the paper's method
+- LTV is trained via AdamW optimization to minimize negative log-likelihood of correct labels
+- Implemented injection mechanism using PyTorch forward hooks
+- Implemented data loaders for SST-2 (parquet), Antonym, Capital (synthetic), TREC/SNLI/RTE (synthetic)
+- Implemented zero-shot baseline evaluation
+- Environment: Qwen2.5-1.5B-Instruct model available in shared/models
+- SST-2 parquet files downloaded to /home/user/data/sst2/
+- All code files created: method/ltv.py, method/baselines.py, method/train_ltv.py, data/loaders.py, eval/evaluate.py
+- Key scripts: run.sh, method.sh, baseline.sh, evaluate.sh, reproduce.sh, download.sh
+
+### [2026-04-06] - none
+- Read the paper thoroughly
+- Identified core contribution: LTV training via gradient descent for task vector injection
+- Identified datasets, evaluation metrics, and experimental setup
+- Set up environment (container.def, setup.sh)
+- Created briefing files (problem.md, evaluation.md, method.md, overview.md)
+- Created scoring/reference.json with paper's reported numbers
 
 ## Stop Justification
 
 <!-- Do not edit this unless you decide to stop -->
-
-<!-- Write a brief explanation of WHY you are stopping at this milestone.
-     What blocked you to reach the next milestone and you decided to stop?
-     This is NOT a progress summary — the Progress Log above covers that.
-     Example: "Stopping at core_claim because the full dataset requires
-     proprietary access. Core claim validated on the public subset." -->
-
-<!-- ALWAYS fill in this section when you wrap up. NEVER remove this section. -->

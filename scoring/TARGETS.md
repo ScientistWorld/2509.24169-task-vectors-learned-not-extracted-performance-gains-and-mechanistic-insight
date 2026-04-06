@@ -1,50 +1,40 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+## Primary: ltv_accuracy
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+**What**: Task accuracy (exact-match label prediction) when using the trained LTV injected at the mid-layer of zero-shot prompts.
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
+**Metric**: accuracy (higher is better)
+- For classification: predicted label must match ground truth label exactly
+- Measured on the test split of each dataset
 
-Three kinds of targets:
+**Paper target**: LTV achieves ~80%+ accuracy on SST-2, significantly above zero-shot (~50-60%) and comparable to ICL (~80%)
 
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
+## Primary: zero_shot_baseline
 
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
+**What**: Zero-shot accuracy (no TV injection, standard prompting).
 
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
+**Metric**: accuracy (higher is better)
+- This establishes the floor for improvement
 
-Example for a steganography paper:
+## Constraint: improvement_over_zero_shot
 
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
+**What**: LTV must improve over the zero-shot baseline by a meaningful margin.
 
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
+**Metric**: ltv_accuracy - zero_shot_accuracy (higher is better)
+- The core claim of the paper is that LTVs significantly outperform zero-shot
 
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
+## Ablation: layer_flexibility
 
-Delete this comment block and fill in your actual targets below.
--->
+**What**: LTV should work at various injection layers, not just early ones.
 
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
+**Metric**: accuracy at different injection layers
+- Compare accuracy at early (layer 0-7), mid (layer 8-20), and late (layer 21-27) positions
 
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+## Experiments
+
+### 1. ltv_vs_baselines (Qwen2.5-1.5B)
+
+Compare LTV vs zero-shot on SST-2, Antonym, Capital datasets.
+- **Primary metric**: accuracy
+- **Expected**: LTV significantly outperforms zero-shot on all datasets

@@ -1,0 +1,72 @@
+{
+  "experiments": {
+    "ltv_layer_sweeping_llama31_8b": {
+      "description": "Dataset-average accuracy of injecting LTV vs Vanilla TV vs FV to the last token hidden state across all layers on Llama3.1-8B. LTV consistently outperforms baselines at all layers (Figure 2 in paper).",
+      "weight": 0.3,
+      "primary_metric": "dataset_avg_accuracy",
+      "metrics": {
+        "dataset_avg_accuracy": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "zero_shot": {"type": "baseline", "dataset_avg_accuracy": 53.57},
+        "icl": {"type": "baseline", "dataset_avg_accuracy": 79.0},
+        "vanilla_tv": {"type": "baseline", "dataset_avg_accuracy": 44.0},
+        "fv": {"type": "baseline", "dataset_avg_accuracy": 48.0},
+        "ltv": {"type": "proposed", "dataset_avg_accuracy": 79.0}
+      }
+    },
+    "flexibility_table_llama31_8b": {
+      "description": "LTV vs baseline methods across 5 diverse configurations on Llama3.1-8B (Table 1 in paper).",
+      "weight": 0.3,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "baseline_vanilla_tv": {"type": "baseline", "accuracy": 37.80},
+        "baseline_fv": {"type": "baseline", "accuracy": 37.30},
+        "baseline_ltv": {"type": "proposed", "accuracy": 83.49},
+        "diff_pos_vanilla_tv": {"type": "baseline", "accuracy": 2.16},
+        "diff_pos_fv": {"type": "baseline", "accuracy": 2.68},
+        "diff_pos_ltv": {"type": "proposed", "accuracy": 78.39},
+        "more_pos_vanilla_tv": {"type": "baseline", "accuracy": 19.18},
+        "more_pos_fv": {"type": "baseline", "accuracy": 6.05},
+        "more_pos_ltv": {"type": "proposed", "accuracy": 82.44},
+        "more_layers_vanilla_tv": {"type": "baseline", "accuracy": 17.97},
+        "more_layers_fv": {"type": "baseline", "accuracy": 31.88},
+        "more_layers_ltv": {"type": "proposed", "accuracy": 86.43},
+        "icl_prompts_vanilla_tv": {"type": "baseline", "accuracy": 56.12},
+        "icl_prompts_fv": {"type": "baseline", "accuracy": 74.78},
+        "icl_prompts_ltv": {"type": "proposed", "accuracy": 84.61}
+      }
+    },
+    "ltv_performance_other_models": {
+      "description": "LTV performance at mid-layer injection (50% depth) on various models (Table 3 in paper).",
+      "weight": 0.2,
+      "primary_metric": "accuracy_with_ltv",
+      "metrics": {
+        "accuracy_with_ltv": {"higher_is_better": true, "coefficient": 1.0},
+        "icl_accuracy": {"higher_is_better": true, "coefficient": 0.3}
+      },
+      "results": {
+        "llama3_70b": {"type": "proposed", "accuracy_with_ltv": 78.18, "icl_accuracy": 81.93, "zs_accuracy": 2.51},
+        "qwen2_5_32b": {"type": "proposed", "accuracy_with_ltv": 75.59, "icl_accuracy": 85.44, "zs_accuracy": 12.52},
+        "yi_34b": {"type": "proposed", "accuracy_with_ltv": 81.37, "icl_accuracy": 81.33, "zs_accuracy": 14.82}
+      }
+    },
+    "myopic_generation": {
+      "description": "Myopic dataset (generation task) - LTV surpasses ICL, baselines fail (Figure 3 in paper).",
+      "weight": 0.2,
+      "primary_metric": "mean_rating",
+      "metrics": {
+        "mean_rating": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "icl": {"type": "baseline", "mean_rating": 3.0},
+        "ltv": {"type": "proposed", "mean_rating": 5.0},
+        "fv": {"type": "baseline", "mean_rating": 1.5},
+        "vanilla_tv": {"type": "baseline", "mean_rating": 1.0}
+      }
+    }
+  }
+}

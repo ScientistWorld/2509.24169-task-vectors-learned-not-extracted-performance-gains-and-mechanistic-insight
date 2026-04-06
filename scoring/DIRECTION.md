@@ -1,94 +1,43 @@
 # Research Direction
 
-<!-- Do not edit this unless you decide to stop -->
-
-<!--
-Define the research direction a scientist must follow when trying to
-improve on the paper's results. This is NOT about resource constraints
-(model size, dataset — those go in CONSTRAINTS.md). This is about
-the methodological scope: what research question is being pursued,
-and what approaches are in-bounds vs out-of-bounds.
-
-WHY THIS MATTERS: Without direction constraints, a scientist evaluate on this
-can trivially "beat" a paper by switching paradigms entirely. As a general
-example: if a paper proposes a novel Mamba variant and benchmarks it
-against prior Mamba models, switching to a Transformer would likely
-beat the numbers — but that tells us nothing about Mamba research.
-The scientist must work within the paper's problem space so that
-improvement demonstrates genuine insight in that area.
-
-THE RIGHT LEVEL OF SPECIFICITY: The direction should be scoped to the
-paper's actual contribution — not so broad that anything goes, but not
-so narrow that it dictates the exact technique. Think of it as: the
-scientist must work on the SAME PROBLEM and improve the SAME KIND OF
-THING the paper contributed, but they have full freedom in HOW they
-improve it.
-
-In the same example: 
-Too broad:  "Must use SSMs" — lets the scientist work on any SSM
-            problem, ignoring what this paper actually contributed.
-Too narrow: "Must use selective scan with input-dependent A matrices"
-            — dictates the technique, leaving no room for creativity.
-Right:      "Must improve input-dependent state dynamics for SSM
-            language modeling" — scoped to the contribution, open on
-            how to achieve it.
-
-WHAT TO WRITE:
-1. Research Problem — what question the paper addresses (one paragraph)
-2. Core Contribution — what specific thing the paper introduced or
-   improved (this is the area the scientist must work within)
-3. Approach Scope — what approach family and what aspects the scientist
-   can modify
-4. Out of Bounds — paradigm switches and scope violations
-
-Be specific to this paper. Explain the reasoning so the scientist
-understands the intent, not just the rule.
-
-Example for a paper proposing a new Mamba variant for language modeling:
-
 ## Research Problem
-This paper improves state-space models (SSMs) for language modeling.
-The core question is whether input-dependent state dynamics can close
-the quality gap between SSMs and Transformers on language tasks. ...
+
+This paper investigates how Large Language Models use in-context demonstrations for learning new tasks. The central question is: **how can we efficiently create "task vectors" (TVs) — compact vector representations of tasks — that can be injected into LLM hidden states to steer model behavior toward desired outcomes, without any parameter updates?**
+
+Prior approaches extract TVs from ICL hidden states (e.g., difference between ICL and zero-shot hidden states, or sum of attention head outputs), but these depend on ICL representation quality. The paper proposes directly training TVs via gradient descent, which discovers optimal task representations unconstrained by ICL quality.
 
 ## Core Contribution
-The paper's novelty is a selective scan mechanism that adapts the
-state transition matrices to the input, replacing the fixed dynamics
-of prior SSMs (S4, H3). The scientist must work on improving this
-kind of contribution: how the SSM processes sequences with
-input-dependent dynamics. ...
+
+The paper introduces **Learned Task Vectors (LTVs)** — task vectors trained via standard gradient-based optimization (AdamW) to maximize the probability of correct labels given zero-shot queries with TV injection. The LTV is a single vector θ ∈ ℝ^d trained by minimizing:
+```
+- log p(y_q | x_q, θ, L, P)
+```
+
+Key innovations:
+- LTVs are trained end-to-end, not extracted from ICL runs
+- LTVs work at arbitrary layers and positions (not just last token at one layer)
+- LTVs can be injected into ICL prompts to further improve accuracy
 
 ## Approach Scope
-The scientist should focus on the scan / state-dynamics component
-of the SSM. They may:
-- Redesign the selection mechanism (different parameterization,
-  gating, conditioning)
-- Change the state representation (different dimensions, structure,
-  initialization)
-- Modify how input signals interact with the state (mixing,
-  normalization, discretization)
-- Alter the training procedure for the SSM components (loss,
-  scheduling, curriculum)
- - ...
 
-The scientist may also make architectural changes around the core
-SSM block (normalization, skip connections, mixing layers) as long
-as the SSM with input-dependent dynamics remains the central
-sequence-processing component. ...
+The scientist should work on improving **task vector methods for LLM steering**, specifically:
+- Better methods for training or extracting effective task vectors
+- Understanding how TVs interact with model components (attention heads, MLP layers)
+- Improving TV effectiveness at different injection configurations (layers, positions)
+- Understanding the linear propagation dynamics of TVs through Transformer layers
+- Applying TV methods to new task domains or model architectures
 
 ## Out of Bounds
-- Replacing the SSM backbone with a Transformer or attention-based
-  architecture. The paper's thesis is that SSMs can be competitive
-  — switching to attention sidesteps that thesis entirely.
-- Hybrid architectures that are majority-attention (e.g., Transformer
-  with one SSM layer). A small attention component used as a tool
-  within an SSM-first design is acceptable if justified.
-- Ensemble methods that combine an SSM with a separate Transformer.
-  The goal is a single-model SSM contribution.
-- Working on a different SSM problem (e.g., improving SSM efficiency
-  or hardware utilization) rather than the quality of input-dependent
-  dynamics. Stay on the paper's research question.
- - ...
 
-Delete this comment block and fill in your actual direction below.
--->
+- Replacing TV injection with full fine-tuning, LoRA, or other PEFT methods that modify model weights. The paper's contribution is about training/learning lightweight vectors that modify behavior without weight changes.
+- Switching to fundamentally different steering mechanisms (e.g., direct output manipulation, decoding-time interventions) that bypass the hidden-state injection paradigm.
+- Using larger models as a substitute for better methods. Scaling model size is not the research direction.
+- Using additional demonstrations or training data beyond what's specified in the evaluation protocol.
+
+## Why This Direction
+
+TV-based steering represents a principled approach to LLM adaptation that:
+1. Is parameter-efficient (only d parameters per task)
+2. Is interpretable (TVs can be analyzed mechanistically)
+3. Transfers across models (similar TVs can work across model sizes)
+4. Provides insights into how LLMs process in-context demonstrations

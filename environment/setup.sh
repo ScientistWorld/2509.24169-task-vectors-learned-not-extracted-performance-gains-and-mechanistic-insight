@@ -1,19 +1,33 @@
 #!/bin/bash
-# Install Python packages into the container overlay.
-#
-# This script is run by the system on the login node (which has internet)
-# inside the container with a persistent overlay. Changes persist across
-# job submissions without rebuilding the container.
-#
-# Put ALL pip installs here, NOT in container.def.
-# Only use container.def for the base Docker image and apt-get packages.
-#
-# IMPORTANT: Install into the SYSTEM Python, not a virtual environment.
-# The overlay may be recreated on container rebuilds — a venv inside
-# it will be lost and all subsequent jobs will fail.
-# Use: uv pip install --system <packages>
-# Do NOT create a venv (python -m venv, virtualenv, etc.).
-
 set -e
 
-# uv pip install --system <packages>
+# Install Python packages for LTV (Task Vector) reproduction
+# Note: Compute nodes have no internet, so packages must be pre-installed
+# The workspace includes pytorch_lib with all needed packages
+
+# If running on a node with internet, also install transformers datasets
+# This ensures the container can be used in different environments
+
+# Install PyTorch (CUDA 12.1)
+UV_CACHE_DIR=/home/user/.uvcache uv pip install --system \
+    torch \
+    torchvision \
+    torchaudio \
+    --index-url https://download.pytorch.org/whl/cu121
+
+# Install other packages
+UV_CACHE_DIR=/home/user/.uvcache uv pip install --system \
+    transformers \
+    datasets \
+    huggingface_hub \
+    accelerate \
+    numpy \
+    tqdm \
+    pandas \
+    scipy \
+    safetensors \
+    peft \
+    huggingface_hub
+
+# Increase CSV field limit for transformers compatibility
+echo 'import sys, csv; csv.field_size_limit(sys.maxsize)' > /home/user/pytorch_lib/sitecustomize.py
