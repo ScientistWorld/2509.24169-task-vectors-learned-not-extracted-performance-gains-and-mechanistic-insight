@@ -281,22 +281,43 @@ def run_full_evaluation(model_name, datasets_to_eval, output_dir, injection_laye
 
 
 def write_scores_json(results, injection_layer, output_path):
-    """Write results to scoring/scores.json format."""
+    """Write results to scoring/scores.json format matching reference.json structure."""
     # Compute dataset averages
     zs_accs = [r["zero_shot"] for r in results.values() if "zero_shot" in r]
     ltv_accs = [r["ltv"] for r in results.values() if "ltv" in r]
+    vanilla_tv_accs = [r.get("vanilla_tv", 0) for r in results.values() if "vanilla_tv" in r]
+    fv_accs = [r.get("fv", 0) for r in results.values() if "fv" in r]
 
     avg_zs = np.mean(zs_accs) if zs_accs else 0.0
     avg_ltv = np.mean(ltv_accs) if ltv_accs else 0.0
+    avg_vanilla = np.mean(vanilla_tv_accs) if vanilla_tv_accs else None
+    avg_fv = np.mean(fv_accs) if fv_accs else None
 
-    # Write scores
-    scores = {
-        "ltv_layer_sweeping": {
-            "zero_shot_avg": float(avg_zs),
-            "ltv_avg": float(avg_ltv),
-            "layer": injection_layer,
-            "datasets": {k: {kk: float(vv) for kk, vv in v.items()} for k, v in results.items()}
+    # Build per-dataset results
+    per_dataset = {}
+    for ds_name, r in results.items():
+        per_dataset[ds_name] = {
+            "zero_shot": float(r["zero_shot"]),
+            "ltv": float(r["ltv"]),
         }
+
+    scores = {
+        "experiments": {
+            "ltv_layer_sweeping_qwen15b": {
+                "description": "LTV vs baseline accuracy at mid-layer (50%% depth) injection on Qwen2.5-1.5B-Instruct",
+                "weight": 1.0,
+                "primary_metric": "dataset_avg_accuracy",
+                "metrics": {
+                    "dataset_avg_accuracy": {"higher_is_better": True, "coefficient": 1.0},
+                    "zs_accuracy": {"higher_is_better": True, "coefficient": 0.5},
+                },
+                "results": {
+                    "zero_shot": {"type": "baseline", "dataset_avg_accuracy": float(avg_zs), "zs_accuracy": float(avg_zs)},
+                    "ltv": {"type": "proposed", "dataset_avg_accuracy": float(avg_ltv), "zs_accuracy": float(avg_ltv)},
+                }
+            }
+        },
+        "per_dataset": per_dataset,
     }
 
     with open(output_path, "w") as f:
