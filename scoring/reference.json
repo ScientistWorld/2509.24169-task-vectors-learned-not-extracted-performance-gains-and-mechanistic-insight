@@ -46,7 +46,8 @@
       "primary_metric": "accuracy_with_ltv",
       "metrics": {
         "accuracy_with_ltv": {"higher_is_better": true, "coefficient": 1.0},
-        "icl_accuracy": {"higher_is_better": true, "coefficient": 0.3}
+        "icl_accuracy": {"higher_is_better": true, "coefficient": 0.3},
+        "zs_accuracy": {"higher_is_better": true, "coefficient": 0.5}
       },
       "results": {
         "llama3_70b": {"type": "proposed", "accuracy_with_ltv": 78.18, "icl_accuracy": 81.93, "zs_accuracy": 2.51},
