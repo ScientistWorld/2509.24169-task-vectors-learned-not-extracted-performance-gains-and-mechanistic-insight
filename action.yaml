@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Debug run: detailed _C state checking before torch import to understand why it fails on compute nodes despite _C.so existing."
+notes: "Using python-build-standalone Python 3.12.13 from /home/user/python312/ to match PyTorch cp312 ABI. Updated run.sh to invoke $PYTHON312 directly and set PYTHONHOME/LD_LIBRARY_PATH."
