@@ -4,6 +4,14 @@
 
 ## Progress Log
 
+### [2026-04-09] - method_runs
+- Fixed gradient issue in multi-token label loss computation (was using `.item()` which broke gradients)
+- Verified environment setup: PyTorch 2.5.1+cu121, transformers 5.5.0, datasets 4.8.4
+- Qwen2.5-1.5B-Instruct model confirmed available (28 layers, hidden_size=1536)
+- SST-2 (67349 train, val), Antonym (192), Capital (140) datasets available
+- Updated run.sh with offline HuggingFace mode for compute nodes
+- Submitted GPU job: training LTVs on SST-2, Antonym, Capital at mid-layer (14) injection
+
 ### [2026-04-06] - method_runs
 - Implemented Learned Task Vector (LTV) training following the paper's method
 - LTV is trained via AdamW optimization to minimize negative log-likelihood of correct labels
