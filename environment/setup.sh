@@ -9,3 +9,10 @@ set -e
 # Increase CSV field limit for transformers compatibility
 mkdir -p /home/user/pytorch_lib
 echo 'import sys, csv; csv.field_size_limit(sys.maxsize)' > /home/user/pytorch_lib/sitecustomize.py
+
+# Fix PyTorch C extension loading: remove conflicting _C directory
+# (a namespace package directory that blocks _C.so from loading)
+if [ -d "/home/user/pytorch_lib/torch/_C" ]; then
+    rm -rf /home/user/pytorch_lib/torch/_C
+    echo "Removed conflicting torch/_C directory"
+fi
