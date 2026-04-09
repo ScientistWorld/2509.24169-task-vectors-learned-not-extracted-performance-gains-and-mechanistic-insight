@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Train LTVs on Qwen2.5-1.5B-Instruct (SST-2, Antonym, Capital) at mid-layer injection (layer 14). Fixed gradient issue in multi-token loss. Evaluate LTV vs zero-shot accuracy."
+notes: "Use pytorch_fresh (clean PyTorch 5.3GB with _C/ removed). run_wrapper.py removes torch/_C from all paths before import. Train LTVs on SST-2, Antonym, Capital at layer 14."
