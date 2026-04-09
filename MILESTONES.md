@@ -5,8 +5,11 @@
 ## Progress Log
 
 ### [2026-04-09] - method_runs
-- **ROOT CAUSE FOUND**: TWO torch packages in PYTHONPATH: `pytorch_lib/torch/` (with working _C.so) AND `pypackages/torch/` (with broken _C directory stub). `pypackages/torch/_C` was found first in sys.path and blocked `_C.so` loading.
-- Fix: `rm -rf /home/user/pypackages/torch/_C` — added to both `setup.sh` and `run.sh`
+- **ROOT CAUSE**: pypackages/torch/_C directory blocked torch._C import
+- **FIX**: `python3 -S` disables site-packages entirely (pypackages never in sys.path)
+- Created run_wrapper.py: single Python process sets up sys.path, runs all tasks
+- Fixed: removed `theta.train()` and `theta.eval()` calls (Parameter has no such methods)
+- Fixed: evaluate.py main() handles args=None correctly
 - Full LTV training pipeline ready: SST-2, Antonym, Capital at mid-layer (14) injection
 
 ### [2026-04-09 early] - method_runs
