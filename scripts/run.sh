@@ -6,6 +6,12 @@ set -e
 
 cd /home/user
 
+# Safety: remove conflicting _C directory that blocks PyTorch C extension loading
+if [ -d "/home/user/pytorch_lib/torch/_C" ]; then
+    rm -rf /home/user/pytorch_lib/torch/_C
+    echo "Removed conflicting torch/_C directory"
+fi
+
 export PYTHONPATH="/home/user/pytorch_lib:$PYTHONPATH"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
@@ -52,15 +58,35 @@ python3 method/train_ltv.py \
     --model /home/user/shared/models/Qwen2.5-1.5B-Instruct \
     --dataset sst2 \
     --injection_layer 14 \
-    --epochs 3 \
+    --epochs 5 \
     --patience 2 \
     --output_dir /home/user/checkpoints \
     >> /home/user/logs/sst2_train.log 2>&1
 
+echo "=== TRAIN ANTONYM ===" | tee -a /home/user/logs/gpu.log
+python3 method/train_ltv.py \
+    --model /home/user/shared/models/Qwen2.5-1.5B-Instruct \
+    --dataset antonym \
+    --injection_layer 14 \
+    --epochs 5 \
+    --patience 2 \
+    --output_dir /home/user/checkpoints \
+    >> /home/user/logs/antonym_train.log 2>&1
+
+echo "=== TRAIN CAPITAL ===" | tee -a /home/user/logs/gpu.log
+python3 method/train_ltv.py \
+    --model /home/user/shared/models/Qwen2.5-1.5B-Instruct \
+    --dataset capital \
+    --injection_layer 14 \
+    --epochs 5 \
+    --patience 2 \
+    --output_dir /home/user/checkpoints \
+    >> /home/user/logs/capital_train.log 2>&1
+
 echo "=== EVALUATE ===" | tee -a /home/user/logs/gpu.log
 python3 eval/evaluate.py \
     --model /home/user/shared/models/Qwen2.5-1.5B-Instruct \
-    --datasets sst2 \
+    --datasets sst2,antonym,capital \
     --injection_layer 14 \
     --output_dir /home/user/scoring \
     --scores_output /home/user/scoring/scores.json \
