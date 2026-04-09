@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Fix: remove pytorch_fresh/torch/_C BEFORE torch import in run_wrapper.py. Previous job had it after path setup."
+notes: "Use pytorch_installed2 (uv pip installed, 5.3GB, _C/ removed). Train LTVs on SST-2, Antonym, Capital at layer 14."
