@@ -7,7 +7,6 @@ set -e
 # CRITICAL FIX: Remove torch/_C directories from ALL torch installations.
 # The _C/ directory is a namespace package stub that conflicts with _C.so,
 # causing ModuleNotFoundError: torch._C.
-# We must remove it from BOTH the host's workspace and the container overlay.
 for _torch_dir in \
     /home/user/pytorch_lib/torch \
     /home/user/pypackages/torch \
