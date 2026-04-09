@@ -1,92 +1,70 @@
 #!/bin/bash
-# Job script for LTV training and evaluation on Qwen2.5-1.5B-Instruct
+# Minimal diagnostic job - test GPU, model loading, dataset loading
+# Then run one training epoch
+
 set -e
 
 cd /home/user
 
-# Set up PYTHONPATH to use pre-installed packages
 export PYTHONPATH="/home/user/pytorch_lib:$PYTHONPATH"
-
-# Set HuggingFace offline mode (compute nodes have no internet)
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export HF_HOME=/home/user/hf_cache
 export TRANSFORMERS_CACHE=/home/user/hf_cache
 export HF_DATASETS_CACHE=/home/user/hf_cache/datasets
 
-# Use the Python that has torch installed
-PYTHON=/usr/bin/python3
+echo "=== GPU CHECK ===" | tee /home/user/logs/gpu.log
+python3 -c "
+import torch
+print(f'torch={torch.__version__}, cuda={torch.cuda.is_available()}')
+if torch.cuda.is_available():
+    print(f'GPU={torch.cuda.get_device_name(0)}')
+    print(f'GPU memory={torch.cuda.get_device_properties(0).total_memory / 1e9:.1f} GB')
+" >> /home/user/logs/gpu.log 2>&1
 
-echo "=== GPU check ==="
-$PYTHON -c "import torch; print(f'torch {torch.__version__}, CUDA={torch.cuda.is_available()}')" 2>&1 || echo "FAILED: torch import"
-nvidia-smi --query-gpu=name,memory.total,memory.free --format=csv,noheader 2>/dev/null || echo "No nvidia-smi"
+nvidia-smi >> /home/user/logs/gpu.log 2>&1 || true
 
-echo ""
-echo "=== Environment ==="
-$PYTHON -c "import sys; sys.path.insert(0,'/home/user/pytorch_lib'); import transformers; print(f'transformers {transformers.__version__}')" 2>&1 || echo "FAILED: transformers"
-$PYTHON -c "import sys; sys.path.insert(0,'/home/user/pytorch_lib'); import datasets; print(f'datasets {datasets.__version__}')" 2>&1 || echo "FAILED: datasets"
-
-echo ""
-echo "=== Loading datasets ==="
-$PYTHON -c "
-import sys
+echo "=== MODEL LOAD ===" | tee -a /home/user/logs/gpu.log
+python3 -c "
+import sys, torch
 sys.path.insert(0, '/home/user/pytorch_lib')
+from transformers import AutoModelForCausalLM, AutoTokenizer
+tok = AutoTokenizer.from_pretrained('/home/user/shared/models/Qwen2.5-1.5B-Instruct')
+model = AutoModelForCausalLM.from_pretrained(
+    '/home/user/shared/models/Qwen2.5-1.5B-Instruct',
+    torch_dtype=torch.bfloat16,
+    device_map='auto'
+)
+print(f'Model OK: {sum(p.numel() for p in model.parameters())/1e9:.2f}B params, {model.config.num_hidden_layers} layers')
+" >> /home/user/logs/gpu.log 2>&1
+
+echo "=== DATASET LOAD ===" | tee -a /home/user/logs/gpu.log
+python3 -c "
+import sys
 sys.path.insert(0, '/home/user')
 from data.loaders import load_all_datasets
 ds = load_all_datasets()
-print('Datasets loaded:', list(ds.keys()))
-" 2>&1
+print(f'Datasets: {list(ds.keys())}')
+" >> /home/user/logs/gpu.log 2>&1
 
-echo ""
-echo "=== Training SST-2 ==="
-$PYTHON method/train_ltv.py \
+echo "=== TRAIN SST-2 ===" | tee -a /home/user/logs/gpu.log
+python3 method/train_ltv.py \
     --model /home/user/shared/models/Qwen2.5-1.5B-Instruct \
     --dataset sst2 \
     --injection_layer 14 \
-    --epochs 5 \
+    --epochs 3 \
     --patience 2 \
     --output_dir /home/user/checkpoints \
-    2>&1 | tee /home/user/logs/sst2_train.log
+    >> /home/user/logs/sst2_train.log 2>&1
 
-echo ""
-echo "=== Training Antonym ==="
-$PYTHON method/train_ltv.py \
+echo "=== EVALUATE ===" | tee -a /home/user/logs/gpu.log
+python3 eval/evaluate.py \
     --model /home/user/shared/models/Qwen2.5-1.5B-Instruct \
-    --dataset antonym \
-    --injection_layer 14 \
-    --epochs 5 \
-    --patience 2 \
-    --output_dir /home/user/checkpoints \
-    2>&1 | tee /home/user/logs/antonym_train.log
-
-echo ""
-echo "=== Training Capital ==="
-$PYTHON method/train_ltv.py \
-    --model /home/user/shared/models/Qwen2.5-1.5B-Instruct \
-    --dataset capital \
-    --injection_layer 14 \
-    --epochs 5 \
-    --patience 2 \
-    --output_dir /home/user/checkpoints \
-    2>&1 | tee /home/user/logs/capital_train.log
-
-echo ""
-echo "=== Running evaluation ==="
-$PYTHON eval/evaluate.py \
-    --model /home/user/shared/models/Qwen2.5-1.5B-Instruct \
-    --datasets sst2,antonym,capital \
+    --datasets sst2 \
     --injection_layer 14 \
     --output_dir /home/user/scoring \
     --scores_output /home/user/scoring/scores.json \
-    2>&1 | tee /home/user/logs/evaluation.log
+    >> /home/user/logs/eval.log 2>&1
 
-echo ""
-echo "=== DONE ==="
-echo "Training logs:"
-for ds in sst2 antonym capital; do
-    echo "--- $ds ---"
-    tail -3 /home/user/logs/${ds}_train.log 2>/dev/null || echo "No log"
-done
-echo ""
-echo "Scores:"
-cat /home/user/scoring/scores.json
+echo "=== COMPLETE ==="
+echo "DONE"
