@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Use pytorch_installed2 (uv pip installed, 5.3GB, _C/ removed). Train LTVs on SST-2, Antonym, Capital at layer 14."
+notes: "Debug run: detailed _C state checking before torch import to understand why it fails on compute nodes despite _C.so existing."
