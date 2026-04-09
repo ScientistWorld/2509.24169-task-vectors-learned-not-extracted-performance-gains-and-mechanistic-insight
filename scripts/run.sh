@@ -6,10 +6,13 @@ set -e
 
 cd /home/user
 
-# Safety: remove conflicting _C directory that blocks PyTorch C extension loading
-if [ -d "/home/user/pytorch_lib/torch/_C" ]; then
-    rm -rf /home/user/pytorch_lib/torch/_C
-    echo "Removed conflicting torch/_C directory"
+# Safety: remove conflicting _C directories that block PyTorch C extension loading
+# Python finds _C directories (namespace stubs) before _C.so files
+for _dir in "/home/user/pytorch_lib/torch/_C" "/home/user/pypackages/torch/_C"; do
+    if [ -d "$_dir" ]; then
+        rm -rf "$_dir"
+        echo "Removed conflicting $_dir directory"
+    fi
 fi
 
 export PYTHONPATH="/home/user/pytorch_lib:$PYTHONPATH"

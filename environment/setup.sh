@@ -10,9 +10,12 @@ set -e
 mkdir -p /home/user/pytorch_lib
 echo 'import sys, csv; csv.field_size_limit(sys.maxsize)' > /home/user/pytorch_lib/sitecustomize.py
 
-# Fix PyTorch C extension loading: remove conflicting _C directory
-# (a namespace package directory that blocks _C.so from loading)
-if [ -d "/home/user/pytorch_lib/torch/_C" ]; then
-    rm -rf /home/user/pytorch_lib/torch/_C
-    echo "Removed conflicting torch/_C directory"
-fi
+# Fix PyTorch C extension loading: remove conflicting _C directories
+# Python finds _C directories (namespace package stubs) before _C.so files,
+# breaking torch._C imports. Remove from both package dirs.
+for _dir in "/home/user/pytorch_lib/torch/_C" "/home/user/pypackages/torch/_C"; do
+    if [ -d "$_dir" ]; then
+        rm -rf "$_dir"
+        echo "Removed conflicting $_dir directory"
+    fi
+done
