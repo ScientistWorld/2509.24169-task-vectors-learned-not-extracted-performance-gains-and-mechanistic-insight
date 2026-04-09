@@ -3,9 +3,8 @@ set -e
 
 cd /home/user
 
-# KEY FIX: Use pytorch_fresh (clean PyTorch install with _C/ removed)
-# This avoids the torch/_C namespace stub conflict that breaks torch imports.
-export PYTHONPATH="/home/user/pytorch_fresh"
+# Use pytorch_installed2 (uv-installed, 5.3GB, _C/ directory removed)
+export PYTHONPATH="/home/user/pytorch_installed2"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export HF_HOME=/home/user/hf_cache

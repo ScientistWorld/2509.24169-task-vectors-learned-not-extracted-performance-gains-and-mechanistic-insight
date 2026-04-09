@@ -11,6 +11,7 @@ for _torch_dir in \
     /home/user/pytorch_lib/torch \
     /home/user/pypackages/torch \
     /home/user/pytorch_fresh/torch \
+    /home/user/pytorch_installed2/torch \
     /usr/local/pypackages/torch \
     /opt/pypackages/torch; do
     if [ -d "$_torch_dir/_C" ]; then

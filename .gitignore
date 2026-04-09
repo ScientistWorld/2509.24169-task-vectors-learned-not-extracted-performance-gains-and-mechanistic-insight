@@ -9,7 +9,11 @@ checkpoints/
 # Pre-installed Python packages — provided at runtime
 pytorch_lib/
 pytorch_fresh/
+pytorch_installed2/
 pypackages/
+
+# Downloaded wheels
+pytorch_wheel_cache/
 
 # Data — reproduced via scripts/download.sh, not tracked
 data/
