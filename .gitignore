@@ -6,6 +6,11 @@ checkpoints/
 *.safetensors
 *.bin
 
+# Pre-installed Python packages — provided at runtime
+pytorch_lib/
+pytorch_fresh/
+pypackages/
+
 # Data — reproduced via scripts/download.sh, not tracked
 data/
 
