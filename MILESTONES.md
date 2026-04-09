@@ -5,9 +5,8 @@
 ## Progress Log
 
 ### [2026-04-09] - method_runs
-- **ROOT CAUSE FOUND**: PyTorch C extensions failed to load because `/home/user/pytorch_lib/torch/_C` was a **directory** (namespace package stub), not the expected `_C.cpython-312-x86_64-linux-gnu.so`. Python found the directory first and import failed silently.
-- Fix: `rm -rf /home/user/pytorch_lib/torch/_C` — added to both `setup.sh` (container build) and `run.sh` (safety net)
-- Verified fix: `torch 2.5.1+cu121` imports correctly with CUDA
+- **ROOT CAUSE FOUND**: TWO torch packages in PYTHONPATH: `pytorch_lib/torch/` (with working _C.so) AND `pypackages/torch/` (with broken _C directory stub). `pypackages/torch/_C` was found first in sys.path and blocked `_C.so` loading.
+- Fix: `rm -rf /home/user/pypackages/torch/_C` — added to both `setup.sh` and `run.sh`
 - Full LTV training pipeline ready: SST-2, Antonym, Capital at mid-layer (14) injection
 
 ### [2026-04-09 early] - method_runs
