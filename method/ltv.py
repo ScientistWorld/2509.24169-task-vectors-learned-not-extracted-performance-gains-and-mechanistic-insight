@@ -325,7 +325,6 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
 
     for epoch in range(num_epochs):
         # Training
-        theta.train()
         train_loss = 0.0
         train_correct = 0
         train_count = 0
@@ -398,7 +397,6 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
         train_acc = train_correct / train_count if train_count > 0 else 0
 
         # Validation
-        theta.eval()
         val_correct = 0
         val_count = 0
 

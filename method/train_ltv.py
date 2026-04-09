@@ -235,8 +235,9 @@ def prepare_dataset_splits(dataset_name, all_data, model_name_for_doc=None):
     return prompts_train, labels_train, prompts_test, labels_test
 
 
-def main():
+def main(args=None):
     parser = argparse.ArgumentParser()
+
     parser.add_argument("--model", type=str, default="meta-llama/Llama-3.2-3B-Instruct")
     parser.add_argument("--dataset", type=str, default="sst2",
                        choices=["sst2", "trec", "snli", "rte", "capital", "antonym", "capitalize", "myopic"])
@@ -254,7 +255,7 @@ def main():
     parser.add_argument("--layer_start", type=int, default=0)
     parser.add_argument("--layer_end", type=int, default=None)
     parser.add_argument("--seed", type=int, default=42)
-    args = parser.parse_args()
+    args = parser.parse_args() if args is None else args
 
     random.seed(args.seed)
     np.random.seed(args.seed)

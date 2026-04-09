@@ -322,7 +322,7 @@ def write_scores_json(results, injection_layer, output_path):
     print(f"Wrote scores to {output_path}")
 
 
-def main():
+def main(args=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", type=str, default="meta-llama/Llama-3.2-3B-Instruct")
     parser.add_argument("--datasets", type=str, default="sst2,trec,antonym,capital",
@@ -331,7 +331,7 @@ def main():
                        help="Layer for TV injection (default: mid-layer)")
     parser.add_argument("--output_dir", type=str, default="/home/user/scoring")
     parser.add_argument("--scores_output", type=str, default=None)
-    args = parser.parse_args()
+    args = parser.parse_args() if args is None else args
 
     random.seed(42)
     np.random.seed(42)
