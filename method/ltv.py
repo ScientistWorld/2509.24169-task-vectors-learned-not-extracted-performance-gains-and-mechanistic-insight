@@ -355,21 +355,30 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
                 batch_labels, add_special_tokens=False, return_tensors="pt"
             )["input_ids"].to(device)
 
-            # For single-token labels, compute loss
+            # Compute loss: negative log-likelihood of correct labels
+            # For single-token labels, use cross-entropy
+            # For multi-token labels, average log prob across tokens
+            log_probs = torch.nn.functional.log_softmax(last_logits, dim=-1)  # (batch, vocab)
+            batch_size = last_logits.shape[0]
+
             if label_tokens.shape[1] == 1:
+                # Single-token labels: standard cross-entropy
                 label_ids = label_tokens[:, 0]
-                # Cross-entropy
                 loss = torch.nn.functional.cross_entropy(last_logits, label_ids)
             else:
-                # Multi-token labels: average log prob
-                log_probs = torch.nn.functional.log_softmax(last_logits, dim=-1)
-                loss = 0
-                for j, lt in enumerate(label_tokens):
-                    lp = 0
-                    for k in range(min(lt.shape[0], 5)):  # cap at 5 tokens
-                        lp += log_probs[j, lt[k]].item()
-                    loss -= lp / lt.shape[0]
-                loss = torch.tensor(loss / len(label_tokens), device=device, requires_grad=True)
+                # Multi-token labels: average log prob per label
+                # Mask out padding tokens (labels padded to max length in batch)
+                max_len = label_tokens.shape[1]
+                mask = (label_tokens != model.tokenizer.pad_token_id).float() if model.tokenizer.pad_token_id is not None else torch.ones_like(label_tokens, dtype=torch.float32)
+                # Cap at 5 tokens as per paper
+                cap_len = min(max_len, 5)
+                label_ids_capped = label_tokens[:, :cap_len]
+                mask_capped = mask[:, :cap_len]
+
+                # Gather log probs for label tokens
+                batch_indices = torch.arange(batch_size, device=device).unsqueeze(1).expand(batch_size, cap_len)
+                lp = log_probs[batch_indices, label_ids_capped] * mask_capped  # (batch, cap_len)
+                loss = -(lp.sum(dim=1) / (mask_capped.sum(dim=1) + 1e-8)).mean()
 
             loss.backward()
             torch.nn.utils.clip_grad_norm_([theta], 1.0)

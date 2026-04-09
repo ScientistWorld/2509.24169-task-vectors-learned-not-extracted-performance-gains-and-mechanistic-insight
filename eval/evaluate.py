@@ -285,13 +285,9 @@ def write_scores_json(results, injection_layer, output_path):
     # Compute dataset averages
     zs_accs = [r["zero_shot"] for r in results.values() if "zero_shot" in r]
     ltv_accs = [r["ltv"] for r in results.values() if "ltv" in r]
-    vanilla_tv_accs = [r.get("vanilla_tv", 0) for r in results.values() if "vanilla_tv" in r]
-    fv_accs = [r.get("fv", 0) for r in results.values() if "fv" in r]
 
     avg_zs = np.mean(zs_accs) if zs_accs else 0.0
     avg_ltv = np.mean(ltv_accs) if ltv_accs else 0.0
-    avg_vanilla = np.mean(vanilla_tv_accs) if vanilla_tv_accs else None
-    avg_fv = np.mean(fv_accs) if fv_accs else None
 
     # Build per-dataset results
     per_dataset = {}
@@ -299,12 +295,13 @@ def write_scores_json(results, injection_layer, output_path):
         per_dataset[ds_name] = {
             "zero_shot": float(r["zero_shot"]),
             "ltv": float(r["ltv"]),
+            "improvement": float(r["ltv"] - r["zero_shot"]),
         }
 
     scores = {
         "experiments": {
-            "ltv_layer_sweeping_qwen15b": {
-                "description": "LTV vs baseline accuracy at mid-layer (50%% depth) injection on Qwen2.5-1.5B-Instruct",
+            "ltv_midlayer_injection_qwen25_1.5b": {
+                "description": "LTV vs zero-shot accuracy at mid-layer (50%% depth) injection on Qwen2.5-1.5B-Instruct",
                 "weight": 1.0,
                 "primary_metric": "dataset_avg_accuracy",
                 "metrics": {
