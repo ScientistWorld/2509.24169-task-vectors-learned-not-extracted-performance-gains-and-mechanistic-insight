@@ -5,12 +5,8 @@
 ## Progress Log
 
 ### [2026-04-09] - method_runs
-- **ROOT CAUSES**: (1) pypackages/torch/_C directory blocked torch._C import; (2) pytorch_lib/torch/_C was also a directory on compute nodes
-- **KEY FIX**: Downloaded fresh PyTorch to /home/user/pytorch_fresh/ with _C/ directory removed. All packages (torch, transformers, datasets, etc.) self-contained in pytorch_fresh/.
-- run_wrapper.py: removes torch/_C from ALL known paths before importing torch
-- Fixed: removed `theta.train()` and `theta.eval()` calls (Parameter has no such methods)
-- Fixed: evaluate.py main() handles args=None correctly
-- Full LTV training pipeline ready: SST-2, Antonym, Capital at mid-layer (14) injection
+- **ROOT CAUSES**: (1) pypackages/torch/_C directory blocked torch._C; (2) pytorch_fresh/torch/_C is a directory on compute nodes but .so file on host
+- **KEY FIX**: run_wrapper.py removes torch/_C from pytorch_fresh, pytorch_lib, pypackages BEFORE importing torch. setup.sh also removes it. The .so file is correctly in place but gets masked by _C/ on compute nodes.
 
 ### [2026-04-09 early] - method_runs
 - Fixed gradient issue in multi-token label loss computation (was using `.item()` which broke gradients)
