@@ -5,6 +5,9 @@ checkpoints/
 *.ckpt
 *.safetensors
 *.bin
+core.*
+*.tar.zst
+python312/
 
 # Pre-installed Python packages — provided at runtime
 pytorch_lib/

@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Using python-build-standalone Python 3.12.13 from /home/user/python312/ to match PyTorch cp312 ABI. Updated run.sh to invoke $PYTHON312 directly and set PYTHONHOME/LD_LIBRARY_PATH."
+notes: "GPU training job: LTV training on SST-2, Antonym, Capital with Qwen2.5-1.5B-Instruct at layer 14. Full pipeline includes model loading, LTV training via AdamW, and evaluation."

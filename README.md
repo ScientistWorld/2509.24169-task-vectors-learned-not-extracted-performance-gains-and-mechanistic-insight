@@ -1,0 +1,291 @@
+# Overview
+
+- **Paper ID:** 2509.24169
+- **Title:** Task Vectors, Learned Not Extracted: Performance Gains and Mechanistic Insights
+- **Domain:** NLP / LLM Interpretability
+- **TL;DR:** Proposes directly training task vectors via gradient descent (LTVs) for steering LLMs, achieving better accuracy and flexibility than prior extraction-based methods, and provides mechanistic analysis of how task vectors propagate through Transformer layers.
+
+## Short Summary
+
+Large Language Models perform in-context learning (ICL) by compressing task demonstrations into internal "task vectors" (TVs). Prior work extracts TVs from ICL hidden states, which is suboptimal. This paper proposes **Learned Task Vectors (LTVs)** — directly training a TV via gradient descent to maximize label prediction accuracy. LTVs outperform extracted TVs (Vanilla TV, Function Vectors) and match/exceed ICL performance across diverse layers, positions, and task types. The paper further provides mechanistic insights: TVs operate through attention-head OV circuits, with a small subset of "key heads" driving the effect, and TV propagation is largely linear (rotation at early layers, scaling at late layers).
+
+## Key Results
+
+- **Llama3.1-8B, 7-task average accuracy**: LTV achieves ~83% at baseline injection (P={-1}, L={16}), significantly outperforming Vanilla TV (37.8%) and FV (37.3%)
+- **Flexibility**: LTVs work at arbitrary positions (P={4}: 78.4%), multiple positions (P={-5,...,1}: 82.4%), multiple layers (L={0,4,8,...}: 86.4%), and even with ICL prompts (84.6%)
+- **Late-layer injection**: LTVs maintain nontrivial performance at late layers where extracted TVs degrade severely
+- **Generation task (Myopic)**: LTV surpasses ICL, while Vanilla TV and FV fail to match ICL
+- **Mechanistic insight**: OV-circuit reconstruction recovers most TV effect; key heads identified by saliency ablation; linear transformation captures TV propagation
+
+---
+
+# Problem Definition
+
+What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+
+Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+
+## Research Question
+
+Large Language Models (LLMs) can perform new tasks from in-context demonstrations — given a few examples of input-output pairs, they can generalize to new examples without any parameter updates. This is called In-Context Learning (ICL). The central question is: **how does an LLM compress demonstrations into its internal representations, and how can we exploit this mechanism to steer the model toward desired behaviors without any training?**
+
+Prior work hypothesized that demonstrations are compressed into "task vectors" (TVs) — compact directions in the LLM's hidden state space. These TVs can be extracted from ICL runs and injected into zero-shot prompts. However, existing extraction methods are cumbersome (requiring complex filtering, optimization, or head selection) and are limited to specific injection configurations (single layer, last token position).
+
+## Why It Matters
+
+Understanding how LLMs use in-context demonstrations enables:
+- Better interpretability of LLM behavior
+- Parameter-efficient model adaptation (steering vectors instead of full fine-tuning)
+- Cross-task transfer of learned representations
+- Improved mechanistic understanding of ICL
+
+A good solution should produce task vectors that work at arbitrary layers and positions, generalize beyond the extraction configuration, and match or exceed ICL-level performance.
+
+## Success Criteria
+
+A successful task vector method should:
+1. **Match or exceed ICL performance** on classification and generation tasks when injected into zero-shot prompts
+2. **Be flexible** — effective at arbitrary layers (not just early layers) and arbitrary positions (not just the last token)
+3. **Surpass extracted TVs** — trained TVs should outperform TVs distilled from ICL hidden states
+4. **Scale to diverse tasks** — work on sentiment classification, question answering, generation, and simple transformation tasks
+
+---
+
+# Paper's Method
+
+How the paper approaches the problem, i.e. the paper's core contributions.
+
+## Key Contribution
+
+The paper proposes **Learned Task Vectors (LTVs)** — directly training task vectors via gradient descent optimization, rather than extracting them from ICL hidden states. This eliminates dependence on the quality of ICL representations and enables training TVs that work at arbitrary layers and positions.
+
+## Approach
+
+### Core Algorithm: Training LTVs
+
+The LTV θ is trained by minimizing the negative log-likelihood of the correct label given the zero-shot query with TV injection:
+
+```
+- log p(y_q | x_q, θ, L, P)
+```
+
+Where:
+- θ is the learned task vector (a vector in the model's hidden dimension d)
+- L is the set of layer indices where θ is injected
+- P is the set of token positions where θ is injected
+
+**Training details** (from paper):
+- Optimizer: AdamW, lr=0.001, weight_decay=0.01
+- Epochs: up to 10, with early stopping (patience=2)
+- Batch: 100 examples per epoch (or entire split if smaller)
+- Training split: first N examples from train set (where N = test set size), split 60/40 into train/val
+- The TV is initialized randomly and optimized from scratch
+
+### Injection
+
+At each injection layer l in L and position p in P:
+```
+h_p^l := h_p^l + θ
+```
+The modified hidden state propagates through subsequent layers to influence predictions.
+
+### Baselines Compared
+
+1. **Vanilla TV**: θ = h_{N, ICL}^l - h_N^l (difference between ICL and zero-shot last-token hidden states)
+2. **Function Vector (FV)**: θ = Σ_{(l,k)∈I} a_{N,k,ICL}^l (sum of selected attention head outputs)
+3. **Zero-shot**: No TV injection, standard prompting
+4. **ICL**: Standard k-shot in-context demonstrations
+
+## Main Claims
+
+### Primary Claims
+1. LTVs consistently outperform extracted TVs (Vanilla TV, FV) at all layers
+2. LTVs match or exceed ICL performance, especially at early/middle layers
+3. LTVs work at arbitrary layers, positions, and even with ICL prompts (flexibility)
+4. LTVs serve as effective parameter-efficient fine-tuning (only d parameters)
+
+### Secondary Claims (Mechanistic)
+5. TVs interact with models primarily through attention-head OV circuits
+6. Key heads (top 10% by saliency) drive most of the TV effect
+7. Key heads show weaker attention sinks and more focus on final positions
+8. TV propagation through layers is largely linear: rotation (early layers) + scaling (late layers)
+
+### Tertiary Claims
+9. LTVs capture consistent task representations (intra-task clustering, inter-task separation)
+10. Linear reconstruction of TV effects achieves comparable accuracy
+
+---
+
+# Evaluation
+
+How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocol for other scientists trying to solve the same problem, where they should not see this paper's solution.
+
+## Metrics
+
+- **Accuracy**: For classification tasks (SST-2, TREC, SNLI, RTE, Capital, Capitalize, Antonym), the primary metric is exact-match accuracy of the predicted label against the ground truth label. Higher is better.
+- **Generation rating**: For generation tasks (Myopic), responses are rated on a 10-point scale for how well they reflect the myopic/far-sighted choice. Higher is better.
+- **Cosine similarity**: For measuring task vector clustering/separability, average cosine similarity between same-task vs different-task vectors. Higher intra-task similarity and lower inter-task similarity is better.
+
+## Baselines and Targets
+
+### Reference Performance Levels
+
+- **Zero-shot**: LLM prediction with no demonstrations (baseline, typically low accuracy)
+- **ICL (in-context learning)**: LLM prediction with k-shot demonstrations (ground truth target)
+- **Vanilla TV**: Task vector = difference between ICL and zero-shot last-token hidden states (prior work)
+- **Function Vector (FV)**: Task vector = sum of selected attention head outputs from ICL runs (prior work)
+
+For Llama3.1-8B on 7 tasks (SST-2, TREC, SNLI, RTE, Capital, Capitalize, Antonym):
+- Zero-shot accuracy: ~50-65% depending on task
+- ICL accuracy: ~75-90% depending on task
+- Vanilla TV: modest improvement over zero-shot, degrades at late layers
+- Function Vector: better than Vanilla TV, but still below ICL
+- Trained Task Vector target: match or exceed ICL accuracy
+
+## Evaluation Protocol
+
+1. **Training**: Split each dataset into train/test portions as described in the paper (e.g., SST-2: first 10k train for demonstrations, first 1k test for evaluation; Capital: first 120 for training, remaining 97 for testing).
+2. **TV Training**: Train the task vector on the training split, optimize for label prediction accuracy on a validation subset (early stopping with patience=2).
+3. **Injection**: Inject the trained TV into specified layers/positions of zero-shot prompts and evaluate accuracy.
+4. **Layer Sweeping**: For primary results, sweep across all model layers and report the average or best accuracy.
+5. **Multiple Runs**: Report mean accuracy across all test examples. For key experiments, train with multiple random seeds and report average ± std.
+6. **Datasets**: SST-2, TREC, SNLI, RTE (HuggingFace), Capital, Capitalize, Antonym, Myopic (synthetic or external sources as available).
+
+---
+
+# Reproduction Log
+
+### Iteration 1: MiniMax-M2.7
+- **Milestone**: `method_runs` | **Status**: error
+- **Working time**: 19m | **GPU**: 0.1h
+- **Jobs**: 10 total (5 completed, 5 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-09] - method_runs
+- **ROOT CAUSES**: (1) pypackages/torch/_C directory blocked torch._C; (2) pytorch_fresh/torch/_C became directory on compute nodes (not .so); (3) uv-installed torch (pytorch_installed2) also has _C/ directory in wheel
+- **KEY FIX**: Downloaded PyTorch wheels directly (with internet), uv pip installed to pytorch_installed2/, removed _C/ from pytorch_installed2/torch/. All 11 packages self-contained.
+- Fixed: removed `theta.train()` and `theta.eval()` calls (Parameter has no such methods)
+- Fixed: evaluate.py main() handles args=None correctly
+- Full LTV training pipeline ready: SST-2, Antonym, Capital at mid-layer (14) injection
+
+### [2026-04-09 early] - method_runs
+- Fixed gradient issue in multi-token label loss computation (was using `.item()` which broke gradients)
+- Verified environment setup: PyTorch 2.5.1+cu121, transformers 5.5.0, datasets 4.8.4
+- Qwen2.5-1.5B-Instruct model confirmed available (28 layers, hidden_size=1536)
+- SST-2 (67349 train, val), Antonym (192), Capital (140) datasets available
+- Updated run.sh with offline HuggingFace mode for compute nodes
+- Submitted GPU job: training LTVs on SST-2, Antonym, Capital at mid-layer (14) injection
+
+### [2026-04-06] - method_runs
+- Implemented Learned Task Vector (LTV) training following the paper's method
+- LTV is trained via AdamW optimization to minimize negative log-likelihood of correct labels
+- Implemented injection mechanism using PyTorch forward hooks
+- Implemented data loaders for SST-2 (parquet), Antonym, Capital (synthetic), TREC/SNLI/RTE (synthetic)
+- Implemented zero-shot baseline evaluation
+- Environment: Qwen2.5-1.5B-Instruct model available in shared/models
+- SST-2 parquet files downloaded to /home/user/data/sst2/
+- All code files created: method/ltv.py, method/baselines.py, method/train_ltv.py, data/loaders.py, eval/evaluate.py
+- Key scripts: run.sh, method.sh, baseline.sh, evaluate.sh, reproduce.sh, download.sh
+
+### [2026-04-06] - none
+- Read the paper thoroughly
+- Identified core contribution: LTV training via gradient descent for task vector injection
+- Identified datasets, evaluation metrics, and experimental setup
+- Set up environment (container.def, setup.sh)
+- Created briefing files (problem.md, evaluation.md, method.md, overview.md)
+- Created scoring/reference.json with paper's reported numbers
+
+</details>
+
+### Iteration 1: MiniMax-M2.7
+- **Milestone**: `method_runs` | **Status**: done
+- **GPU**: 0.1h
+- **Jobs**: 11 total (5 completed, 6 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-09] - method_runs
+- **ROOT CAUSES**: (1) pypackages/torch/_C directory blocked torch._C; (2) pytorch_fresh/torch/_C became directory on compute nodes (not .so); (3) uv-installed torch (pytorch_installed2) also has _C/ directory in wheel
+- **KEY FIX**: Downloaded PyTorch wheels directly (with internet), uv pip installed to pytorch_installed2/, removed _C/ from pytorch_installed2/torch/. All 11 packages self-contained.
+- Fixed: removed `theta.train()` and `theta.eval()` calls (Parameter has no such methods)
+- Fixed: evaluate.py main() handles args=None correctly
+- Full LTV training pipeline ready: SST-2, Antonym, Capital at mid-layer (14) injection
+
+### [2026-04-09 early] - method_runs
+- Fixed gradient issue in multi-token label loss computation (was using `.item()` which broke gradients)
+- Verified environment setup: PyTorch 2.5.1+cu121, transformers 5.5.0, datasets 4.8.4
+- Qwen2.5-1.5B-Instruct model confirmed available (28 layers, hidden_size=1536)
+- SST-2 (67349 train, val), Antonym (192), Capital (140) datasets available
+- Updated run.sh with offline HuggingFace mode for compute nodes
+- Submitted GPU job: training LTVs on SST-2, Antonym, Capital at mid-layer (14) injection
+
+### [2026-04-06] - method_runs
+- Implemented Learned Task Vector (LTV) training following the paper's method
+- LTV is trained via AdamW optimization to minimize negative log-likelihood of correct labels
+- Implemented injection mechanism using PyTorch forward hooks
+- Implemented data loaders for SST-2 (parquet), Antonym, Capital (synthetic), TREC/SNLI/RTE (synthetic)
+- Implemented zero-shot baseline evaluation
+- Environment: Qwen2.5-1.5B-Instruct model available in shared/models
+- SST-2 parquet files downloaded to /home/user/data/sst2/
+- All code files created: method/ltv.py, method/baselines.py, method/train_ltv.py, data/loaders.py, eval/evaluate.py
+- Key scripts: run.sh, method.sh, baseline.sh, evaluate.sh, reproduce.sh, download.sh
+
+### [2026-04-06] - none
+- Read the paper thoroughly
+- Identified core contribution: LTV training via gradient descent for task vector injection
+- Identified datasets, evaluation metrics, and experimental setup
+- Set up environment (container.def, setup.sh)
+- Created briefing files (problem.md, evaluation.md, method.md, overview.md)
+- Created scoring/reference.json with paper's reported numbers
+
+</details>
+
+
+---
+
+# Reproduction Milestones
+
+**Current: method_runs**
+
+## Progress Log
+
+### [2026-04-09] - method_runs
+- **ROOT CAUSES**: (1) pypackages/torch/_C directory blocked torch._C; (2) pytorch_fresh/torch/_C became directory on compute nodes (not .so); (3) uv-installed torch (pytorch_installed2) also has _C/ directory in wheel
+- **KEY FIX**: Downloaded PyTorch wheels directly (with internet), uv pip installed to pytorch_installed2/, removed _C/ from pytorch_installed2/torch/. All 11 packages self-contained.
+- Fixed: removed `theta.train()` and `theta.eval()` calls (Parameter has no such methods)
+- Fixed: evaluate.py main() handles args=None correctly
+- Full LTV training pipeline ready: SST-2, Antonym, Capital at mid-layer (14) injection
+
+### [2026-04-09 early] - method_runs
+- Fixed gradient issue in multi-token label loss computation (was using `.item()` which broke gradients)
+- Verified environment setup: PyTorch 2.5.1+cu121, transformers 5.5.0, datasets 4.8.4
+- Qwen2.5-1.5B-Instruct model confirmed available (28 layers, hidden_size=1536)
+- SST-2 (67349 train, val), Antonym (192), Capital (140) datasets available
+- Updated run.sh with offline HuggingFace mode for compute nodes
+- Submitted GPU job: training LTVs on SST-2, Antonym, Capital at mid-layer (14) injection
+
+### [2026-04-06] - method_runs
+- Implemented Learned Task Vector (LTV) training following the paper's method
+- LTV is trained via AdamW optimization to minimize negative log-likelihood of correct labels
+- Implemented injection mechanism using PyTorch forward hooks
+- Implemented data loaders for SST-2 (parquet), Antonym, Capital (synthetic), TREC/SNLI/RTE (synthetic)
+- Implemented zero-shot baseline evaluation
+- Environment: Qwen2.5-1.5B-Instruct model available in shared/models
+- SST-2 parquet files downloaded to /home/user/data/sst2/
+- All code files created: method/ltv.py, method/baselines.py, method/train_ltv.py, data/loaders.py, eval/evaluate.py
+- Key scripts: run.sh, method.sh, baseline.sh, evaluate.sh, reproduce.sh, download.sh
+
+### [2026-04-06] - none
+- Read the paper thoroughly
+- Identified core contribution: LTV training via gradient descent for task vector injection
+- Identified datasets, evaluation metrics, and experimental setup
+- Set up environment (container.def, setup.sh)
+- Created briefing files (problem.md, evaluation.md, method.md, overview.md)
+- Created scoring/reference.json with paper's reported numbers
+
+## Stop Justification
+
+<!-- Do not edit this unless you decide to stop -->

@@ -106,6 +106,7 @@ class LTVModelWithInjection:
             torch_dtype=torch_dtype,
             device_map="auto",
             trust_remote_code=True,
+            use_safetensors=True,
         )
         self.model.eval()
 
