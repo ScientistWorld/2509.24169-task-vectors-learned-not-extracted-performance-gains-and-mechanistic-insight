@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-04-12] - method_runs
+- Refactored run_wrapper.py for memory efficiency: gc.collect() between datasets, reduced batch sizes, single self-contained evaluation script
+- Previous GPU job crashed (returncode -9, likely OOM) - fixed by better memory management
+- LTVModelWithInjection updated to accept pre-loaded model, memory-efficient hooks
+
 ### [2026-04-09] - method_runs
 - **ROOT CAUSES**: (1) pypackages/torch/_C directory blocked torch._C; (2) pytorch_fresh/torch/_C became directory on compute nodes (not .so); (3) uv-installed torch (pytorch_installed2) also has _C/ directory in wheel
 - **KEY FIX**: Downloaded PyTorch wheels directly (with internet), uv pip installed to pytorch_installed2/, removed _C/ from pytorch_installed2/torch/. All 11 packages self-contained.
@@ -39,4 +44,4 @@
 - Created scoring/reference.json with paper's reported numbers
 
 ## Stop Justification
-- Completed at milestone `none`.
+

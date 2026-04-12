@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """
 Learned Task Vector (LTV) Training.
 
@@ -12,103 +13,43 @@ import os
 import torch
 import torch.nn as nn
 import numpy as np
-from tqdm import tqdm
-from transformers import AutoModelForCausalLM, AutoTokenizer, AutoConfig
 import random
-
-
-class LTVModel(nn.Module):
-    """Wrapper that adds LTV θ to specified hidden states."""
-
-    def __init__(self, model, injection_layers, injection_positions, hidden_dim, device):
-        super().__init__()
-        self.model = model
-        self.injection_layers = list(injection_layers)
-        self.injection_positions = list(injection_positions)
-        self.device = device
-
-        # Initialize LTV as a learnable vector
-        # Use small initialization similar to the paper's approach
-        self.theta = nn.Parameter(torch.randn(hidden_dim, device=device) * 0.02)
-
-    def get_modified_hidden_states(self, input_ids, attention_mask=None):
-        """Run the model with TV injection and return final hidden states."""
-        outputs = self.model(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-            output_hidden_states=True,
-            use_cache=False,
-        )
-        return outputs.hidden_states
-
-    def forward(self, input_ids, attention_mask=None, labels=None):
-        """
-        Forward pass with TV injection.
-        Returns the model output (with injected TVs).
-        """
-        # First get hidden states without injection to patch
-        with torch.no_grad():
-            outputs_base = self.model(
-                input_ids=input_ids,
-                attention_mask=attention_mask,
-                output_hidden_states=True,
-                use_cache=False,
-            )
-            base_hidden_states = outputs_base.hidden_states
-
-        # Now inject TV and re-run
-        # We need to intercept the forward pass at specific layers
-        device = input_ids.device
-
-        # Cache for modified hidden states
-        modified_states = list(base_hidden_states)
-
-        # Inject TV at each specified layer
-        for layer_idx in self.injection_layers:
-            if layer_idx < len(modified_states):
-                # Inject at all specified positions
-                for pos in self.injection_positions:
-                    if pos == -1:  # last token
-                        pos = input_ids.shape[1] - 1
-                    if 0 <= pos < modified_states[layer_idx].shape[1]:
-                        modified_states[layer_idx][0, pos] = modified_states[layer_idx][0, pos] + self.theta
-
-        # We need to continue forward from the injection layer
-        # This is tricky without modifying the model's internal computation
-        # Instead, we'll use the HuggingFace interventions API
-
-        # Actually, let's use a simpler approach: modify the model's forward
-        # to accept custom hidden states at each layer
-        raise NotImplementedError("Use LTVModelWithInjection instead for actual injection")
 
 
 class LTVModelWithInjection:
     """
-    LTV training using manual hidden state manipulation.
-    This intercepts the forward pass to inject θ at specified layers/positions.
+    LTV training using hook-based hidden state injection.
+    Can wrap a pre-loaded model or load one from HuggingFace.
     """
 
-    def __init__(self, model_name, injection_layers, injection_positions,
+    def __init__(self, model=None, tokenizer=None, model_name=None,
+                 injection_layers=None, injection_positions=None,
                  device="cuda", torch_dtype=torch.bfloat16):
-        self.model_name = model_name
         self.device = device
-        self.injection_layers = list(injection_layers)
-        self.injection_positions = list(injection_positions)
+        self.injection_layers = list(injection_layers) if injection_layers else [None]
+        self.injection_positions = list(injection_positions) if injection_positions else [-1]
 
-        print(f"Loading model: {model_name}")
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        self.tokenizer.pad_token = self.tokenizer.eos_token
-        if self.tokenizer.pad_token is None:
+        if model is not None:
+            # Use pre-loaded model
+            self.model = model
+            self.tokenizer = tokenizer
+        else:
+            # Load from HuggingFace
+            from transformers import AutoModelForCausalLM, AutoTokenizer
+            print(f"Loading model: {model_name}")
+            self.tokenizer = AutoTokenizer.from_pretrained(model_name)
             self.tokenizer.pad_token = self.tokenizer.eos_token
+            if self.tokenizer.pad_token is None:
+                self.tokenizer.pad_token = self.tokenizer.eos_token
 
-        self.model = AutoModelForCausalLM.from_pretrained(
-            model_name,
-            torch_dtype=torch_dtype,
-            device_map="auto",
-            trust_remote_code=True,
-            use_safetensors=True,
-        )
-        self.model.eval()
+            self.model = AutoModelForCausalLM.from_pretrained(
+                model_name,
+                torch_dtype=torch_dtype,
+                device_map="auto",
+                trust_remote_code=True,
+                use_safetensors=True,
+            )
+            self.model.eval()
 
         # Get hidden dimension
         config = self.model.config
@@ -117,7 +58,7 @@ class LTVModelWithInjection:
         elif hasattr(config, 'n_embd'):
             self.hidden_dim = config.n_embd
         else:
-            self.hidden_dim = 4096  # fallback
+            self.hidden_dim = 4096
 
         print(f"Hidden dimension: {self.hidden_dim}")
         self.theta = None  # Will be set during training
@@ -136,76 +77,10 @@ class LTVModelWithInjection:
     def get_logits_with_injection(self, input_ids, attention_mask, theta, return_hidden_states=False):
         """
         Get logits with TV injection at specified layers/positions.
-        This uses the model's hooks to inject the TV.
+        Uses hooks for memory-efficient injection.
         """
-        if theta is None:
-            theta = self.theta
-
         injection_layers = self.injection_layers
         injection_positions = self.injection_positions
-
-        # Hook storage
-        saved_hidden_states = {}
-
-        def save_hidden_hook(layer_idx):
-            def hook(module, input, output):
-                # output is a tuple: (hidden_state,) for modern transformers
-                # or just hidden_state
-                if isinstance(output, tuple):
-                    hs = output[0]
-                else:
-                    hs = output
-                saved_hidden_states[layer_idx] = hs.detach().clone()
-                return output
-            return hook
-
-        # Register hooks to save hidden states at injection layers
-        hooks = []
-        if hasattr(self.model, 'transformer'):
-            # GPT-style model
-            for layer_idx in injection_layers:
-                if layer_idx < len(self.model.transformer.h):
-                    hook_handle = self.model.transformer.h[layer_idx].register_forward_hook(
-                        save_hidden_hook(layer_idx)
-                    )
-                    hooks.append(hook_handle)
-        elif hasattr(self.model, 'model') and hasattr(self.model.model, 'layers'):
-            # LLaMA-style model
-            for layer_idx in injection_layers:
-                if layer_idx < len(self.model.model.layers):
-                    hook_handle = self.model.model.layers[layer_idx].register_forward_hook(
-                        save_hidden_hook(layer_idx)
-                    )
-                    hooks.append(hook_handle)
-        elif hasattr(self.model, 'decoder') and hasattr(self.model.decoder, 'layers'):
-            # Encoder-decoder
-            for layer_idx in injection_layers:
-                if layer_idx < len(self.model.decoder.layers):
-                    hook_handle = self.model.decoder.layers[layer_idx].register_forward_hook(
-                        save_hidden_hook(layer_idx)
-                    )
-                    hooks.append(hook_handle)
-
-        # First pass: get hidden states at injection layers
-        saved_hidden_states.clear()
-        with torch.no_grad():
-            _ = self.model(
-                input_ids=input_ids,
-                attention_mask=attention_mask,
-                output_hidden_states=True,
-            )
-
-        # Remove hooks
-        for h in hooks:
-            h.remove()
-        hooks.clear()
-
-        # Second pass: inject TV and continue
-        # We need to patch the attention computation
-        # This is complex. Instead, let's use a cleaner approach with custom forward.
-
-        # Approach: Modify the model's forward to use modified hidden states
-        # at injection layers, then continue the forward pass from there.
 
         def injection_hook_factory(layer_idx, pos_indices, tv):
             def hook(module, input, output):
@@ -213,38 +88,38 @@ class LTVModelWithInjection:
                     hs = output[0].clone()
                 else:
                     hs = output.clone()
-                # hs shape: (batch, seq_len, hidden_dim) — may be 1 or more
                 batch_size = hs.shape[0]
                 for pos in pos_indices:
                     if pos == -1:
                         pos = hs.shape[1] - 1
                     if 0 <= pos < hs.shape[1]:
-                        # Add TV to ALL batch elements at this position
-                        hs[:, pos, :] = hs[:, pos, :] + tv.to(hs.device)
+                        hs[:, pos, :] = hs[:, pos, :] + tv.to(hs.device, dtype=hs.dtype)
                 if isinstance(output, tuple):
                     return (hs,) + output[1:]
                 return hs
             return hook
 
         # Register injection hooks
-        if hasattr(self.model, 'transformer'):
+        hooks = []
+        model_obj = self.model
+
+        # Find the correct layer attribute
+        if hasattr(model_obj, 'transformer') and hasattr(model_obj.transformer, 'h'):
+            layer_attr = model_obj.transformer.h
+        elif hasattr(model_obj, 'model') and hasattr(model_obj.model, 'layers'):
+            layer_attr = model_obj.model.layers
+        elif hasattr(model_obj, 'decoder') and hasattr(model_obj.decoder, 'layers'):
+            layer_attr = model_obj.decoder.layers
+        elif hasattr(model_obj, 'layers'):
+            layer_attr = model_obj.layers
+        else:
+            print(f"Warning: could not find layers attr. Model type: {type(model_obj)}")
+            layer_attr = None
+
+        if layer_attr is not None:
             for layer_idx in injection_layers:
-                if layer_idx < len(self.model.transformer.h):
-                    hook_handle = self.model.transformer.h[layer_idx].register_forward_hook(
-                        injection_hook_factory(layer_idx, injection_positions, theta)
-                    )
-                    hooks.append(hook_handle)
-        elif hasattr(self.model, 'model') and hasattr(self.model.model, 'layers'):
-            for layer_idx in injection_layers:
-                if layer_idx < len(self.model.model.layers):
-                    hook_handle = self.model.model.layers[layer_idx].register_forward_hook(
-                        injection_hook_factory(layer_idx, injection_positions, theta)
-                    )
-                    hooks.append(hook_handle)
-        elif hasattr(self.model, 'decoder') and hasattr(self.model.decoder, 'layers'):
-            for layer_idx in injection_layers:
-                if layer_idx < len(self.model.decoder.layers):
-                    hook_handle = self.model.decoder.layers[layer_idx].register_forward_hook(
+                if layer_idx is not None and layer_idx < len(layer_attr):
+                    hook_handle = layer_attr[layer_idx].register_forward_hook(
                         injection_hook_factory(layer_idx, injection_positions, theta)
                     )
                     hooks.append(hook_handle)
@@ -276,7 +151,7 @@ class LTVModelWithInjection:
 
 
 def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_positions,
-              lr=0.001, weight_decay=0.01, num_epochs=10, batch_size=8,
+              lr=0.001, weight_decay=0.01, num_epochs=10, batch_size=4,
               patience=2, verbose=True):
     """
     Train a Learned Task Vector (LTV).
@@ -302,10 +177,6 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
     # Tokenize
     input_ids, attention_mask = model.tokenize(prompts)
 
-    # Get label tokens
-    # For classification, we care about the logits at the last token position
-    # and want to maximize P(correct_label)
-
     # Prepare optimizer
     theta = nn.Parameter(torch.randn(model.hidden_dim, device=device) * 0.02)
     optimizer = torch.optim.AdamW([theta], lr=lr, weight_decay=weight_decay)
@@ -323,7 +194,7 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
     val_indices = indices[n_train:]
 
     if verbose:
-        print(f"Training LTV: {len(train_indices)} train, {len(val_indices)} val, epochs={num_epochs}")
+        print(f"  Training LTV: {len(train_indices)} train, {len(val_indices)} val, epochs={num_epochs}, batch={batch_size}")
 
     for epoch in range(num_epochs):
         # Training
@@ -348,7 +219,6 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
             )
 
             # Compute loss: negative log-likelihood of correct labels
-            # Get the logit at the last token position
             last_logits = logits[:, -1, :]  # (batch, vocab_size)
 
             # Tokenize labels
@@ -356,11 +226,7 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
                 batch_labels, add_special_tokens=False, return_tensors="pt"
             )["input_ids"].to(device)
 
-            # Compute loss: negative log-likelihood of correct labels
-            # For single-token labels, use cross-entropy
-            # For multi-token labels, average log prob across tokens
-            log_probs = torch.nn.functional.log_softmax(last_logits, dim=-1)  # (batch, vocab)
-            batch_size = last_logits.shape[0]
+            batch_size_actual = last_logits.shape[0]
 
             if label_tokens.shape[1] == 1:
                 # Single-token labels: standard cross-entropy
@@ -368,18 +234,14 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
                 loss = torch.nn.functional.cross_entropy(last_logits, label_ids)
             else:
                 # Multi-token labels: average log prob per label
-                # Mask out padding tokens (labels padded to max length in batch)
-                max_len = label_tokens.shape[1]
-                mask = (label_tokens != model.tokenizer.pad_token_id).float() if model.tokenizer.pad_token_id is not None else torch.ones_like(label_tokens, dtype=torch.float32)
-                # Cap at 5 tokens as per paper
-                cap_len = min(max_len, 5)
-                label_ids_capped = label_tokens[:, :cap_len]
-                mask_capped = mask[:, :cap_len]
+                max_len = min(label_tokens.shape[1], 5)
+                label_ids_capped = label_tokens[:, :max_len]
+                mask = torch.ones_like(label_ids_capped, dtype=torch.float32)
 
-                # Gather log probs for label tokens
-                batch_indices = torch.arange(batch_size, device=device).unsqueeze(1).expand(batch_size, cap_len)
-                lp = log_probs[batch_indices, label_ids_capped] * mask_capped  # (batch, cap_len)
-                loss = -(lp.sum(dim=1) / (mask_capped.sum(dim=1) + 1e-8)).mean()
+                batch_indices = torch.arange(batch_size_actual, device=device).unsqueeze(1).expand(batch_size_actual, max_len)
+                log_probs = torch.nn.functional.log_softmax(last_logits, dim=-1)
+                lp = log_probs[batch_indices, label_ids_capped] * mask
+                loss = -(lp.sum(dim=1) / (mask.sum(dim=1) + 1e-8)).mean()
 
             loss.backward()
             torch.nn.utils.clip_grad_norm_([theta], 1.0)
@@ -427,7 +289,7 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
         val_acc = val_correct / val_count if val_count > 0 else 0
 
         if verbose:
-            print(f"  Epoch {epoch+1}: train_loss={train_loss:.4f}, train_acc={train_acc:.4f}, val_acc={val_acc:.4f}")
+            print(f"    Epoch {epoch+1}: train_loss={train_loss:.4f}, train_acc={train_acc:.4f}, val_acc={val_acc:.4f}")
 
         # Early stopping
         if val_acc > best_val_acc:
@@ -438,7 +300,7 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
             no_improve += 1
             if no_improve >= patience:
                 if verbose:
-                    print(f"  Early stopping at epoch {epoch+1}")
+                    print(f"    Early stopping at epoch {epoch+1}")
                 break
 
     # Return best theta
@@ -522,5 +384,4 @@ def evaluate_zero_shot(model, test_prompts, test_labels):
 
 
 if __name__ == "__main__":
-    # Quick test
     print("LTV model module loaded successfully!")
