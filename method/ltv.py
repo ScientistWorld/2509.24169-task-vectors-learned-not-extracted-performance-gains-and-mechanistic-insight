@@ -210,15 +210,16 @@ class LTVModelWithInjection:
         def injection_hook_factory(layer_idx, pos_indices, tv):
             def hook(module, input, output):
                 if isinstance(output, tuple):
-                    hs = output[0]
+                    hs = output[0].clone()
                 else:
-                    hs = output
-                # hs shape: (batch, seq_len, hidden_dim)
+                    hs = output.clone()
+                # hs shape: (batch, seq_len, hidden_dim) — may be 1 or more
+                batch_size = hs.shape[0]
                 for pos in pos_indices:
                     if pos == -1:
                         pos = hs.shape[1] - 1
                     if 0 <= pos < hs.shape[1]:
-                        hs = hs.clone()
+                        # Add TV to ALL batch elements at this position
                         hs[:, pos, :] = hs[:, pos, :] + tv.to(hs.device)
                 if isinstance(output, tuple):
                     return (hs,) + output[1:]
