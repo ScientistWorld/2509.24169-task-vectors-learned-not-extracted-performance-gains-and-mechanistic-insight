@@ -39,5 +39,4 @@
 - Created scoring/reference.json with paper's reported numbers
 
 ## Stop Justification
-
-<!-- Do not edit this unless you decide to stop -->
+- Completed at milestone `none`.
