@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "LTV training job (fixed): removed broken pypackages from sys.path - overlay's _C directory shadows torch._C.so. Uses pytorch_lib and pytorch_installed2 directly."
+notes: "LTV training job: uses pytorch_installed2 as sole package source with maskedtensor/core.py fix. Removed pypackages from sys.path, copied core.py to pytorch_installed2."
