@@ -12,6 +12,35 @@ From: nvidia/cuda:12.1.0-runtime-ubuntu22.04
     mkdir -p /home/user/data
     chmod 755 /home/user
 
+
+    # --- Merged from setup.sh ---
+    pip install --break-system-packages uv 2>/dev/null || pip install uv 2>/dev/null || true
+    export UV_SYSTEM_PYTHON=1 UV_BREAK_SYSTEM_PACKAGES=1
+    set -e
+    
+    # NOTE: setup.sh runs during container build on the host with NO INTERNET.
+    # We CANNOT download packages here. All packages are pre-installed in the workspace.
+    
+    # CRITICAL FIX: Remove torch/_C directories from ALL torch installations.
+    # The _C/ directory is a namespace package stub that conflicts with _C.so,
+    # causing ModuleNotFoundError: torch._C.
+    for _torch_dir in \
+        /home/user/pytorch_lib/torch \
+        /home/user/pypackages/torch \
+        /home/user/pytorch_fresh/torch \
+        /home/user/pytorch_installed2/torch \
+        /usr/local/pypackages/torch \
+        /opt/pypackages/torch; do
+        if [ -d "$_torch_dir/_C" ]; then
+            rm -rf "$_torch_dir/_C"
+            echo "REMOVED: $_torch_dir/_C"
+        fi
+    done
+    
+    # Increase CSV field limit for transformers compatibility
+    mkdir -p /home/user/pytorch_lib
+    echo 'import sys, csv; csv.field_size_limit(sys.maxsize)' > /home/user/pytorch_lib/sitecustomize.py
+
 %environment
     export HOME=/home/user
     export PYTHONUNBUFFERED=1

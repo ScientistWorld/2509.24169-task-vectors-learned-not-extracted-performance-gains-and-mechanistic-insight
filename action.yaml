@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "LTV training job: uses pytorch_installed2 as sole package source with maskedtensor/core.py fix. Removed pypackages from sys.path, copied core.py to pytorch_installed2."
+notes: "LTV training job v3: pytorch_installed2 sole source, maskedtensor/core.py fixed, simplified sys.path."
