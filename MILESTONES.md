@@ -24,5 +24,11 @@
 - Patched all shell entrypoints to use `${PYTHONPATH:-}` and remain portable across clean containers and interactive shells.
 - Resubmitting the same corrected SST-2 standard plus P={4} flexibility job; no higher milestone is claimed until artifacts exist.
 
+### [2026-05-22 13:49] - core_claim
+- Job `ce5c4e08-895` completed successfully with the corrected Appendix B 100-sample-per-epoch training loop.
+- SST-2 last-token layer 14 supports the core claim: LTV 85.55% versus zero-shot 81.19% and Vanilla TV 70.41%.
+- The position-4 comparison did not support a higher milestone: LTV 81.31% was essentially zero-shot and slightly below Vanilla TV 81.42%.
+- Expanded `scripts/run.sh` and `scripts/reproduce.sh` to rerun an early/middle/late last-token layer sweep plus the position-4 comparison before claiming `core_claim_plus`.
+
 ## Stop Justification
-- Not stopping this turn; submitting a follow-up job to test the flexibility setting and regenerate the primary result under the corrected training protocol.
+- Not stopping this turn; submitting a follow-up job to regenerate the corrected layer sweep and position-4 comparison in one validated run.

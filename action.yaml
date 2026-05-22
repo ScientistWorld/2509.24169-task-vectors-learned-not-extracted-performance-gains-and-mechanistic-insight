@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Retry after job 5ba61c80-ecf reached scripts/run.sh but failed on unset PYTHONPATH under set -u. Shell entrypoints now tolerate a clean environment; rerun SST-2 mid-layer LTV/Vanilla TV plus Table 1 position-4 flexibility comparison under the Appendix B 100-sample-per-epoch loop."
+notes: "Core corrected SST-2 result succeeded in job ce5c4e08-895, but the scaled position-4 comparison did not support flexibility. Run expanded corrected coverage: early/middle/late last-token LTV layer sweep with Vanilla TV plus the position-4 comparison, then validate scores."

@@ -13,8 +13,9 @@ export HF_DATASETS_CACHE=/home/user/data/downloads/hf_cache/datasets
 export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 
 export DATASETS=${DATASETS:-sst2}
-export LAYERS=${LAYERS:-14}
 export EPOCHS=${EPOCHS:-10}
+STANDARD_LAYERS=${STANDARD_LAYERS:-0,14,21}
+POSITION_LAYERS=${POSITION_LAYERS:-14}
 MODEL_PATH=${MODEL_PATH:-/home/user/data/downloads/Qwen2.5-1.5B-Instruct}
 
 python3 --version
@@ -32,12 +33,12 @@ rm -f /home/user/checkpoints/results_sst2*.json \
       /home/user/checkpoints/results_vanilla_sst2*.json \
       /home/user/scoring/scores.json
 
-echo "=== Standard mid-layer last-token LTV and Vanilla TV ==="
-POSITION=-1 bash scripts/method.sh "$MODEL_PATH" "$DATASETS"
+echo "=== Standard last-token LTV layer sweep and Vanilla TV ==="
+LAYERS="$STANDARD_LAYERS" POSITION=-1 bash scripts/method.sh "$MODEL_PATH" "$DATASETS"
 POSITION=-1 LAYER=14 bash scripts/baseline.sh "$MODEL_PATH" "$DATASETS"
 
 echo "=== Flexibility setting: mid-layer position 4 ==="
-POSITION=4 bash scripts/method.sh "$MODEL_PATH" "$DATASETS"
+LAYERS="$POSITION_LAYERS" POSITION=4 bash scripts/method.sh "$MODEL_PATH" "$DATASETS"
 POSITION=4 LAYER=14 bash scripts/baseline.sh "$MODEL_PATH" "$DATASETS"
 
 python3 validate.py --compare

@@ -81,6 +81,14 @@ Job `5ba61c80-ecf` reached `scripts/run.sh` but failed before training:
 - Updated all shell entrypoints to use `${PYTHONPATH:-}` so they work in clean compute environments and standalone interactive shells.
 - No new artifacts were produced; resubmitting the same corrected SST-2 standard plus `P={4}` flexibility job.
 
+Job `ce5c4e08-895` completed the corrected Appendix B sampling run:
+
+- Last-token SST-2 layer 14: zero-shot 81.19%, Vanilla TV 70.41%, LTV 85.55% (+4.36 over zero-shot, +15.14 over Vanilla TV).
+- Position-4 SST-2 layer 14: zero-shot 81.19%, Vanilla TV 81.42%, LTV 81.31%. This does not support the paper's different-position flexibility claim in the scaled Qwen2.5-1.5B setting.
+- `python3 validate.py --compare` passed and `scoring/scores.json` now contains both the primary last-token result and the position-4 comparison.
+- Updated `scripts/run.sh` and `scripts/reproduce.sh` to regenerate a corrected early/middle/late last-token layer sweep plus the position-4 comparison in one pass.
+- Next submitted job reruns that expanded coverage; if another last-token layer also improves over zero-shot and Vanilla TV, this will support `core_claim_plus`.
+
 ## Remaining
 
 - Higher milestones would require additional paper datasets such as TREC/SNLI/RTE or reproducing the Myopic generation experiment.
@@ -98,6 +106,7 @@ Job `5ba61c80-ecf` reached `scripts/run.sh` but failed before training:
 - Earlier successful SST-2 jobs trained on the whole train subset each epoch. The implementation has been corrected to the paper's 100-sample-per-epoch protocol, and the next job will regenerate the primary artifacts under that protocol.
 - Job `63c90a37-9e7` failed at container/script startup before entering the reproduction script. The rerun removes process-substitution logging to avoid early shell startup failure under `apptainer --containall`.
 - Job `5ba61c80-ecf` exposed a clean-environment startup bug from an unset `PYTHONPATH`; all shell entrypoints now tolerate an unset variable.
+- Job `ce5c4e08-895` confirmed the corrected one-vector LTV core result, but the scaled position-4 run was essentially tied with zero-shot and Vanilla TV. The next run expands along layer depth rather than relying on that weak position-4 setting.
 
 ## Deviations from Paper
 
