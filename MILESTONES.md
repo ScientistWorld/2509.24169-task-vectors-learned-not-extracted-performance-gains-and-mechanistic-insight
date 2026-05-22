@@ -59,4 +59,4 @@
 - `python3 validate.py --compare` and shell syntax checks passed.
 
 ## Stop Justification
-- Final verification complete. The workspace is ready for gym use at `core_claim`; higher milestones require another successful dataset or paper flexibility setting.
+- Completed at milestone `core_claim`.
