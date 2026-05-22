@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: false
-milestone: method_runs
-notes: "LTV training job v5: fixed all broken packages (idna, certifi, fsspec, pyarrow, maskedtensor), rewrote data loaders to avoid datasets/pandas deps, preprocessed SST-2 to JSON. All imports verified on login node."
+test: true
+milestone: none
+notes: "Smoke-test the packaged reproduction: build dependencies, load Qwen2.5-1.5B-Instruct from data/downloads, train mid-layer LTVs on held-out SST-2/Antonym/Capital splits, and write artifact-scored results."
