@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "configuration_holdout split; 9 train metrics and 9 test metrics across zero_shot/ltv/vanilla_tv; train/test method ids match; LTV accuracy 83.64 train vs 81.31 test, gain drops from 2.45pp to 0.11pp on the single held-out position-4 artifact; no nulls, no paper-agreement metrics."
+notes: "Packaging audit complete: Qwen download command is executable/public, URLs resolve, tracked SST-2 JSON is present, no committed shared paths or path mismatches found."
