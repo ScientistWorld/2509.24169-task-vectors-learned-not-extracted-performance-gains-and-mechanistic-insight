@@ -25,8 +25,8 @@
           "trainable_param_count": 0.0
         },
         "ltv": {
-          "dataset_avg_accuracy": 85.55045871559633,
-          "accuracy_gain_over_zero_shot": 4.357798165137616,
+          "dataset_avg_accuracy": 88.18807339449542,
+          "accuracy_gain_over_zero_shot": 6.9954128440366965,
           "trainable_param_count": 1536
         },
         "vanilla_tv": {
@@ -62,8 +62,8 @@
       "layer": 14,
       "position": -1,
       "zero_shot": 0.8119266055045872,
-      "ltv": 0.8555045871559633,
-      "improvement": 0.04357798165137616,
+      "ltv": 0.8818807339449541,
+      "improvement": 0.06995412844036697,
       "trainable_param_count": 1536
     }
   },
@@ -97,6 +97,38 @@
       "zero_shot": 0.8119266055045872,
       "vanilla_tv": 0.8142201834862385,
       "improvement": 0.002293577981651307,
+      "trainable_param_count": 1536
+    }
+  },
+  "per_layer_sst2": {
+    "zero_shot_layer0": {
+      "accuracy": 81.19266055045871,
+      "accuracy_gain_over_zero_shot": 0.0,
+      "trainable_param_count": 0.0
+    },
+    "ltv_layer0": {
+      "accuracy": 81.53669724770643,
+      "accuracy_gain_over_zero_shot": 0.34403669724770714,
+      "trainable_param_count": 1536
+    },
+    "zero_shot_layer14": {
+      "accuracy": 81.19266055045871,
+      "accuracy_gain_over_zero_shot": 0.0,
+      "trainable_param_count": 0.0
+    },
+    "ltv_layer14": {
+      "accuracy": 88.18807339449542,
+      "accuracy_gain_over_zero_shot": 6.9954128440366965,
+      "trainable_param_count": 1536
+    },
+    "zero_shot_layer21": {
+      "accuracy": 81.19266055045871,
+      "accuracy_gain_over_zero_shot": 0.0,
+      "trainable_param_count": 0.0
+    },
+    "ltv_layer21": {
+      "accuracy": 81.19266055045871,
+      "accuracy_gain_over_zero_shot": 0.0,
       "trainable_param_count": 1536
     }
   }
