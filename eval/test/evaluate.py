@@ -112,6 +112,21 @@ def add_slice_marker(records_by_dataset, slice_name):
     }
 
 
+def zero_shot_records(records_by_dataset, slice_name):
+    return {
+        dataset: {
+            "dataset": record["dataset"],
+            "layer": record["layer"],
+            "position": record["position"],
+            "zero_shot": record["zero_shot"],
+            "improvement": 0.0,
+            "trainable_param_count": 0,
+            "slice": slice_name,
+        }
+        for dataset, record in records_by_dataset.items()
+    }
+
+
 def summarize(records_by_dataset, value_key, param_count=True):
     records = list(records_by_dataset.values())
     if not records:
@@ -161,7 +176,7 @@ def candidate_scores(input_dir):
         zero_summary = summarize_zero_shot(zero_source)
         if zero_summary is not None:
             results[method_key(root_label, "zero_shot")] = zero_summary
-            per_dataset[method_key(root_label, "zero_shot")] = add_slice_marker(zero_source, "test")
+            per_dataset[method_key(root_label, "zero_shot")] = zero_shot_records(zero_source, "test")
 
         ltv_summary = summarize(ltv_records, "ltv")
         if ltv_summary is not None:

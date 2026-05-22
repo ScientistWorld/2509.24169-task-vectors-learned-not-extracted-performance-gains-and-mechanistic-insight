@@ -60,9 +60,8 @@
         "layer": 0,
         "position": -1,
         "zero_shot": 0.8119266055045872,
-        "ltv": 0.8153669724770642,
-        "improvement": 0.0034403669724770714,
-        "trainable_param_count": 1536,
+        "improvement": 0.0,
+        "trainable_param_count": 0,
         "slice": "train"
       },
       "sst2::layer14": {
@@ -70,9 +69,8 @@
         "layer": 14,
         "position": -1,
         "zero_shot": 0.8119266055045872,
-        "ltv": 0.8818807339449541,
-        "improvement": 0.06995412844036697,
-        "trainable_param_count": 1536,
+        "improvement": 0.0,
+        "trainable_param_count": 0,
         "slice": "train"
       },
       "sst2::layer21": {
@@ -80,9 +78,8 @@
         "layer": 21,
         "position": -1,
         "zero_shot": 0.8119266055045872,
-        "ltv": 0.8119266055045872,
         "improvement": 0.0,
-        "trainable_param_count": 1536,
+        "trainable_param_count": 0,
         "slice": "train"
       }
     },
