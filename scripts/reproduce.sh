@@ -3,7 +3,7 @@
 set -e
 
 cd /home/user
-export PYTHONPATH="/home/user:$PYTHONPATH"
+export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export HF_HOME=/home/user/data/downloads/hf_cache

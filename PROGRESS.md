@@ -75,6 +75,12 @@ Job `63c90a37-9e7` failed before `scripts/run.sh` emitted any output:
 - Removed the fragile process-substitution tee from `scripts/run.sh`; scheduler logs already capture stdout/stderr, and the script now has a plain shell error trap plus a model-path preflight check.
 - Resubmitting the same corrected SST-2 standard plus `P={4}` flexibility job on a 1-GPU test node because the reduced single-layer run should fit within the one-hour limit.
 
+Job `5ba61c80-ecf` reached `scripts/run.sh` but failed before training:
+
+- The clean Apptainer environment did not define `PYTHONPATH`, and `set -u` made `export PYTHONPATH="/home/user:$PYTHONPATH"` exit immediately.
+- Updated all shell entrypoints to use `${PYTHONPATH:-}` so they work in clean compute environments and standalone interactive shells.
+- No new artifacts were produced; resubmitting the same corrected SST-2 standard plus `P={4}` flexibility job.
+
 ## Remaining
 
 - Higher milestones would require additional paper datasets such as TREC/SNLI/RTE or reproducing the Myopic generation experiment.
@@ -91,6 +97,7 @@ Job `63c90a37-9e7` failed before `scripts/run.sh` emitted any output:
 - The multi-layer SST-2 run is retained as diagnostic evidence rather than a separate scored experiment because `reference.json` must only contain paper-reported comparable experiment groups.
 - Earlier successful SST-2 jobs trained on the whole train subset each epoch. The implementation has been corrected to the paper's 100-sample-per-epoch protocol, and the next job will regenerate the primary artifacts under that protocol.
 - Job `63c90a37-9e7` failed at container/script startup before entering the reproduction script. The rerun removes process-substitution logging to avoid early shell startup failure under `apptainer --containall`.
+- Job `5ba61c80-ecf` exposed a clean-environment startup bug from an unset `PYTHONPATH`; all shell entrypoints now tolerate an unset variable.
 
 ## Deviations from Paper
 

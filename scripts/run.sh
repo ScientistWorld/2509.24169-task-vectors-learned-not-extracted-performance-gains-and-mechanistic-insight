@@ -10,7 +10,7 @@ export TRANSFORMERS_OFFLINE=1
 export HF_HOME=/home/user/data/downloads/hf_cache
 export TRANSFORMERS_CACHE=/home/user/data/downloads/hf_cache
 export HF_DATASETS_CACHE=/home/user/data/downloads/hf_cache/datasets
-export PYTHONPATH="/home/user:$PYTHONPATH"
+export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 
 export DATASETS=${DATASETS:-sst2}
 export LAYERS=${LAYERS:-14}

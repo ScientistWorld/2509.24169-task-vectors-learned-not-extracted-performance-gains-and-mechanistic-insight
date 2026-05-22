@@ -3,7 +3,7 @@
 set -e
 
 cd /home/user
-export PYTHONPATH="/home/user:$PYTHONPATH"
+export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 
 mkdir -p scoring
 

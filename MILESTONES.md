@@ -19,5 +19,10 @@
 - Removed process-substitution tee logging from `scripts/run.sh`, added a plain error trap and model preflight check, and kept the same corrected SST-2 standard plus P={4} flexibility target.
 - Resubmitting on a 1-GPU test node; no higher milestone is claimed until the rerun returns usable artifacts.
 
+### [2026-05-22 13:42] - core_claim
+- Job `5ba61c80-ecf` reached `scripts/run.sh` but failed because `PYTHONPATH` was unset in the clean compute environment under `set -u`.
+- Patched all shell entrypoints to use `${PYTHONPATH:-}` and remain portable across clean containers and interactive shells.
+- Resubmitting the same corrected SST-2 standard plus P={4} flexibility job; no higher milestone is claimed until artifacts exist.
+
 ## Stop Justification
 - Not stopping this turn; submitting a follow-up job to test the flexibility setting and regenerate the primary result under the corrected training protocol.
