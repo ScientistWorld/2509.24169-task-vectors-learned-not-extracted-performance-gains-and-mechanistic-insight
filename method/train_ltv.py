@@ -335,7 +335,8 @@ def main(args=None):
         }
 
         # Save checkpoint
-        checkpoint_path = os.path.join(args.output_dir, f"ltv_{args.dataset}_layer{layer}.pt")
+        pos_suffix = f"_pos{args.injection_position}" if args.injection_position != -1 else ""
+        checkpoint_path = os.path.join(args.output_dir, f"ltv_{args.dataset}_layer{layer}{pos_suffix}.pt")
         np.save(checkpoint_path, theta)
         print(f"Saved checkpoint to {checkpoint_path}")
 
@@ -345,7 +346,8 @@ def main(args=None):
         print(f"Layer {layer}: LTV={res['ltv_accuracy']:.4f}, ZS={res['zero_shot_accuracy']:.4f}, Δ={res['improvement']:+.4f}")
 
     # Save results
-    results_path = os.path.join(args.output_dir, f"results_{args.dataset}.json")
+    pos_suffix = f"_pos{args.injection_position}" if args.injection_position != -1 else ""
+    results_path = os.path.join(args.output_dir, f"results_{args.dataset}{pos_suffix}.json")
     with open(results_path, "w") as f:
         json.dump({
             "model": args.model,

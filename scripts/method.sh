@@ -9,8 +9,9 @@ MODEL=${1:-/home/user/data/downloads/Qwen2.5-1.5B-Instruct}
 DATASETS=${2:-sst2}
 EPOCHS=${EPOCHS:-10}
 LAYERS=${LAYERS:-14}
+POSITION=${POSITION:--1}
 
-echo "Running LTV method with model=$MODEL datasets=$DATASETS"
+echo "Running LTV method with model=$MODEL datasets=$DATASETS layers=$LAYERS position=$POSITION"
 
 mkdir -p /home/user/checkpoints
 
@@ -21,6 +22,7 @@ for DATASET in "${DATASET_LIST[@]}"; do
         --model "$MODEL" \
         --dataset "$DATASET" \
         --layers "$LAYERS" \
+        --injection_position "$POSITION" \
         --epochs "$EPOCHS" \
         --patience 2 \
         --output_dir /home/user/checkpoints

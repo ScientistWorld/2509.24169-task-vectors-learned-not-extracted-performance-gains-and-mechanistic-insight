@@ -346,9 +346,15 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
     val_indices = indices[n_train:]
 
     if verbose:
-        print(f"  Training LTV: {len(train_indices)} train, {len(val_indices)} val, epochs={num_epochs}, batch={batch_size}")
+        per_epoch = min(100, len(train_indices))
+        print(
+            f"  Training LTV: {len(train_indices)} train, {len(val_indices)} val, "
+            f"epochs={num_epochs}, batch={batch_size}, sampled_per_epoch={per_epoch}"
+        )
 
     candidate_labels = sorted({str(label) for label in labels})
+
+    epoch_sample_size = min(100, len(train_indices))
 
     for epoch in range(num_epochs):
         # Training
@@ -356,11 +362,11 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
         train_correct = 0
         train_count = 0
 
-        # Shuffle training data
-        random.shuffle(train_indices)
+        # The paper samples 100 training examples per epoch, or all if fewer.
+        epoch_train_indices = random.sample(train_indices, epoch_sample_size)
 
-        for i in range(0, len(train_indices), batch_size):
-            batch_idx = train_indices[i:i+batch_size]
+        for i in range(0, len(epoch_train_indices), batch_size):
+            batch_idx = epoch_train_indices[i:i+batch_size]
             batch_labels = [labels[j] for j in batch_idx]
             batch_prompts = [prompts[j] for j in batch_idx]
 

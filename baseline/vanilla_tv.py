@@ -41,7 +41,15 @@ def final_positions(attention_mask):
     return attention_mask.sum(dim=1).to(attention_mask.device) - 1
 
 
-def collect_last_hidden(wrapper, prompts, layer, batch_size):
+def selected_positions(attention_mask, position):
+    if position == -1:
+        return final_positions(attention_mask)
+    if position < 0:
+        return final_positions(attention_mask) + position + 1
+    return torch.full((attention_mask.shape[0],), position, device=attention_mask.device, dtype=torch.long)
+
+
+def collect_hidden(wrapper, prompts, layer, position, batch_size):
     states = []
     device = wrapper.device
     with torch.no_grad():
@@ -55,14 +63,14 @@ def collect_last_hidden(wrapper, prompts, layer, batch_size):
             )
             hidden = outputs.hidden_states[layer + 1]
             rows = torch.arange(hidden.shape[0], device=device)
-            positions = final_positions(attention_mask)
+            positions = selected_positions(attention_mask, position).clamp(0, hidden.shape[1] - 1)
             states.append(hidden[rows, positions, :].float().cpu())
     return torch.cat(states, dim=0)
 
 
-def extract_vanilla_tv(wrapper, zs_prompts, icl_prompts, layer, batch_size):
-    zs_hidden = collect_last_hidden(wrapper, zs_prompts, layer, batch_size)
-    icl_hidden = collect_last_hidden(wrapper, icl_prompts, layer, batch_size)
+def extract_vanilla_tv(wrapper, zs_prompts, icl_prompts, layer, position, batch_size):
+    zs_hidden = collect_hidden(wrapper, zs_prompts, layer, position, batch_size)
+    icl_hidden = collect_hidden(wrapper, icl_prompts, layer, position, batch_size)
     return (icl_hidden - zs_hidden).mean(dim=0).numpy()
 
 
@@ -71,6 +79,7 @@ def main():
     parser.add_argument("--model", default="/home/user/data/downloads/Qwen2.5-1.5B-Instruct")
     parser.add_argument("--dataset", default="sst2")
     parser.add_argument("--layer", type=int, default=14)
+    parser.add_argument("--position", type=int, default=-1)
     parser.add_argument("--shots", type=int, default=8)
     parser.add_argument("--pool_size", type=int, default=64)
     parser.add_argument("--batch_size", type=int, default=8)
@@ -93,7 +102,7 @@ def main():
     wrapper = LTVModelWithInjection(
         model_name=args.model,
         injection_layers=[args.layer],
-        injection_positions=[-1],
+        injection_positions=[args.position],
         device=device,
     )
 
@@ -112,6 +121,7 @@ def main():
         query_prompts,
         icl_prompts,
         layer=args.layer,
+        position=args.position,
         batch_size=args.batch_size,
     )
 
@@ -122,17 +132,19 @@ def main():
         test_labels,
         theta,
         injection_layers=[args.layer],
-        injection_positions=[-1],
+        injection_positions=[args.position],
     )
 
-    np.save(os.path.join(args.output_dir, f"vanilla_tv_{args.dataset}_layer{args.layer}.pt"), theta)
-    output_path = os.path.join(args.output_dir, f"results_vanilla_{args.dataset}.json")
+    pos_suffix = f"_pos{args.position}" if args.position != -1 else ""
+    np.save(os.path.join(args.output_dir, f"vanilla_tv_{args.dataset}_layer{args.layer}{pos_suffix}.pt"), theta)
+    output_path = os.path.join(args.output_dir, f"results_vanilla_{args.dataset}{pos_suffix}.json")
     with open(output_path, "w") as f:
         json.dump(
             {
                 "model": args.model,
                 "dataset": args.dataset,
                 "layer": args.layer,
+                "injection_position": args.position,
                 "shots": args.shots,
                 "pool_size": pool_size,
                 "extraction_split": "train",

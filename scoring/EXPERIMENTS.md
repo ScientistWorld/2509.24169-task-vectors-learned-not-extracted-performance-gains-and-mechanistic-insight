@@ -12,3 +12,9 @@ numbers are comparable to the paper's accuracy scale. It also reports the accura
 gain over zero-shot and the number of trained parameters used by the steering
 artifact. The score artifact also includes non-scored per-layer SST-2 diagnostics
 when multiple layer runs are available.
+
+## flexibility_table_llama31_8b
+Tests whether the same kind of compact steering artifact still works when applied
+away from the final token position. This is a scaled version of the paper's
+different-position comparison and is meant to catch methods that only work in the
+standard final-token setting.

@@ -11,8 +11,8 @@ export HF_DATASETS_CACHE=/home/user/data/downloads/hf_cache/datasets
 export PYTHONPATH="/home/user:$PYTHONPATH"
 
 export DATASETS=${DATASETS:-sst2}
-export LAYERS=${LAYERS:-0,14,21}
-export EPOCHS=${EPOCHS:-6}
+export LAYERS=${LAYERS:-14}
+export EPOCHS=${EPOCHS:-10}
 
 python3 --version
 python3 - <<'PY'
@@ -22,4 +22,16 @@ if torch.cuda.is_available():
     print(torch.cuda.get_device_name(0))
 PY
 
-bash scripts/reproduce.sh 2>&1 | tee /home/user/logs/job.log
+rm -f /home/user/checkpoints/results_sst2*.json \
+      /home/user/checkpoints/results_vanilla_sst2*.json \
+      /home/user/scoring/scores.json
+
+echo "=== Standard mid-layer last-token LTV and Vanilla TV ==="
+POSITION=-1 bash scripts/method.sh /home/user/data/downloads/Qwen2.5-1.5B-Instruct "$DATASETS"
+POSITION=-1 LAYER=14 bash scripts/baseline.sh /home/user/data/downloads/Qwen2.5-1.5B-Instruct "$DATASETS"
+
+echo "=== Flexibility setting: mid-layer position 4 ==="
+POSITION=4 bash scripts/method.sh /home/user/data/downloads/Qwen2.5-1.5B-Instruct "$DATASETS"
+POSITION=4 LAYER=14 bash scripts/baseline.sh /home/user/data/downloads/Qwen2.5-1.5B-Instruct "$DATASETS"
+
+python3 validate.py --compare

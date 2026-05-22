@@ -3,6 +3,7 @@
 ## What Works
 
 - LTV training implementation following the paper's algorithm (AdamW, lr=0.001, weight_decay=0.01)
+- Per-epoch LTV training now follows the paper's Appendix B sampling rule: 100 randomly sampled training examples per epoch, or the full split if smaller
 - Hidden state injection via PyTorch forward hooks
 - Zero-shot evaluation baseline
 - Candidate-label scoring for task accuracy, matching label-probability evaluation rather than unconstrained vocabulary argmax
@@ -13,6 +14,7 @@
 - Environment setup (container.def, setup.sh)
 - Qwen2.5-1.5B-Instruct model is used through `data/downloads/Qwen2.5-1.5B-Instruct`
 - Full-answer token likelihood scoring for labels, including multi-token answers such as "New Delhi" and "Mexico City"
+- Position-aware result artifacts for last-token and P={4} flexibility experiments
 
 ## Results
 
@@ -53,6 +55,12 @@ Job `3d38fe6c-411` ran the audited package with the train-split Vanilla TV basel
 - Layer diagnostics: layer 0 LTV 90.94% (+9.75), layer 14 LTV 90.71% (+9.52), layer 21 LTV 86.12% (+4.93), all versus the same 81.19% zero-shot baseline.
 - `python3 validate.py --compare` passes; `scores.json` keeps only paper-matched experiments under `experiments` and records the multi-layer SST-2 evidence as diagnostic output.
 
+Current turn update before submission:
+
+- Fixed the LTV training loop to sample 100 train examples per epoch as described in Appendix B.
+- Added position-aware artifact names and evaluator support so the Table 1 different-position setting, `P={4}`, can be scored without overwriting the standard `P={-1}` result.
+- Next submitted job reruns the standard mid-layer SST-2 LTV/Vanilla TV comparison and adds the `P={4}` flexibility comparison under the same Qwen2.5-1.5B scaled setup.
+
 ## Remaining
 
 - Higher milestones would require additional paper datasets such as TREC/SNLI/RTE or reproducing the Myopic generation experiment.
@@ -67,6 +75,7 @@ Job `3d38fe6c-411` ran the audited package with the train-split Vanilla TV basel
 - TREC/SNLI/RTE are not part of the first submitted run.
 - SST-2 is stored as tracked JSON for offline compute use.
 - The multi-layer SST-2 run is retained as diagnostic evidence rather than a separate scored experiment because `reference.json` must only contain paper-reported comparable experiment groups.
+- Earlier successful SST-2 jobs trained on the whole train subset each epoch. The implementation has been corrected to the paper's 100-sample-per-epoch protocol, and the next job will regenerate the primary artifacts under that protocol.
 
 ## Deviations from Paper
 

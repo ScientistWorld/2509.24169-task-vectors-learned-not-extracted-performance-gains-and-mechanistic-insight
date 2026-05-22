@@ -20,11 +20,13 @@ def load_result_files(input_dir):
         with open(path) as f:
             payload = json.load(f)
         dataset = payload.get("dataset") or os.path.basename(path).removeprefix("results_").removesuffix(".json")
+        position = int(payload.get("injection_position", -1))
         for layer, values in payload.get("results", {}).items():
             records.append(
                 {
                     "dataset": dataset,
                     "layer": int(layer),
+                    "position": position,
                     "zero_shot": float(values["zero_shot_accuracy"]),
                     "ltv": float(values["ltv_accuracy"]),
                     "improvement": float(values["improvement"]),
@@ -41,11 +43,13 @@ def load_vanilla_result_files(input_dir):
         with open(path) as f:
             payload = json.load(f)
         dataset = payload.get("dataset") or os.path.basename(path).removeprefix("results_vanilla_").removesuffix(".json")
+        position = int(payload.get("injection_position", -1))
         for layer, values in payload.get("results", {}).items():
             records.append(
                 {
                     "dataset": dataset,
                     "layer": int(layer),
+                    "position": position,
                     "zero_shot": float(values["zero_shot_accuracy"]),
                     "vanilla_tv": float(values["vanilla_tv_accuracy"]),
                     "improvement": float(values["improvement"]),
@@ -58,7 +62,22 @@ def load_vanilla_result_files(input_dir):
 def pick_midlayer_records(records):
     by_dataset = {}
     for record in records:
+        if record.get("position", -1) != -1:
+            continue
         by_dataset.setdefault(record["dataset"], []).append(record)
+
+    selected = {}
+    for dataset, dataset_records in by_dataset.items():
+        dataset_records = sorted(dataset_records, key=lambda r: r["layer"])
+        selected[dataset] = dataset_records[len(dataset_records) // 2]
+    return selected
+
+
+def pick_records_by_position(records, position):
+    by_dataset = {}
+    for record in records:
+        if record.get("position", -1) == position:
+            by_dataset.setdefault(record["dataset"], []).append(record)
 
     selected = {}
     for dataset, dataset_records in by_dataset.items():
@@ -70,6 +89,8 @@ def pick_midlayer_records(records):
 def build_layer_diagnostics(records):
     by_dataset = {}
     for record in records:
+        if record.get("position", -1) != -1:
+            continue
         by_dataset.setdefault(record["dataset"], []).append(record)
 
     sst2_records = sorted(by_dataset.get("sst2", []), key=lambda r: r["layer"])
@@ -105,20 +126,22 @@ def build_scores(records, output_path, vanilla_records=None):
     avg_improvement = 100.0 * (mean(improvement_values) if improvement_values else 0.0)
     avg_trainable_params = mean([record["trainable_param_count"] for record in selected.values()]) if selected else 0.0
 
-    main_results = {
-        "zero_shot": {
-            "dataset_avg_accuracy": avg_zs,
-            "accuracy_gain_over_zero_shot": 0.0,
-            "trainable_param_count": 0.0,
-        },
-        "ltv": {
-            "dataset_avg_accuracy": avg_ltv,
-            "accuracy_gain_over_zero_shot": avg_improvement,
-            "trainable_param_count": avg_trainable_params,
-        },
-    }
+    main_results = {}
+    if selected:
+        main_results = {
+            "zero_shot": {
+                "dataset_avg_accuracy": avg_zs,
+                "accuracy_gain_over_zero_shot": 0.0,
+                "trainable_param_count": 0.0,
+            },
+            "ltv": {
+                "dataset_avg_accuracy": avg_ltv,
+                "accuracy_gain_over_zero_shot": avg_improvement,
+                "trainable_param_count": avg_trainable_params,
+            },
+        }
 
-    if selected_vanilla:
+    if selected and selected_vanilla:
         vanilla_values = [record["vanilla_tv"] for record in selected_vanilla.values()]
         vanilla_improvements = [record["improvement"] for record in selected_vanilla.values()]
         vanilla_params = [record["trainable_param_count"] for record in selected_vanilla.values()]
@@ -128,8 +151,9 @@ def build_scores(records, output_path, vanilla_records=None):
             "trainable_param_count": mean(vanilla_params),
         }
 
-    experiments = {
-        "ltv_layer_sweeping_llama31_8b": {
+    experiments = {}
+    if selected:
+        experiments["ltv_layer_sweeping_llama31_8b"] = {
             "description": "Scaled reproduction: artifact-scored LTV versus zero-shot at mid-layer last-token injection on Qwen2.5-1.5B-Instruct.",
             "weight": 1.0,
             "primary_metric": "dataset_avg_accuracy",
@@ -140,7 +164,29 @@ def build_scores(records, output_path, vanilla_records=None):
             },
             "results": main_results,
         }
-    }
+    selected_pos4 = pick_records_by_position(records, 4)
+    selected_vanilla_pos4 = pick_records_by_position(vanilla_records or [], 4)
+    if selected_pos4:
+        pos4_ltv_values = [record["ltv"] for record in selected_pos4.values()]
+        flexibility_results = {
+            "diff_pos_ltv": {
+                "accuracy": 100.0 * mean(pos4_ltv_values),
+            }
+        }
+        if selected_vanilla_pos4:
+            pos4_vanilla_values = [record["vanilla_tv"] for record in selected_vanilla_pos4.values()]
+            flexibility_results["diff_pos_vanilla_tv"] = {
+                "accuracy": 100.0 * mean(pos4_vanilla_values),
+            }
+        experiments["flexibility_table_llama31_8b"] = {
+            "description": "Scaled reproduction of Table 1 different-position setting: mid-layer injection at token position 4 on Qwen2.5-1.5B-Instruct.",
+            "weight": 0.0,
+            "primary_metric": "accuracy",
+            "metrics": {
+                "accuracy": {"higher_is_better": True, "coefficient": 1.0},
+            },
+            "results": flexibility_results,
+        }
     scores = {
         "experiments": {
             **experiments
@@ -148,6 +194,10 @@ def build_scores(records, output_path, vanilla_records=None):
         "per_dataset": selected,
         "per_dataset_vanilla_tv": selected_vanilla,
     }
+    if selected_pos4:
+        scores["per_dataset_pos4"] = selected_pos4
+    if selected_vanilla_pos4:
+        scores["per_dataset_vanilla_tv_pos4"] = selected_vanilla_pos4
     layer_diagnostics = build_layer_diagnostics(records)
     if layer_diagnostics:
         scores["per_layer_sst2"] = layer_diagnostics
@@ -170,14 +220,19 @@ def main():
 
     vanilla_records = load_vanilla_result_files(args.input_dir)
     scores = build_scores(records, args.output, vanilla_records=vanilla_records)
-    result = scores["experiments"]["ltv_layer_sweeping_llama31_8b"]["results"]
     print(f"Wrote {args.output}")
-    print(
-        "Average accuracy: "
-        f"zero_shot={result['zero_shot']['dataset_avg_accuracy']:.4f}, "
-        f"ltv={result['ltv']['dataset_avg_accuracy']:.4f}, "
-        f"improvement={result['ltv']['accuracy_gain_over_zero_shot']:+.4f}"
-    )
+    if "ltv_layer_sweeping_llama31_8b" in scores["experiments"]:
+        result = scores["experiments"]["ltv_layer_sweeping_llama31_8b"]["results"]
+        print(
+            "Average accuracy: "
+            f"zero_shot={result['zero_shot']['dataset_avg_accuracy']:.4f}, "
+            f"ltv={result['ltv']['dataset_avg_accuracy']:.4f}, "
+            f"improvement={result['ltv']['accuracy_gain_over_zero_shot']:+.4f}"
+        )
+    if "flexibility_table_llama31_8b" in scores["experiments"]:
+        result = scores["experiments"]["flexibility_table_llama31_8b"]["results"]
+        ltv_acc = result["diff_pos_ltv"]["accuracy"]
+        print(f"Position-4 LTV accuracy: {ltv_acc:.4f}")
 
 
 if __name__ == "__main__":
