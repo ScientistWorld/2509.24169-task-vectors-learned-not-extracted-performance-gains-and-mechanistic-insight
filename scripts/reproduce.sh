@@ -14,7 +14,7 @@ echo "=== Step 1: Clear stale result artifacts ==="
 rm -f /home/user/checkpoints/results_*.json /home/user/scoring/scores.json
 
 MODEL_PATH=${MODEL_PATH:-/home/user/data/downloads/Qwen2.5-1.5B-Instruct}
-DATASETS=${DATASETS:-sst2}
+DATASETS=${DATASETS:-sst2,trec}
 STANDARD_LAYERS=${STANDARD_LAYERS:-0,14,21}
 POSITION_LAYERS=${POSITION_LAYERS:-14}
 

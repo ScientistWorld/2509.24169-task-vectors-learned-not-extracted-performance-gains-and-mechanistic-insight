@@ -1,5 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim
-notes: "Final verification complete: core_claim remains valid, method-agnostic docs cleaned, generated artifacts untracked, validate.py --compare passes."
+notes: "Run TREC as a second real paper dataset: train/evaluate mid-layer last-token LTV and Vanilla TV with the existing Qwen2.5-1.5B package, then validate scores."

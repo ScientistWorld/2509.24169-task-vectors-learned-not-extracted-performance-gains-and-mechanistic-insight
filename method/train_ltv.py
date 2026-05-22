@@ -78,24 +78,20 @@ def prepare_dataset_splits(dataset_name, all_data, model_name_for_doc=None):
 
     elif dataset_name == "trec":
         ds = all_data["trec"]
-        texts = list(ds["train"]["text"]) + list(ds["test"]["text"]) if "test" in ds else list(ds["train"]["text"])
-        labels_list = list(ds["train"]["label-coarse"]) + list(ds["test"]["label-coarse"]) if "test" in ds else list(ds["train"]["label-coarse"])
-
-        n_total = len(texts)
-        n_test = min(500, n_total // 5)
-        n_train_tv = n_test
-        n_train_sub = int(0.6 * n_train_tv)
+        train_records = list(ds["train"])
+        test_records = list(ds["test"])
+        n_test = min(500, len(test_records))
+        n_train_tv = min(n_test, len(train_records))
 
         for i in range(n_test):
-            ex = {"text": texts[i], "label-coarse": labels_list[i]}
+            ex = test_records[i]
             prompts_test.append(format_prompt(ex, dataset_name, include_label=False))
-            labels_test.append(labels_list[i])
+            labels_test.append(ex["label-coarse"])
 
         for i in range(n_train_tv):
-            ex = {"text": texts[i], "label-coarse": labels_list[i]}
-            if i < n_train_sub:
-                prompts_train.append(format_prompt(ex, dataset_name, include_label=False))
-                labels_train.append(labels_list[i])
+            ex = train_records[i]
+            prompts_train.append(format_prompt(ex, dataset_name, include_label=False))
+            labels_train.append(ex["label-coarse"])
 
     elif dataset_name == "snli":
         ds = all_data["snli"]

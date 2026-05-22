@@ -47,5 +47,10 @@
 - Removed generated cache, job, and trajectory artifacts from git tracking.
 - `python3 validate.py --compare` and shell syntax checks passed.
 
+### [2026-05-22 14:30] - core_claim
+- Added the real TREC paper dataset from verified canonical raw URLs, with local parsing and paper-matched coarse label prompts.
+- Updated download and reproduction scripts so TREC can be regenerated and included in the default end-to-end run.
+- Submitting a 1-GPU TREC mid-layer last-token LTV plus Vanilla TV run; milestone remains `core_claim` until the job produces positive artifacts.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Not stopping; submitting a TREC expansion job to attempt progress beyond `core_claim`.

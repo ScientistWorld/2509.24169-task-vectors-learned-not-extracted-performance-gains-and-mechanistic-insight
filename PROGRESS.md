@@ -103,9 +103,18 @@ Job `8c25ff97-953` completed the expanded corrected run:
 - Position-4 setting: zero-shot 81.19%, Vanilla TV 81.42%, LTV 81.31%. This remains a negative or neutral scaled diagnostic, not support for the paper's position-flexibility claim.
 - `python3 validate.py --compare` passed. The final packaged scores are real artifacts from the method/baseline runs, with the primary claim supported and the weak diagnostics documented.
 
+Current turn update before submission:
+
+- Added TREC, a second real paper dataset, using the canonical raw files from the source referenced by the HuggingFace `CogComp/trec` dataset script.
+- Verified the download URLs with HTTP 200 responses and fetched 5,452 training rows plus 500 test rows into `data/downloads/trec/`.
+- Added a package-local raw TREC parser and the paper's coarse-label prompt mapping: abbreviation, entity, description, human, location, and number.
+- Updated `scripts/download.sh` so a fresh clone can repopulate the TREC files without relying on local shared storage.
+- Updated `scripts/run.sh` to train/evaluate the LTV and Vanilla TV at the same mid-layer, last-token setting on TREC. If TREC improves along with the existing SST-2 artifact, this may support `core_claim_plus`.
+
 ## Remaining
 
-- Higher milestones would require additional paper datasets such as TREC/SNLI/RTE or reproducing the Myopic generation experiment.
+- Higher milestones require additional successful paper settings such as TREC/SNLI/RTE or reproducing the Myopic generation experiment.
+- The submitted TREC job is intended to test whether the current package can move beyond `core_claim` to a second real dataset.
 - The packaged default is intentionally SST-2 because it is the validated non-trivial setting that supports the core claim under the available budget.
 - The current expanded diagnostics are not strong enough to claim `core_claim_plus`; future work should add another validated dataset or a successful paper-matched flexibility setting before raising the milestone.
 
@@ -115,7 +124,7 @@ Job `8c25ff97-953` completed the expanded corrected run:
 - Previous submission also showed CUDA unavailable in the test run; the next submission requests a normal 1-GPU job and logs torch/CUDA status at startup.
 - `transformers==4.57.3` is paired with a compatible pre-1.0 `huggingface-hub==0.36.0` in `environment/setup.sh`.
 - The corrected job used CUDA successfully. Antonym and Capital remained weak after full-answer scoring; these small synthetic substitutes are not reliable enough to support a higher milestone on their own.
-- TREC/SNLI/RTE are not part of the first submitted run.
+- TREC is now implemented as a downloaded raw-file dataset and is being submitted for a GPU run; SNLI/RTE are not part of the current run.
 - SST-2 is stored as tracked JSON for offline compute use.
 - The multi-layer SST-2 run is retained as diagnostic evidence rather than a separate scored experiment because `reference.json` must only contain paper-reported comparable experiment groups.
 - Earlier successful SST-2 jobs trained on the whole train subset each epoch. The implementation has been corrected to the paper's 100-sample-per-epoch protocol, and the next job will regenerate the primary artifacts under that protocol.

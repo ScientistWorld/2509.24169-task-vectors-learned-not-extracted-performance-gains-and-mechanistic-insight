@@ -19,4 +19,14 @@ if [ ! -f data/sst2.json ]; then
     python3 data/preprocess.py
 fi
 
+mkdir -p data/downloads/trec
+if [ ! -f data/downloads/trec/train_5500.label ]; then
+    curl -L --fail https://cogcomp.seas.upenn.edu/Data/QA/QC/train_5500.label \
+        -o data/downloads/trec/train_5500.label
+fi
+if [ ! -f data/downloads/trec/TREC_10.label ]; then
+    curl -L --fail https://cogcomp.seas.upenn.edu/Data/QA/QC/TREC_10.label \
+        -o data/downloads/trec/TREC_10.label
+fi
+
 echo "Downloads ready."
