@@ -3,9 +3,9 @@
 set -e
 
 cd /home/user
-export PYTHONPATH="/home/user/pytorch_lib:$PYTHONPATH"
+export PYTHONPATH="/home/user:$PYTHONPATH"
 
-MODEL=${1:-/home/user/shared/models/Qwen2.5-1.5B-Instruct}
+MODEL=${1:-/home/user/data/downloads/Qwen2.5-1.5B-Instruct}
 DATASET=${2:-sst2}
 
 echo "Running baselines with model=$MODEL dataset=$DATASET"
@@ -13,8 +13,9 @@ echo "Running baselines with model=$MODEL dataset=$DATASET"
 python -c "
 import sys
 sys.path.insert(0, '/home/user')
-from data.loaders import load_all_datasets, format_prompt
-from eval.evaluate import prepare_dataset_splits, evaluate_zero_shot
+from data.loaders import load_all_datasets
+from method.train_ltv import prepare_dataset_splits
+from method.ltv import evaluate_zero_shot
 from method.ltv import LTVModelWithInjection
 import torch
 

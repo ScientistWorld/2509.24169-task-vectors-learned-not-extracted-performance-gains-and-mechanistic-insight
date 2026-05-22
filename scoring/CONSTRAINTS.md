@@ -8,7 +8,7 @@ throwing more resources at the problem.
 ## Model
 
 The scientist must use **Qwen2.5-1.5B-Instruct** (or its weights) as the base model.
-The model weights are located at `/home/user/shared/models/Qwen2.5-1.5B-Instruct/`.
+The model weights are loaded from `data/downloads/Qwen2.5-1.5B-Instruct/`, repopulated by `scripts/download.sh`.
 - Architecture: Qwen2 (causal decoder-only Transformer)
 - Parameters: ~1.5B
 - Hidden dimension: 1536
@@ -21,7 +21,7 @@ The model weights are located at `/home/user/shared/models/Qwen2.5-1.5B-Instruct
 ## Data
 
 The scientist must use only the datasets provided in the evaluation:
-- **SST-2**: Binary sentiment classification (positive/negative). Parquet files at `/home/user/data/sst2/data/`.
+- **SST-2**: Binary sentiment classification (positive/negative). JSON file at `data/sst2.json`.
 - **Antonym**: Word-to-antonym transformation. Synthetic dataset created by the data loader.
 - **Capital**: Country-to-capital mapping. Synthetic dataset created by the data loader.
 - **TREC** (optional): 6-class question type classification. Synthetic dataset if used.

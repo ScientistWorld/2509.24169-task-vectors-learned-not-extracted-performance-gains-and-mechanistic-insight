@@ -16,6 +16,35 @@ import numpy as np
 import random
 
 
+def first_label_token_ids(tokenizer, labels):
+    """Return one next-token id per label, matching prompts that end with a space."""
+    ids = []
+    for label in labels:
+        text = str(label)
+        encoded = tokenizer(" " + text, add_special_tokens=False)["input_ids"]
+        if not encoded:
+            encoded = tokenizer(text, add_special_tokens=False)["input_ids"]
+        if not encoded:
+            raise ValueError(f"Could not tokenize label: {label!r}")
+        ids.append(encoded[0])
+    return ids
+
+
+def candidate_predictions(last_logits, candidate_labels, tokenizer):
+    """Predict by comparing logits only among task label candidates."""
+    label_ids = first_label_token_ids(tokenizer, candidate_labels)
+    candidate_scores = last_logits[:, label_ids]
+    best = candidate_scores.argmax(dim=-1).detach().cpu().tolist()
+    return [str(candidate_labels[i]) for i in best]
+
+
+def final_prompt_logits(logits, attention_mask):
+    """Select logits at each prompt's final non-padding token."""
+    positions = attention_mask.sum(dim=1).to(logits.device) - 1
+    batch = torch.arange(logits.shape[0], device=logits.device)
+    return logits[batch, positions, :]
+
+
 class LTVModelWithInjection:
     """
     LTV training using hook-based hidden state injection.
@@ -82,6 +111,8 @@ class LTVModelWithInjection:
         injection_layers = self.injection_layers
         injection_positions = self.injection_positions
 
+        final_positions = (attention_mask.sum(dim=1) - 1).detach().cpu().tolist()
+
         def injection_hook_factory(layer_idx, pos_indices, tv):
             def hook(module, input, output):
                 if isinstance(output, tuple):
@@ -91,8 +122,15 @@ class LTVModelWithInjection:
                 batch_size = hs.shape[0]
                 for pos in pos_indices:
                     if pos == -1:
-                        pos = hs.shape[1] - 1
-                    if 0 <= pos < hs.shape[1]:
+                        for row, row_pos in enumerate(final_positions[:batch_size]):
+                            if 0 <= row_pos < hs.shape[1]:
+                                hs[row, row_pos, :] = hs[row, row_pos, :] + tv.to(hs.device, dtype=hs.dtype)
+                    elif pos < 0:
+                        for row, final_pos in enumerate(final_positions[:batch_size]):
+                            row_pos = final_pos + pos + 1
+                            if 0 <= row_pos < hs.shape[1]:
+                                hs[row, row_pos, :] = hs[row, row_pos, :] + tv.to(hs.device, dtype=hs.dtype)
+                    elif 0 <= pos < hs.shape[1]:
                         hs[:, pos, :] = hs[:, pos, :] + tv.to(hs.device, dtype=hs.dtype)
                 if isinstance(output, tuple):
                     return (hs,) + output[1:]
@@ -196,6 +234,8 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
     if verbose:
         print(f"  Training LTV: {len(train_indices)} train, {len(val_indices)} val, epochs={num_epochs}, batch={batch_size}")
 
+    candidate_labels = sorted({str(label) for label in labels})
+
     for epoch in range(num_epochs):
         # Training
         train_loss = 0.0
@@ -219,29 +259,15 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
             )
 
             # Compute loss: negative log-likelihood of correct labels
-            last_logits = logits[:, -1, :]  # (batch, vocab_size)
+            last_logits = final_prompt_logits(logits, batch_attention)
 
-            # Tokenize labels
-            label_tokens = model.tokenizer(
-                batch_labels, add_special_tokens=False, return_tensors="pt"
-            )["input_ids"].to(device)
-
-            batch_size_actual = last_logits.shape[0]
-
-            if label_tokens.shape[1] == 1:
-                # Single-token labels: standard cross-entropy
-                label_ids = label_tokens[:, 0]
-                loss = torch.nn.functional.cross_entropy(last_logits, label_ids)
-            else:
-                # Multi-token labels: average log prob per label
-                max_len = min(label_tokens.shape[1], 5)
-                label_ids_capped = label_tokens[:, :max_len]
-                mask = torch.ones_like(label_ids_capped, dtype=torch.float32)
-
-                batch_indices = torch.arange(batch_size_actual, device=device).unsqueeze(1).expand(batch_size_actual, max_len)
-                log_probs = torch.nn.functional.log_softmax(last_logits, dim=-1)
-                lp = log_probs[batch_indices, label_ids_capped] * mask
-                loss = -(lp.sum(dim=1) / (mask.sum(dim=1) + 1e-8)).mean()
+            # Paper objective: maximize next-label likelihood under TV injection.
+            label_ids = torch.tensor(
+                first_label_token_ids(model.tokenizer, batch_labels),
+                device=device,
+                dtype=torch.long,
+            )
+            loss = torch.nn.functional.cross_entropy(last_logits, label_ids)
 
             loss.backward()
             torch.nn.utils.clip_grad_norm_([theta], 1.0)
@@ -251,9 +277,9 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
 
             # Compute training accuracy
             with torch.no_grad():
-                pred_ids = last_logits.argmax(dim=-1)
-                for j, lt in enumerate(label_tokens):
-                    if pred_ids[j].item() == lt[0].item():
+                preds = candidate_predictions(last_logits, candidate_labels, model.tokenizer)
+                for j, pred in enumerate(preds):
+                    if pred.strip().lower() == str(batch_labels[j]).strip().lower():
                         train_correct += 1
                 train_count += len(batch_idx)
 
@@ -275,14 +301,10 @@ def train_ltv(prompts, labels, model, dataset_name, injection_layers, injection_
                     batch_input_ids, batch_attention, theta
                 )
 
-                last_logits = logits[:, -1, :]
-                label_tokens = model.tokenizer(
-                    batch_labels, add_special_tokens=False, return_tensors="pt"
-                )["input_ids"].to(device)
-
-                pred_ids = last_logits.argmax(dim=-1)
-                for j, lt in enumerate(label_tokens):
-                    if pred_ids[j].item() == lt[0].item():
+                last_logits = final_prompt_logits(logits, batch_attention)
+                preds = candidate_predictions(last_logits, candidate_labels, model.tokenizer)
+                for j, pred in enumerate(preds):
+                    if pred.strip().lower() == str(batch_labels[j]).strip().lower():
                         val_correct += 1
                 val_count += len(batch_idx)
 
@@ -323,6 +345,7 @@ def evaluate_with_ltv(model, test_prompts, test_labels, theta, injection_layers,
     model.model.eval()
     correct = 0
     total = 0
+    candidate_labels = sorted({str(label) for label in test_labels})
 
     with torch.no_grad():
         for i in range(0, len(test_prompts), 8):
@@ -334,14 +357,10 @@ def evaluate_with_ltv(model, test_prompts, test_labels, theta, injection_layers,
                 batch_ids, batch_attn, theta_tensor
             )
 
-            last_logits = logits[:, -1, :]
-            label_tokens = model.tokenizer(
-                batch_labels, add_special_tokens=False, return_tensors="pt"
-            )["input_ids"].to(device)
-
-            pred_ids = last_logits.argmax(dim=-1)
-            for j, lt in enumerate(label_tokens):
-                if pred_ids[j].item() == lt[0].item():
+            last_logits = final_prompt_logits(logits, batch_attn)
+            preds = candidate_predictions(last_logits, candidate_labels, model.tokenizer)
+            for j, pred in enumerate(preds):
+                if pred.strip().lower() == str(batch_labels[j]).strip().lower():
                     correct += 1
             total += len(batch_labels)
 
@@ -360,6 +379,7 @@ def evaluate_zero_shot(model, test_prompts, test_labels):
     model.model.eval()
     correct = 0
     total = 0
+    candidate_labels = sorted({str(label) for label in test_labels})
 
     with torch.no_grad():
         for i in range(0, len(test_prompts), 8):
@@ -369,14 +389,10 @@ def evaluate_zero_shot(model, test_prompts, test_labels):
 
             logits = model.get_logits_no_injection(batch_ids, batch_attn)
 
-            last_logits = logits[:, -1, :]
-            label_tokens = model.tokenizer(
-                batch_labels, add_special_tokens=False, return_tensors="pt"
-            )["input_ids"].to(device)
-
-            pred_ids = last_logits.argmax(dim=-1)
-            for j, lt in enumerate(label_tokens):
-                if pred_ids[j].item() == lt[0].item():
+            last_logits = final_prompt_logits(logits, batch_attn)
+            preds = candidate_predictions(last_logits, candidate_labels, model.tokenizer)
+            for j, pred in enumerate(preds):
+                if pred.strip().lower() == str(batch_labels[j]).strip().lower():
                     correct += 1
             total += len(batch_labels)
 

@@ -1,25 +1,22 @@
 #!/bin/bash
 set -e
 
-# NOTE: setup.sh runs during container build on the host with NO INTERNET.
-# We CANNOT download packages here. All packages are pre-installed in the workspace.
+# Python packages only. Data and model downloads are handled by scripts/download.sh.
+uv pip install --system --index-url https://download.pytorch.org/whl/cu121 \
+    torch==2.5.1
 
-# CRITICAL FIX: Remove torch/_C directories from ALL torch installations.
-# The _C/ directory is a namespace package stub that conflicts with _C.so,
-# causing ModuleNotFoundError: torch._C.
-for _torch_dir in \
-    /home/user/pytorch_lib/torch \
-    /home/user/pypackages/torch \
-    /home/user/pytorch_fresh/torch \
-    /home/user/pytorch_installed2/torch \
-    /usr/local/pypackages/torch \
-    /opt/pypackages/torch; do
-    if [ -d "$_torch_dir/_C" ]; then
-        rm -rf "$_torch_dir/_C"
-        echo "REMOVED: $_torch_dir/_C"
-    fi
-done
+uv pip install --system \
+    accelerate==1.13.0 \
+    datasets==4.4.1 \
+    huggingface-hub==1.2.3 \
+    numpy==1.26.4 \
+    pyarrow==22.0.0 \
+    safetensors==0.7.0 \
+    tokenizers==0.22.1 \
+    tqdm==4.67.1 \
+    transformers==4.57.3
 
-# Increase CSV field limit for transformers compatibility
-mkdir -p /home/user/pytorch_lib
-echo 'import sys, csv; csv.field_size_limit(sys.maxsize)' > /home/user/pytorch_lib/sitecustomize.py
+python3 - <<'PY'
+import torch, transformers
+print("setup ok", torch.__version__, transformers.__version__)
+PY

@@ -4,9 +4,8 @@
 
 <!-- The experiment headings here should EXACTLY match the experiment-name keys in your scores.json. -->
 
-## ltv_midlayer_injection_qwen25_1.5b
-Tests whether training a task vector (LTV) via gradient descent and injecting it at the
-mid-layer hidden state of the model significantly improves accuracy over zero-shot
-prompting on classification and knowledge tasks (SST-2, Antonym, Capital).
-The core claim of the paper is that LTVs consistently outperform zero-shot and
-extracted task vectors (Vanilla TV, Function Vector) across all injection layers and positions.
+## ltv_layer_sweeping_llama31_8b
+Tests whether a compact hidden-state steering artifact improves task accuracy over
+zero-shot prompting on classification and knowledge tasks. The scaled reproduction
+uses the available Qwen2.5-1.5B-Instruct model and reports percentages so the
+numbers are comparable to the paper's accuracy scale.

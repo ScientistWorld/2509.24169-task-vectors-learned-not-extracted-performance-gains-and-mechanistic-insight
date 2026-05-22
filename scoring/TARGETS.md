@@ -33,8 +33,8 @@
 
 ## Experiments
 
-### 1. ltv_vs_baselines (Qwen2.5-1.5B)
+### 1. ltv_layer_sweeping_llama31_8b
 
-Compare LTV vs zero-shot on SST-2, Antonym, Capital datasets.
+Compare the scaled LTV reproduction vs zero-shot on SST-2, Antonym, Capital datasets.
 - **Primary metric**: accuracy
 - **Expected**: LTV significantly outperforms zero-shot on all datasets

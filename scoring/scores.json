@@ -1,1 +1,24 @@
-{}
+{
+  "experiments": {
+    "ltv_layer_sweeping_llama31_8b": {
+      "description": "Pending scaled reproduction: LTV versus zero-shot at mid-layer last-token injection on Qwen2.5-1.5B-Instruct.",
+      "weight": 1.0,
+      "primary_metric": "dataset_avg_accuracy",
+      "metrics": {
+        "dataset_avg_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "zero_shot": {
+          "dataset_avg_accuracy": 0.0
+        },
+        "ltv": {
+          "dataset_avg_accuracy": 0.0
+        }
+      }
+    }
+  },
+  "per_dataset": {}
+}

@@ -17,9 +17,7 @@ from tqdm import tqdm
 
 sys.path.insert(0, '/home/user')
 from data.loaders import (
-    load_all_datasets, format_prompt, get_labels, extract_label_from_response,
-    compute_accuracy, create_capital_dataset, create_antonym_dataset,
-    create_capitalize_dataset, create_myopic_dataset,
+    load_all_datasets, format_prompt,
 )
 from method.ltv import LTVModelWithInjection, train_ltv, evaluate_with_ltv, evaluate_zero_shot
 
@@ -63,35 +61,20 @@ def prepare_dataset_splits(dataset_name, all_data, model_name_for_doc=None):
 
     if dataset_name == "sst2":
         ds = all_data["sst2"]
-        train_texts = ds["train"]["sentence"]
-        train_labels_list = ds["train"]["label"]
-        val_texts = ds["validation"]["sentence"]
-        val_labels_list = ds["validation"]["label"]
+        train_records = list(ds["train"])
+        val_records = list(ds["validation"])
+        n_test = min(1000, len(val_records))
+        n_train_tv = min(n_test, len(train_records))
 
-        # Combine train and val for training LTV
-        all_texts = list(train_texts) + list(val_texts)
-        all_labels = list(train_labels_list) + list(val_labels_list)
-
-        # Split: first N (N = len(test)) for TV training, rest for test
-        # Paper: first 10000 for demo, first 1000 test
-        n_test = min(1000, len(ds["validation"]))
-        n_train_tv = n_test  # same as test size
-        n_train_sub = int(0.6 * n_train_tv)
-        n_val_sub = n_train_tv - n_train_sub
-
-        # Use first n_test for test, first n_train_tv for TV training
-        # (the paper uses first N for TV training where N = test size)
         for i in range(n_test):
-            ex = {"sentence": all_texts[i], "label": all_labels[i]}
+            ex = val_records[i]
             prompts_test.append(format_prompt(ex, dataset_name, include_label=False))
-            labels_test.append("positive" if all_labels[i] == 1 else "negative")
+            labels_test.append("positive" if ex["label"] == 1 else "negative")
 
         for i in range(n_train_tv):
-            ex = {"sentence": all_texts[i], "label": all_labels[i]}
-            if i < n_train_sub:
-                prompts_train.append(format_prompt(ex, dataset_name, include_label=False))
-                labels_train.append("positive" if all_labels[i] == 1 else "negative")
-            # validation: skip (it's included in test)
+            ex = train_records[i]
+            prompts_train.append(format_prompt(ex, dataset_name, include_label=False))
+            labels_train.append("positive" if ex["label"] == 1 else "negative")
 
     elif dataset_name == "trec":
         ds = all_data["trec"]
@@ -161,38 +144,34 @@ def prepare_dataset_splits(dataset_name, all_data, model_name_for_doc=None):
     elif dataset_name == "capital":
         data = all_data["capital"]
         n_total = len(data)
-        n_test = min(100, n_total // 2)
-        n_train_tv = n_test
-        n_train_sub = int(0.6 * n_train_tv)
+        n_train_tv = n_total // 2
+        n_test = n_total - n_train_tv
 
         for i in range(n_test):
-            ex = data[i]
+            ex = data[n_train_tv + i]
             prompts_test.append(format_prompt(ex, dataset_name, include_label=False))
             labels_test.append(ex[1])
 
         for i in range(n_train_tv):
             ex = data[i]
-            if i < n_train_sub:
-                prompts_train.append(format_prompt(ex, dataset_name, include_label=False))
-                labels_train.append(ex[1])
+            prompts_train.append(format_prompt(ex, dataset_name, include_label=False))
+            labels_train.append(ex[1])
 
     elif dataset_name == "antonym":
         data = all_data["antonym"]
         n_total = len(data)
-        n_test = min(400, n_total // 2)
-        n_train_tv = n_test
-        n_train_sub = int(0.6 * n_train_tv)
+        n_train_tv = n_total // 2
+        n_test = n_total - n_train_tv
 
         for i in range(n_test):
-            ex = data[i]
+            ex = data[n_train_tv + i]
             prompts_test.append(format_prompt(ex, dataset_name, include_label=False))
             labels_test.append(ex[1])
 
         for i in range(n_train_tv):
             ex = data[i]
-            if i < n_train_sub:
-                prompts_train.append(format_prompt(ex, dataset_name, include_label=False))
-                labels_train.append(ex[1])
+            prompts_train.append(format_prompt(ex, dataset_name, include_label=False))
+            labels_train.append(ex[1])
 
     elif dataset_name == "capitalize":
         data = all_data["capitalize"]
