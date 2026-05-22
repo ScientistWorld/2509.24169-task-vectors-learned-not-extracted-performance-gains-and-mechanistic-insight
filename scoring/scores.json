@@ -25,8 +25,8 @@
           "trainable_param_count": 0.0
         },
         "ltv": {
-          "dataset_avg_accuracy": 90.71100917431193,
-          "accuracy_gain_over_zero_shot": 9.518348623853212,
+          "dataset_avg_accuracy": 85.55045871559633,
+          "accuracy_gain_over_zero_shot": 4.357798165137616,
           "trainable_param_count": 1536
         },
         "vanilla_tv": {
@@ -35,15 +35,35 @@
           "trainable_param_count": 1536
         }
       }
+    },
+    "flexibility_table_llama31_8b": {
+      "description": "Scaled reproduction of Table 1 different-position setting: mid-layer injection at token position 4 on Qwen2.5-1.5B-Instruct.",
+      "weight": 0.0,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "diff_pos_ltv": {
+          "accuracy": 81.30733944954129
+        },
+        "diff_pos_vanilla_tv": {
+          "accuracy": 81.42201834862385
+        }
+      }
     }
   },
   "per_dataset": {
     "sst2": {
       "dataset": "sst2",
       "layer": 14,
+      "position": -1,
       "zero_shot": 0.8119266055045872,
-      "ltv": 0.9071100917431193,
-      "improvement": 0.09518348623853212,
+      "ltv": 0.8555045871559633,
+      "improvement": 0.04357798165137616,
       "trainable_param_count": 1536
     }
   },
@@ -51,41 +71,32 @@
     "sst2": {
       "dataset": "sst2",
       "layer": 14,
+      "position": -1,
       "zero_shot": 0.8119266055045872,
       "vanilla_tv": 0.7041284403669725,
       "improvement": -0.10779816513761464,
       "trainable_param_count": 1536
     }
   },
-  "per_layer_sst2": {
-    "zero_shot_layer0": {
-      "accuracy": 81.19266055045871,
-      "accuracy_gain_over_zero_shot": 0.0,
-      "trainable_param_count": 0.0
-    },
-    "ltv_layer0": {
-      "accuracy": 90.94036697247707,
-      "accuracy_gain_over_zero_shot": 9.747706422018343,
+  "per_dataset_pos4": {
+    "sst2": {
+      "dataset": "sst2",
+      "layer": 14,
+      "position": 4,
+      "zero_shot": 0.8119266055045872,
+      "ltv": 0.8130733944954128,
+      "improvement": 0.0011467889908256534,
       "trainable_param_count": 1536
-    },
-    "zero_shot_layer14": {
-      "accuracy": 81.19266055045871,
-      "accuracy_gain_over_zero_shot": 0.0,
-      "trainable_param_count": 0.0
-    },
-    "ltv_layer14": {
-      "accuracy": 90.71100917431193,
-      "accuracy_gain_over_zero_shot": 9.518348623853212,
-      "trainable_param_count": 1536
-    },
-    "zero_shot_layer21": {
-      "accuracy": 81.19266055045871,
-      "accuracy_gain_over_zero_shot": 0.0,
-      "trainable_param_count": 0.0
-    },
-    "ltv_layer21": {
-      "accuracy": 86.12385321100918,
-      "accuracy_gain_over_zero_shot": 4.931192660550455,
+    }
+  },
+  "per_dataset_vanilla_tv_pos4": {
+    "sst2": {
+      "dataset": "sst2",
+      "layer": 14,
+      "position": 4,
+      "zero_shot": 0.8119266055045872,
+      "vanilla_tv": 0.8142201834862385,
+      "improvement": 0.002293577981651307,
       "trainable_param_count": 1536
     }
   }
