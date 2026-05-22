@@ -42,4 +42,4 @@
 - The final milestone remains `core_claim` because the only positive replicated claim is the validated last-token SST-2 LTV improvement.
 
 ## Stop Justification
-- Stopping at `core_claim`. The corrected implementation reproduces the central LTV claim on a non-trivial SST-2 scaled setting, but the expanded layer/position diagnostics did not provide reliable positive evidence for a higher milestone under the available package.
+- Completed at milestone `core_claim`.
