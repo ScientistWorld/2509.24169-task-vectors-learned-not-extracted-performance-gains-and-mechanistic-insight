@@ -6,7 +6,7 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 ## Research Question
 
-Large Language Models (LLMs) can perform new tasks from in-context demonstrations — given a few examples of input-output pairs, they can generalize to new examples without any parameter updates. This is called In-Context Learning (ICL). The central question is: **how does an LLM compress demonstrations into its internal representations, and how can we exploit this mechanism to steer the model toward desired behaviors without any training?**
+Large Language Models (LLMs) can perform new tasks from in-context demonstrations — given a few examples of input-output pairs, they can generalize to new examples without any base-model parameter updates. This is called In-Context Learning (ICL). The central question is: **how does an LLM compress task information into its internal representations, and how can this mechanism be exploited to steer the model toward desired behaviors without updating the base model?**
 
 Prior work hypothesized that demonstrations are compressed into "task vectors" (TVs) — compact directions in the LLM's hidden state space. These TVs can be extracted from ICL runs and injected into zero-shot prompts. However, existing extraction methods are cumbersome (requiring complex filtering, optimization, or head selection) and are limited to specific injection configurations (single layer, last token position).
 

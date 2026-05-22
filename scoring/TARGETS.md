@@ -8,7 +8,7 @@
 - For classification: predicted label must match ground truth label exactly
 - Measured on the test split of each dataset
 
-**Paper target**: LTV achieves ~80%+ accuracy on SST-2, significantly above zero-shot (~50-60%) and comparable to ICL (~80%)
+**Paper target**: The paper reports seven-task average LTV accuracy of 83.49% for the baseline `P={-1}, L={16}` setting on Llama3.1-8B, versus 37.80% Vanilla TV and 37.30% FV. This scaled gym uses SST-2 on Qwen2.5-1.5B-Instruct as the validated default target, so absolute numbers are not directly comparable to the paper's seven-task Llama3.1-8B average.
 
 ## Primary: zero_shot_baseline
 

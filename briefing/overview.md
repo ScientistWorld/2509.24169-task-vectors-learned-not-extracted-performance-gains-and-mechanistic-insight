@@ -12,7 +12,7 @@ Large Language Models perform in-context learning (ICL) by compressing task demo
 ## Key Results
 
 - **Llama3.1-8B, 7-task average accuracy**: LTV achieves ~83% at baseline injection (P={-1}, L={16}), significantly outperforming Vanilla TV (37.8%) and FV (37.3%)
-- **Flexibility**: LTVs work at arbitrary positions (P={4}: 78.4%), multiple positions (P={-5,...,1}: 82.4%), multiple layers (L={0,4,8,...}: 86.4%), and even with ICL prompts (84.6%)
+- **Flexibility**: LTVs work at arbitrary positions (P={4}: 78.4%), multiple positions (P={-5,...,-1}: 82.4%), multiple layers (L={0,4,8,...}: 86.4%), and even with ICL prompts (84.6%)
 - **Late-layer injection**: LTVs maintain nontrivial performance at late layers where extracted TVs degrade severely
 - **Generation task (Myopic)**: LTV surpasses ICL, while Vanilla TV and FV fail to match ICL
 - **Mechanistic insight**: OV-circuit reconstruction recovers most TV effect; key heads identified by saliency ablation; linear transformation captures TV propagation

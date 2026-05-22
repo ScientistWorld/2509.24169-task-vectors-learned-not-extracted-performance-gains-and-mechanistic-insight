@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Packaging audit complete: Qwen download command is executable/public, URLs resolve, tracked SST-2 JSON is present, no committed shared paths or path mismatches found."
+notes: "Core claim reproduction is packaged and validated. Final cleanup fixed evaluator input-dir forwarding and corrected documentation wording/typo; validate.py --compare passes."

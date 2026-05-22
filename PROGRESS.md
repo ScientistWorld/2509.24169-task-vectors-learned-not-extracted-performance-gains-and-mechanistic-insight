@@ -15,10 +15,17 @@
 - Qwen2.5-1.5B-Instruct model is used through `data/downloads/Qwen2.5-1.5B-Instruct`
 - Full-answer token likelihood scoring for labels, including multi-token answers such as "New Delhi" and "Mexico City"
 - Position-aware result artifacts for last-token and P={4} flexibility experiments
+- Evaluation entrypoints accept alternate artifact/output paths while preserving the default train/test scoring behavior
 
 ## Results
 
 <!-- Reproduced numbers compared to the paper's reported numbers. -->
+Final packaging audit on 2026-05-22:
+
+- `bash scripts/run.sh` regenerated train/test score files from existing artifacts.
+- `python3 validate.py --compare` passed all scoring and structure checks.
+- Documentation was corrected to avoid implying that no vector training occurs; the base model remains frozen while task vectors are trained.
+
 Job `11693e43-9aa` ran the corrected packaged path on one H100 with Qwen2.5-1.5B-Instruct:
 
 - SST-2: zero-shot 80.16%, LTV 89.91%, gain +9.75 points with 1,536 trained vector parameters.
