@@ -94,16 +94,12 @@ def load_vanilla_records(root):
     return records
 
 
-def select_midlayer(records, position):
-    by_dataset = {}
+def select_position_records(records, position):
+    selected = {}
     for record in records:
         if record["position"] == position:
-            by_dataset.setdefault(record["dataset"], []).append(record)
-
-    selected = {}
-    for dataset, dataset_records in by_dataset.items():
-        ordered = sorted(dataset_records, key=lambda item: item["layer"])
-        selected[dataset] = dict(ordered[len(ordered) // 2])
+            key = f"{record['dataset']}::layer{record['layer']}"
+            selected[key] = dict(record)
     return selected
 
 
@@ -151,8 +147,8 @@ def build_scores(input_dir):
 
     for root_label, root in roots:
         artifact_roots.append({"label": root_label or "root", "path": root})
-        ltv_records = select_midlayer(load_ltv_records(root), TRAIN_POSITION)
-        vanilla_records = select_midlayer(load_vanilla_records(root), TRAIN_POSITION)
+        ltv_records = select_position_records(load_ltv_records(root), TRAIN_POSITION)
+        vanilla_records = select_position_records(load_vanilla_records(root), TRAIN_POSITION)
 
         zero_source = ltv_records or vanilla_records
         zero_summary = summarize_zero_shot(zero_source)
@@ -177,20 +173,32 @@ def build_scores(input_dir):
         "slice": "train",
         "split_design": {
             "style": "configuration_holdout",
-            "visible_slice": "mid-layer, last-token injection artifacts",
+            "visible_slice": "all available last-token layer-sweep artifacts",
             "heldout_pair": "position-4 artifacts scored by eval/test",
             "input_contract": "JSON result artifacts under the input directory or immediate per-method subdirectories.",
         },
         "artifact_roots": artifact_roots,
         "experiments": {
             EXPERIMENT: {
-                "description": "Visible train slice: artifact-scored accuracy for the mid-layer last-token evaluation configuration.",
+                "description": "Visible train slice: artifact-scored accuracy averaged over the available last-token layer sweep.",
                 "weight": 1.0,
                 "primary_metric": "dataset_avg_accuracy",
                 "metrics": {
-                    "dataset_avg_accuracy": {"higher_is_better": True, "coefficient": 1.0},
-                    "accuracy_gain_over_zero_shot": {"higher_is_better": True, "coefficient": 0.7},
-                    "trainable_param_count": {"higher_is_better": False, "coefficient": -0.2},
+                    "dataset_avg_accuracy": {
+                        "higher_is_better": True,
+                        "coefficient": 1.0,
+                        "description": "Mean task accuracy across all scored dataset-layer artifacts in this slice.",
+                    },
+                    "accuracy_gain_over_zero_shot": {
+                        "higher_is_better": True,
+                        "coefficient": 0.7,
+                        "description": "Mean accuracy improvement over the zero-shot baseline across the same artifacts.",
+                    },
+                    "trainable_param_count": {
+                        "higher_is_better": False,
+                        "coefficient": -0.2,
+                        "description": "Mean number of trained vector parameters used by the method.",
+                    },
                 },
                 "results": results,
             }

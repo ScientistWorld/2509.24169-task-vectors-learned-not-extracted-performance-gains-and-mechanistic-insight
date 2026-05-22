@@ -5,9 +5,9 @@
       "weight": 0.3,
       "primary_metric": "dataset_avg_accuracy",
       "metrics": {
-        "dataset_avg_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "accuracy_gain_over_zero_shot": {"higher_is_better": true, "coefficient": 0.7},
-        "trainable_param_count": {"higher_is_better": false, "coefficient": -0.2}
+        "dataset_avg_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean task accuracy across the scored dataset/configuration artifacts."},
+        "accuracy_gain_over_zero_shot": {"higher_is_better": true, "coefficient": 0.7, "description": "Accuracy improvement over the zero-shot baseline on the same scored artifacts."},
+        "trainable_param_count": {"higher_is_better": false, "coefficient": -0.2, "description": "Number of trained vector parameters used to obtain the task behavior."}
       },
       "results": {
         "zero_shot": {"type": "baseline", "dataset_avg_accuracy": 53.57, "accuracy_gain_over_zero_shot": 0.0, "trainable_param_count": 0},
@@ -22,7 +22,7 @@
       "weight": 0.3,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0}
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Task accuracy under the evaluated configuration."}
       },
       "results": {
         "baseline_vanilla_tv": {"type": "baseline", "accuracy": 37.80},
@@ -47,9 +47,9 @@
       "weight": 0.2,
       "primary_metric": "accuracy_with_ltv",
       "metrics": {
-        "accuracy_with_ltv": {"higher_is_better": true, "coefficient": 1.0},
-        "icl_accuracy": {"higher_is_better": true, "coefficient": 0.3},
-        "zs_accuracy": {"higher_is_better": true, "coefficient": 0.5}
+        "accuracy_with_ltv": {"higher_is_better": true, "coefficient": 1.0, "description": "Task accuracy when using the learned steering vector."},
+        "icl_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "In-context-learning accuracy for the same task/model setting."},
+        "zs_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Zero-shot accuracy for the same task/model setting."}
       },
       "results": {
         "llama3_70b": {"type": "proposed", "accuracy_with_ltv": 78.18, "icl_accuracy": 81.93, "zs_accuracy": 2.51},
@@ -62,7 +62,7 @@
       "weight": 0.2,
       "primary_metric": "mean_rating",
       "metrics": {
-        "mean_rating": {"higher_is_better": true, "coefficient": 1.0}
+        "mean_rating": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean evaluator rating of generated responses on the behavioral generation task."}
       },
       "results": {
         "icl": {"type": "baseline", "mean_rating": 3.0},

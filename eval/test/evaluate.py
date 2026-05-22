@@ -93,16 +93,12 @@ def load_vanilla_records(root):
     return records
 
 
-def select_midlayer(records, position):
-    by_dataset = {}
+def select_position_records(records, position):
+    selected = {}
     for record in records:
         if record["position"] == position:
-            by_dataset.setdefault(record["dataset"], []).append(record)
-
-    selected = {}
-    for dataset, dataset_records in by_dataset.items():
-        ordered = sorted(dataset_records, key=lambda item: item["layer"])
-        selected[dataset] = dict(ordered[len(ordered) // 2])
+            key = f"{record['dataset']}::layer{record['layer']}"
+            selected[key] = dict(record)
     return selected
 
 
@@ -158,8 +154,8 @@ def candidate_scores(input_dir):
 
     for root_label, root in roots:
         artifact_roots.append({"label": root_label or "root", "path": root})
-        ltv_records = select_midlayer(load_ltv_records(root), TEST_POSITION)
-        vanilla_records = select_midlayer(load_vanilla_records(root), TEST_POSITION)
+        ltv_records = select_position_records(load_ltv_records(root), TEST_POSITION)
+        vanilla_records = select_position_records(load_vanilla_records(root), TEST_POSITION)
 
         zero_source = ltv_records or vanilla_records
         zero_summary = summarize_zero_shot(zero_source)
@@ -205,21 +201,33 @@ def build_scores(input_dir, train_scores_path):
         "slice": "test",
         "split_design": {
             "style": "configuration_holdout",
-            "visible_pair": "mid-layer, last-token artifacts scored by eval/train",
-            "heldout_slice": "mid-layer, position-4 injection artifacts",
+            "visible_pair": "all available last-token layer-sweep artifacts scored by eval/train",
+            "heldout_slice": "all available position-4 injection artifacts",
             "input_contract": "JSON result artifacts under the input directory or immediate per-method subdirectories.",
             "method_key_source": train_scores_path if expected else "artifact_discovery",
         },
         "artifact_roots": artifact_roots,
         "experiments": {
             EXPERIMENT: {
-                "description": "Held-out test slice: artifact-scored accuracy for the position-4 evaluation configuration.",
+                "description": "Held-out test slice: artifact-scored accuracy averaged over the available position-4 configuration artifacts.",
                 "weight": 1.0,
                 "primary_metric": "dataset_avg_accuracy",
                 "metrics": {
-                    "dataset_avg_accuracy": {"higher_is_better": True, "coefficient": 1.0},
-                    "accuracy_gain_over_zero_shot": {"higher_is_better": True, "coefficient": 0.7},
-                    "trainable_param_count": {"higher_is_better": False, "coefficient": -0.2},
+                    "dataset_avg_accuracy": {
+                        "higher_is_better": True,
+                        "coefficient": 1.0,
+                        "description": "Mean task accuracy across all scored dataset-layer artifacts in this slice.",
+                    },
+                    "accuracy_gain_over_zero_shot": {
+                        "higher_is_better": True,
+                        "coefficient": 0.7,
+                        "description": "Mean accuracy improvement over the zero-shot baseline across the same artifacts.",
+                    },
+                    "trainable_param_count": {
+                        "higher_is_better": False,
+                        "coefficient": -0.2,
+                        "description": "Mean number of trained vector parameters used by the method.",
+                    },
                 },
                 "results": results,
             }
