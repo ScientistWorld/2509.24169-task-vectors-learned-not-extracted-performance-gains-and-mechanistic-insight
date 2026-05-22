@@ -1,7 +1,7 @@
 {
   "experiments": {
     "ltv_layer_sweeping_llama31_8b": {
-      "description": "Pending scaled reproduction: LTV versus zero-shot at mid-layer last-token injection on Qwen2.5-1.5B-Instruct.",
+      "description": "Scaled reproduction: artifact-scored LTV versus zero-shot at mid-layer last-token injection on Qwen2.5-1.5B-Instruct.",
       "weight": 1.0,
       "primary_metric": "dataset_avg_accuracy",
       "metrics": {
@@ -20,17 +20,42 @@
       },
       "results": {
         "zero_shot": {
-          "dataset_avg_accuracy": 0.0,
+          "dataset_avg_accuracy": 33.27135831698326,
           "accuracy_gain_over_zero_shot": 0.0,
           "trainable_param_count": 0.0
         },
         "ltv": {
-          "dataset_avg_accuracy": 0.0,
-          "accuracy_gain_over_zero_shot": 0.0,
+          "dataset_avg_accuracy": 36.52059379098937,
+          "accuracy_gain_over_zero_shot": 3.249235474006118,
           "trainable_param_count": 1536
         }
       }
     }
   },
-  "per_dataset": {}
+  "per_dataset": {
+    "antonym": {
+      "dataset": "antonym",
+      "layer": 14,
+      "zero_shot": 0.04838709677419355,
+      "ltv": 0.04838709677419355,
+      "improvement": 0.0,
+      "trainable_param_count": 1536
+    },
+    "capital": {
+      "dataset": "capital",
+      "layer": 14,
+      "zero_shot": 0.14814814814814814,
+      "ltv": 0.14814814814814814,
+      "improvement": 0.0,
+      "trainable_param_count": 1536
+    },
+    "sst2": {
+      "dataset": "sst2",
+      "layer": 14,
+      "zero_shot": 0.801605504587156,
+      "ltv": 0.8990825688073395,
+      "improvement": 0.09747706422018354,
+      "trainable_param_count": 1536
+    }
+  }
 }

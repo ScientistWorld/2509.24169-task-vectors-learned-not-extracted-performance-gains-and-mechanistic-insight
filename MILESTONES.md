@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -16,3 +16,9 @@
 - Replaced the stale wrapper with a compatibility shim that delegates to `scripts/reproduce.sh`.
 - Added stale-artifact cleanup before reproduction and added score fields for accuracy gain over zero-shot plus trainable vector parameter count.
 - Validated the artifact-only evaluator with a fake result artifact and re-ran `python3 validate.py`.
+
+### [2026-05-22 12:50] - core_claim
+- Corrected GPU job completed on one H100 with CUDA enabled.
+- SST-2 held-out accuracy improved from 80.16% zero-shot to 89.91% with a trained LTV at layer 14.
+- The run preserved the compact-vector constraint: 1,536 trainable vector parameters for Qwen2.5-1.5B-Instruct.
+- Antonym and Capital did not improve, so broader reproduction remains incomplete.

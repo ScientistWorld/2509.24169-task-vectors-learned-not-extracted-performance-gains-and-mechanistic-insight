@@ -55,30 +55,55 @@ def build_scores(records, output_path):
     avg_improvement = 100.0 * (mean(improvement_values) if improvement_values else 0.0)
     avg_trainable_params = mean([record["trainable_param_count"] for record in selected.values()]) if selected else 0.0
 
+    experiments = {
+        "ltv_layer_sweeping_llama31_8b": {
+            "description": "Scaled reproduction: artifact-scored LTV versus zero-shot at mid-layer last-token injection on Qwen2.5-1.5B-Instruct.",
+            "weight": 1.0,
+            "primary_metric": "dataset_avg_accuracy",
+            "metrics": {
+                "dataset_avg_accuracy": {"higher_is_better": True, "coefficient": 1.0},
+                "accuracy_gain_over_zero_shot": {"higher_is_better": True, "coefficient": 0.7},
+                "trainable_param_count": {"higher_is_better": False, "coefficient": -0.2},
+            },
+            "results": {
+                "zero_shot": {
+                    "dataset_avg_accuracy": avg_zs,
+                    "accuracy_gain_over_zero_shot": 0.0,
+                    "trainable_param_count": 0.0,
+                },
+                "ltv": {
+                    "dataset_avg_accuracy": avg_ltv,
+                    "accuracy_gain_over_zero_shot": avg_improvement,
+                    "trainable_param_count": avg_trainable_params,
+                },
+            },
+        }
+    }
+
+    sst2_layers = sorted([record for record in records if record["dataset"] == "sst2"], key=lambda r: r["layer"])
+    if len(sst2_layers) > 1:
+        experiments["sst2_layer_flexibility_qwen25_1_5b"] = {
+            "description": "Scaled layer-flexibility check on SST-2: same vector-training procedure evaluated at multiple injection depths.",
+            "weight": 0.0,
+            "primary_metric": "accuracy",
+            "metrics": {
+                "accuracy": {"higher_is_better": True, "coefficient": 1.0},
+                "accuracy_gain_over_zero_shot": {"higher_is_better": True, "coefficient": 0.7},
+                "trainable_param_count": {"higher_is_better": False, "coefficient": -0.2},
+            },
+            "results": {
+                f"ltv_layer_{record['layer']}": {
+                    "accuracy": 100.0 * record["ltv"],
+                    "accuracy_gain_over_zero_shot": 100.0 * record["improvement"],
+                    "trainable_param_count": record["trainable_param_count"],
+                }
+                for record in sst2_layers
+            },
+        }
+
     scores = {
         "experiments": {
-            "ltv_layer_sweeping_llama31_8b": {
-                "description": "Scaled reproduction: artifact-scored LTV versus zero-shot at mid-layer last-token injection on Qwen2.5-1.5B-Instruct.",
-                "weight": 1.0,
-                "primary_metric": "dataset_avg_accuracy",
-                "metrics": {
-                    "dataset_avg_accuracy": {"higher_is_better": True, "coefficient": 1.0},
-                    "accuracy_gain_over_zero_shot": {"higher_is_better": True, "coefficient": 0.7},
-                    "trainable_param_count": {"higher_is_better": False, "coefficient": -0.2},
-                },
-                "results": {
-                    "zero_shot": {
-                        "dataset_avg_accuracy": avg_zs,
-                        "accuracy_gain_over_zero_shot": 0.0,
-                        "trainable_param_count": 0.0,
-                    },
-                    "ltv": {
-                        "dataset_avg_accuracy": avg_ltv,
-                        "accuracy_gain_over_zero_shot": avg_improvement,
-                        "trainable_param_count": avg_trainable_params,
-                    },
-                },
-            }
+            **experiments
         },
         "per_dataset": selected,
     }

@@ -16,13 +16,18 @@
 ## Results
 
 <!-- Reproduced numbers compared to the paper's reported numbers. -->
-Pending: the previous GPU-test submission executed a stale wrapper and produced no usable results. A corrected job is being submitted.
+Job `11693e43-9aa` ran the corrected packaged path on one H100 with Qwen2.5-1.5B-Instruct:
+
+- SST-2: zero-shot 80.16%, LTV 89.91%, gain +9.75 points with 1,536 trained vector parameters.
+- Antonym: zero-shot 4.84%, LTV 4.84%, no gain.
+- Capital: zero-shot 14.81%, LTV 14.81%, no gain.
+- Dataset average across these three: zero-shot 33.27%, LTV 36.52%, gain +3.25 points.
+
+This supports the core claim on SST-2 but does not yet show robust gains across the small synthetic Antonym/Capital substitutes.
 
 ## Remaining
 
-- Run corrected GPU job to train LTVs and evaluate on held-out SST-2, Antonym, Capital
-- Compare LTV accuracy vs zero-shot baseline
-- Validate that LTV significantly outperforms zero-shot (core claim)
+- Run a focused SST-2 layer-flexibility check at layers 0, 14, and 21
 - Potentially expand to more datasets and layer configurations
 
 ## Issues
@@ -30,6 +35,7 @@ Pending: the previous GPU-test submission executed a stale wrapper and produced 
 - Previous submission invoked stale `run_wrapper.py`, which duplicated old dataset split and label-scoring logic. Fixed by replacing it with a shim that delegates to `scripts/reproduce.sh`.
 - Previous submission also showed CUDA unavailable in the test run; the next submission requests a normal 1-GPU job and logs torch/CUDA status at startup.
 - `transformers==4.57.3` is paired with a compatible pre-1.0 `huggingface-hub==0.36.0` in `environment/setup.sh`.
+- The corrected job used CUDA successfully. Antonym and Capital remained at zero-shot performance; likely causes are very small train splits and the scaled substitute's candidate-label setting rather than failure of the LTV hook/training path, because SST-2 loss, validation accuracy, and held-out accuracy all improved.
 - TREC/SNLI/RTE are not part of the first submitted run.
 - SST-2 is stored as tracked JSON for offline compute use.
 

@@ -231,6 +231,8 @@ def main(args=None):
     parser.add_argument("--output_dir", type=str, default="/home/user/checkpoints")
     parser.add_argument("--sweep_layers", action="store_true",
                        help="Sweep across all layers for layer analysis")
+    parser.add_argument("--layers", type=str, default=None,
+                       help="Comma-separated layer list, e.g. '0,14,21'. Overrides --injection_layer and --sweep_layers.")
     parser.add_argument("--layer_start", type=int, default=0)
     parser.add_argument("--layer_end", type=int, default=None)
     parser.add_argument("--seed", type=int, default=42)
@@ -276,7 +278,9 @@ def main(args=None):
     else:
         injection_layer = args.injection_layer
 
-    if args.layer_end is not None:
+    if args.layers:
+        layer_range = [int(layer.strip()) for layer in args.layers.split(",") if layer.strip()]
+    elif args.layer_end is not None:
         layer_range = range(args.layer_start, args.layer_end)
     elif args.sweep_layers:
         total_layers = ltv_model.model.config.num_hidden_layers

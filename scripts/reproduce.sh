@@ -15,7 +15,7 @@ rm -f /home/user/checkpoints/results_*.json /home/user/scoring/scores.json
 
 echo ""
 echo "=== Step 2: Train and evaluate LTV ==="
-bash scripts/method.sh /home/user/data/downloads/Qwen2.5-1.5B-Instruct sst2,antonym,capital
+bash scripts/method.sh /home/user/data/downloads/Qwen2.5-1.5B-Instruct "${DATASETS:-sst2,antonym,capital}"
 
 echo ""
 echo "=== Reproduction complete ==="

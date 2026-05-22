@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "Run the corrected packaged reproduction: use the maintained scripts (including legacy wrapper shim), load Qwen2.5-1.5B-Instruct from data/downloads, train mid-layer LTVs on held-out SST-2/Antonym/Capital splits, and write artifact-scored results with accuracy gain and trainable-parameter metrics."
+milestone: core_claim
+notes: "Run a focused SST-2 layer-flexibility follow-up with the same LTV algorithm on Qwen2.5-1.5B-Instruct: layers 0,14,21, six epochs max, then write artifact-scored core and layer-flexibility results."

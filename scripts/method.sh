@@ -8,6 +8,7 @@ export PYTHONPATH="/home/user:$PYTHONPATH"
 MODEL=${1:-/home/user/data/downloads/Qwen2.5-1.5B-Instruct}
 DATASETS=${2:-sst2,antonym,capital}
 EPOCHS=${EPOCHS:-10}
+LAYERS=${LAYERS:-14}
 
 echo "Running LTV method with model=$MODEL datasets=$DATASETS"
 
@@ -19,7 +20,7 @@ for DATASET in "${DATASET_LIST[@]}"; do
     python3 method/train_ltv.py \
         --model "$MODEL" \
         --dataset "$DATASET" \
-        --injection_layer 14 \
+        --layers "$LAYERS" \
         --epochs "$EPOCHS" \
         --patience 2 \
         --output_dir /home/user/checkpoints
