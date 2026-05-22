@@ -1,7 +1,9 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 
 cd /home/user
+mkdir -p /home/user/logs
+exec > >(tee /home/user/logs/job.log) 2>&1
 
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
