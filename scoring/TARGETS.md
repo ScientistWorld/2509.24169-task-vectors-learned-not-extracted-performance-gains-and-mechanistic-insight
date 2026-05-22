@@ -40,9 +40,4 @@ Compare the scaled LTV reproduction vs zero-shot on the validated SST-2 setting.
 - **Primary metric**: accuracy
 - **Expected**: LTV significantly outperforms zero-shot while training only one hidden-size vector
 - **Negative exploration**: Antonym and Capital substitutes were run separately, but did not improve over zero-shot and are not the default optimization target.
-
-### 2. ltv_layer_flexibility_sst2
-
-Compare the same SST-2 LTV setup at early, middle, and late injection depths.
-- **Primary metric**: accuracy
-- **Expected**: LTV improves over zero-shot at more than one depth, supporting the paper's layer-flexibility claim at scaled model size.
+- **Diagnostic output**: `scoring/scores.json` may include `per_layer_sst2` with early, middle, and late layer results. This supports layer-flexibility analysis, but it is not a separate scored experiment because the paper does not report the same Qwen2.5/SST-2 layer grid.

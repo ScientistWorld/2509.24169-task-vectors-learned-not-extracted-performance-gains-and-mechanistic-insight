@@ -67,7 +67,7 @@ def pick_midlayer_records(records):
     return selected
 
 
-def build_layer_flexibility_experiment(records):
+def build_layer_diagnostics(records):
     by_dataset = {}
     for record in records:
         by_dataset.setdefault(record["dataset"], []).append(record)
@@ -90,17 +90,7 @@ def build_layer_flexibility_experiment(records):
             "trainable_param_count": record["trainable_param_count"],
         }
 
-    return {
-        "description": "Scaled reproduction: SST-2 LTV accuracy at multiple injection depths on Qwen2.5-1.5B-Instruct.",
-        "weight": 0.0,
-        "primary_metric": "accuracy",
-        "metrics": {
-            "accuracy": {"higher_is_better": True, "coefficient": 1.0},
-            "accuracy_gain_over_zero_shot": {"higher_is_better": True, "coefficient": 0.7},
-            "trainable_param_count": {"higher_is_better": False, "coefficient": -0.2},
-        },
-        "results": results,
-    }
+    return results
 
 
 def build_scores(records, output_path, vanilla_records=None):
@@ -151,10 +141,6 @@ def build_scores(records, output_path, vanilla_records=None):
             "results": main_results,
         }
     }
-    layer_flexibility = build_layer_flexibility_experiment(records)
-    if layer_flexibility:
-        experiments["ltv_layer_flexibility_sst2"] = layer_flexibility
-
     scores = {
         "experiments": {
             **experiments
@@ -162,6 +148,9 @@ def build_scores(records, output_path, vanilla_records=None):
         "per_dataset": selected,
         "per_dataset_vanilla_tv": selected_vanilla,
     }
+    layer_diagnostics = build_layer_diagnostics(records)
+    if layer_diagnostics:
+        scores["per_layer_sst2"] = layer_diagnostics
 
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w") as f:

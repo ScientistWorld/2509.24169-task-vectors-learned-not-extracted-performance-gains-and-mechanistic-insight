@@ -46,9 +46,15 @@ Job `eb919f95-7ce` reran the default SST-2 reproduction after the full-answer ob
 - SST-2: zero-shot 81.19%, LTV 90.71%, gain +9.52 points with 1,536 trained vector parameters.
 - This confirms the core result still holds after replacing the first-token shortcut with full-answer likelihood training and scoring.
 
+Job `3d38fe6c-411` ran the audited package with the train-split Vanilla TV baseline and a three-layer SST-2 sweep:
+
+- Main scored comparison at layer 14: zero-shot 81.19%, Vanilla TV 70.41%, LTV 90.71%.
+- LTV beats zero-shot by +9.52 points and the extracted Vanilla TV baseline by +20.30 points.
+- Layer diagnostics: layer 0 LTV 90.94% (+9.75), layer 14 LTV 90.71% (+9.52), layer 21 LTV 86.12% (+4.93), all versus the same 81.19% zero-shot baseline.
+- `python3 validate.py --compare` passes; `scores.json` keeps only paper-matched experiments under `experiments` and records the multi-layer SST-2 evidence as diagnostic output.
+
 ## Remaining
 
-- The next submitted job adds a Vanilla TV extracted-baseline artifact and reruns SST-2 at layers 0, 14, and 21 to restore the prior layer-flexibility evidence in `scores.json`.
 - Higher milestones would require additional paper datasets such as TREC/SNLI/RTE or reproducing the Myopic generation experiment.
 - The packaged default is intentionally SST-2 because it is the validated non-trivial setting that supports the core claim under the available budget.
 
@@ -60,6 +66,7 @@ Job `eb919f95-7ce` reran the default SST-2 reproduction after the full-answer ob
 - The corrected job used CUDA successfully. Antonym and Capital remained weak after full-answer scoring; these small synthetic substitutes are not reliable enough to support a higher milestone on their own.
 - TREC/SNLI/RTE are not part of the first submitted run.
 - SST-2 is stored as tracked JSON for offline compute use.
+- The multi-layer SST-2 run is retained as diagnostic evidence rather than a separate scored experiment because `reference.json` must only contain paper-reported comparable experiment groups.
 
 ## Deviations from Paper
 
