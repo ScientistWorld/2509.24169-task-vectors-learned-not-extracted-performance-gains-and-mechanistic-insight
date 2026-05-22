@@ -8,7 +8,7 @@ uv pip install --system --index-url https://download.pytorch.org/whl/cu121 \
 uv pip install --system \
     accelerate==1.13.0 \
     datasets==4.4.1 \
-    huggingface-hub==1.2.3 \
+    huggingface-hub==0.36.0 \
     numpy==1.26.4 \
     pyarrow==22.0.0 \
     safetensors==0.7.0 \

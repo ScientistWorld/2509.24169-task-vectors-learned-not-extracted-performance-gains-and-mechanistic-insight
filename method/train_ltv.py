@@ -327,6 +327,7 @@ def main(args=None):
             "ltv_accuracy": float(ltv_acc),
             "zero_shot_accuracy": float(zs_acc),
             "improvement": float(ltv_acc - zs_acc),
+            "trainable_param_count": int(ltv_model.hidden_dim),
         }
 
         # Save checkpoint

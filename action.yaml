@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: none
-notes: "Smoke-test the packaged reproduction: build dependencies, load Qwen2.5-1.5B-Instruct from data/downloads, train mid-layer LTVs on held-out SST-2/Antonym/Capital splits, and write artifact-scored results."
+notes: "Run the corrected packaged reproduction: use the maintained scripts (including legacy wrapper shim), load Qwen2.5-1.5B-Instruct from data/downloads, train mid-layer LTVs on held-out SST-2/Antonym/Capital splits, and write artifact-scored results with accuracy gain and trainable-parameter metrics."

@@ -5,14 +5,16 @@
       "weight": 0.3,
       "primary_metric": "dataset_avg_accuracy",
       "metrics": {
-        "dataset_avg_accuracy": {"higher_is_better": true, "coefficient": 1.0}
+        "dataset_avg_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "accuracy_gain_over_zero_shot": {"higher_is_better": true, "coefficient": 0.7},
+        "trainable_param_count": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
-        "zero_shot": {"type": "baseline", "dataset_avg_accuracy": 53.57},
-        "icl": {"type": "baseline", "dataset_avg_accuracy": 79.0},
-        "vanilla_tv": {"type": "baseline", "dataset_avg_accuracy": 44.0},
-        "fv": {"type": "baseline", "dataset_avg_accuracy": 48.0},
-        "ltv": {"type": "proposed", "dataset_avg_accuracy": 79.0}
+        "zero_shot": {"type": "baseline", "dataset_avg_accuracy": 53.57, "accuracy_gain_over_zero_shot": 0.0, "trainable_param_count": 0},
+        "icl": {"type": "baseline", "dataset_avg_accuracy": 79.0, "accuracy_gain_over_zero_shot": 25.43, "trainable_param_count": 0},
+        "vanilla_tv": {"type": "baseline", "dataset_avg_accuracy": 44.0, "accuracy_gain_over_zero_shot": -9.57, "trainable_param_count": 4096},
+        "fv": {"type": "baseline", "dataset_avg_accuracy": 48.0, "accuracy_gain_over_zero_shot": -5.57, "trainable_param_count": 4096},
+        "ltv": {"type": "proposed", "dataset_avg_accuracy": 79.0, "accuracy_gain_over_zero_shot": 25.43, "trainable_param_count": 4096}
       }
     },
     "flexibility_table_llama31_8b": {

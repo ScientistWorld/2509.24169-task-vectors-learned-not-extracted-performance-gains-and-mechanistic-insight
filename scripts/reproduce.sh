@@ -10,8 +10,8 @@ export HF_HOME=/home/user/data/downloads/hf_cache
 export TRANSFORMERS_CACHE=/home/user/data/downloads/hf_cache
 export HF_DATASETS_CACHE=/home/user/data/downloads/hf_cache/datasets
 
-echo "=== Step 1: Run zero-shot baseline ==="
-bash scripts/baseline.sh /home/user/data/downloads/Qwen2.5-1.5B-Instruct sst2
+echo "=== Step 1: Clear stale result artifacts ==="
+rm -f /home/user/checkpoints/results_*.json /home/user/scoring/scores.json
 
 echo ""
 echo "=== Step 2: Train and evaluate LTV ==="

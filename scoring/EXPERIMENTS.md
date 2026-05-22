@@ -8,4 +8,6 @@
 Tests whether a compact hidden-state steering artifact improves task accuracy over
 zero-shot prompting on classification and knowledge tasks. The scaled reproduction
 uses the available Qwen2.5-1.5B-Instruct model and reports percentages so the
-numbers are comparable to the paper's accuracy scale.
+numbers are comparable to the paper's accuracy scale. It also reports the accuracy
+gain over zero-shot and the number of trained parameters used by the steering
+artifact.

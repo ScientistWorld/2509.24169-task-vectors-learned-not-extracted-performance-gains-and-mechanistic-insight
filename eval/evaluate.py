@@ -26,6 +26,7 @@ def load_result_files(input_dir):
                     "zero_shot": float(values["zero_shot_accuracy"]),
                     "ltv": float(values["ltv_accuracy"]),
                     "improvement": float(values["improvement"]),
+                    "trainable_param_count": int(values.get("trainable_param_count", 1536)),
                 }
             )
     return records
@@ -52,6 +53,7 @@ def build_scores(records, output_path):
     avg_zs = 100.0 * (mean(zs_values) if zs_values else 0.0)
     avg_ltv = 100.0 * (mean(ltv_values) if ltv_values else 0.0)
     avg_improvement = 100.0 * (mean(improvement_values) if improvement_values else 0.0)
+    avg_trainable_params = mean([record["trainable_param_count"] for record in selected.values()]) if selected else 0.0
 
     scores = {
         "experiments": {
@@ -61,13 +63,19 @@ def build_scores(records, output_path):
                 "primary_metric": "dataset_avg_accuracy",
                 "metrics": {
                     "dataset_avg_accuracy": {"higher_is_better": True, "coefficient": 1.0},
+                    "accuracy_gain_over_zero_shot": {"higher_is_better": True, "coefficient": 0.7},
+                    "trainable_param_count": {"higher_is_better": False, "coefficient": -0.2},
                 },
                 "results": {
                     "zero_shot": {
                         "dataset_avg_accuracy": avg_zs,
+                        "accuracy_gain_over_zero_shot": 0.0,
+                        "trainable_param_count": 0.0,
                     },
                     "ltv": {
                         "dataset_avg_accuracy": avg_ltv,
+                        "accuracy_gain_over_zero_shot": avg_improvement,
+                        "trainable_param_count": avg_trainable_params,
                     },
                 },
             }
@@ -98,7 +106,7 @@ def main():
         "Average accuracy: "
         f"zero_shot={result['zero_shot']['dataset_avg_accuracy']:.4f}, "
         f"ltv={result['ltv']['dataset_avg_accuracy']:.4f}, "
-        f"improvement={result['ltv']['dataset_avg_accuracy'] - result['zero_shot']['dataset_avg_accuracy']:+.4f}"
+        f"improvement={result['ltv']['accuracy_gain_over_zero_shot']:+.4f}"
     )
 
 

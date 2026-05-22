@@ -7,7 +7,7 @@
 - Zero-shot evaluation baseline
 - Candidate-label scoring for task accuracy, matching label-probability evaluation rather than unconstrained vocabulary argmax
 - Artifact-only evaluator in `eval/` that does not import from `method/`
-- Data loaders for SST-2 (parquet), Antonym, Capital, TREC, SNLI, RTE
+- Data loaders for SST-2 (tracked JSON), Antonym, and Capital
 - Evaluation script computing accuracy on test splits
 - All scripts (run.sh, method.sh, baseline.sh, evaluate.sh, reproduce.sh, download.sh)
 - Environment setup (container.def, setup.sh)
@@ -16,19 +16,20 @@
 ## Results
 
 <!-- Reproduced numbers compared to the paper's reported numbers. -->
-Pending: awaiting GPU job completion.
+Pending: the previous GPU-test submission executed a stale wrapper and produced no usable results. A corrected job is being submitted.
 
 ## Remaining
 
-- Run GPU job to train LTVs and evaluate on held-out SST-2, Antonym, Capital
+- Run corrected GPU job to train LTVs and evaluate on held-out SST-2, Antonym, Capital
 - Compare LTV accuracy vs zero-shot baseline
 - Validate that LTV significantly outperforms zero-shot (core claim)
 - Potentially expand to more datasets and layer configurations
 
 ## Issues
 
-- Root filesystem (64M fuse) is full, limiting pip install locations
-- Solved by installing to /home/user/pytorch_lib/ and using PYTHONPATH
+- Previous submission invoked stale `run_wrapper.py`, which duplicated old dataset split and label-scoring logic. Fixed by replacing it with a shim that delegates to `scripts/reproduce.sh`.
+- Previous submission also showed CUDA unavailable in the test run; the next submission requests a normal 1-GPU job and logs torch/CUDA status at startup.
+- `transformers==4.57.3` is paired with a compatible pre-1.0 `huggingface-hub==0.36.0` in `environment/setup.sh`.
 - TREC/SNLI/RTE are not part of the first submitted run.
 - SST-2 is stored as tracked JSON for offline compute use.
 

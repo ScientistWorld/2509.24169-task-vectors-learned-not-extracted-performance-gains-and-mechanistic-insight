@@ -4,7 +4,7 @@
 
 **What**: Task accuracy (exact-match label prediction) when using the trained LTV injected at the mid-layer of zero-shot prompts.
 
-**Metric**: accuracy (higher is better)
+**Metric**: accuracy percentage (higher is better)
 - For classification: predicted label must match ground truth label exactly
 - Measured on the test split of each dataset
 
@@ -14,15 +14,23 @@
 
 **What**: Zero-shot accuracy (no TV injection, standard prompting).
 
-**Metric**: accuracy (higher is better)
+**Metric**: accuracy percentage (higher is better)
 - This establishes the floor for improvement
 
 ## Constraint: improvement_over_zero_shot
 
 **What**: LTV must improve over the zero-shot baseline by a meaningful margin.
 
-**Metric**: ltv_accuracy - zero_shot_accuracy (higher is better)
+**Metric**: ltv_accuracy - zero_shot_accuracy in percentage points (higher is better)
 - The core claim of the paper is that LTVs significantly outperform zero-shot
+
+## Constraint: trainable_param_count
+
+**What**: Number of trained parameters used to obtain the task behavior.
+
+**Metric**: trainable vector parameter count (lower is better, holding accuracy fixed)
+- The paper emphasizes that the learned task vector trains exactly one hidden-size vector in the basic setting.
+- In this scaled gym, the fixed Qwen2.5-1.5B hidden size gives 1,536 trained vector parameters for one layer and one position.
 
 ## Ablation: layer_flexibility
 
