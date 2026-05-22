@@ -32,3 +32,8 @@
 - Full-answer Antonym/Capital exploratory run completed without errors.
 - Antonym regressed from 3.23% zero-shot to 1.61% LTV; Capital tied zero-shot at 55.56%.
 - Kept the milestone at core_claim_plus based on the successful SST-2 layer sweep and queued a fresh SST-2 run with the corrected full-answer objective.
+
+### [2026-05-22 13:03] - core_claim_plus
+- Fresh SST-2 run with full-answer likelihood objective completed.
+- LTV reached 90.71% accuracy versus 81.19% zero-shot, a +9.52 point gain with 1,536 trained vector parameters.
+- Packaged the default reproduction around the validated SST-2 setting and retained synthetic Antonym/Capital as documented negative explorations.

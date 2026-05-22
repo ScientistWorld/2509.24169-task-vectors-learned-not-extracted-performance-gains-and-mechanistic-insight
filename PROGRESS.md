@@ -41,10 +41,15 @@ Job `4366ffd9-f39` reran the small synthetic Antonym and Capital substitutes aft
 
 This did not advance the milestone. The Antonym split is especially brittle: the substitute has one answer per prompt, a small train set, and many candidate answers, so the learned vector did not generalize beyond the model's baseline lexical behavior. These results are retained as a negative exploration rather than included as the primary score target.
 
+Job `eb919f95-7ce` reran the default SST-2 reproduction after the full-answer objective fix:
+
+- SST-2: zero-shot 81.19%, LTV 90.71%, gain +9.52 points with 1,536 trained vector parameters.
+- This confirms the core result still holds after replacing the first-token shortcut with full-answer likelihood training and scoring.
+
 ## Remaining
 
-- Rerun SST-2 with the corrected full-answer objective so `scores.json` is based on a fresh successful artifact after the negative Antonym/Capital exploration
-- Potentially expand to TREC/SNLI/RTE if download and runtime budget permit
+- Higher milestones would require additional paper datasets such as TREC/SNLI/RTE or reproducing the Myopic generation experiment.
+- The packaged default is intentionally SST-2 because it is the validated non-trivial setting that supports the core claim under the available budget.
 
 ## Issues
 

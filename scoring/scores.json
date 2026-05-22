@@ -20,13 +20,13 @@
       },
       "results": {
         "zero_shot": {
-          "dataset_avg_accuracy": 80.16055045871559,
+          "dataset_avg_accuracy": 81.19266055045871,
           "accuracy_gain_over_zero_shot": 0.0,
           "trainable_param_count": 0.0
         },
         "ltv": {
-          "dataset_avg_accuracy": 91.05504587155964,
-          "accuracy_gain_over_zero_shot": 10.89449541284404,
+          "dataset_avg_accuracy": 90.71100917431193,
+          "accuracy_gain_over_zero_shot": 9.518348623853212,
           "trainable_param_count": 1536
         }
       }
@@ -36,9 +36,9 @@
     "sst2": {
       "dataset": "sst2",
       "layer": 14,
-      "zero_shot": 0.801605504587156,
-      "ltv": 0.9105504587155964,
-      "improvement": 0.10894495412844041,
+      "zero_shot": 0.8119266055045872,
+      "ltv": 0.9071100917431193,
+      "improvement": 0.09518348623853212,
       "trainable_param_count": 1536
     }
   }

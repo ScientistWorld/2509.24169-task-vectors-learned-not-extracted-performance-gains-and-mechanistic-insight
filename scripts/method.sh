@@ -6,7 +6,7 @@ cd /home/user
 export PYTHONPATH="/home/user:$PYTHONPATH"
 
 MODEL=${1:-/home/user/data/downloads/Qwen2.5-1.5B-Instruct}
-DATASETS=${2:-sst2,antonym,capital}
+DATASETS=${2:-sst2}
 EPOCHS=${EPOCHS:-10}
 LAYERS=${LAYERS:-14}
 

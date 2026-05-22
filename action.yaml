@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run a fresh SST-2 layer-14 reproduction with the corrected full-answer likelihood objective so scores.json is restored from a successful artifact-scored core-claim run."
+notes: "Reproduced the core LTV claim on SST-2 with a corrected full-answer objective and documented successful layer-flexibility plus negative synthetic explorations."

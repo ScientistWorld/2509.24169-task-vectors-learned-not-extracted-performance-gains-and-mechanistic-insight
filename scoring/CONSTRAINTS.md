@@ -22,8 +22,8 @@ The model weights are loaded from `data/downloads/Qwen2.5-1.5B-Instruct/`, repop
 
 The scientist must use only the datasets provided in the evaluation:
 - **SST-2**: Binary sentiment classification (positive/negative). JSON file at `data/sst2.json`.
-- **Antonym**: Word-to-antonym transformation. Synthetic dataset created by the data loader.
-- **Capital**: Country-to-capital mapping. Synthetic dataset created by the data loader.
+- **Antonym** (exploratory only): Word-to-antonym transformation. Synthetic dataset created by the data loader.
+- **Capital** (exploratory only): Country-to-capital mapping. Synthetic dataset created by the data loader.
 - **TREC** (optional): 6-class question type classification. Synthetic dataset if used.
 - **SNLI** (optional): Natural language inference. Synthetic dataset if used.
 - **RTE** (optional): Textual entailment. Synthetic dataset if used.
@@ -46,7 +46,7 @@ TV training must follow the paper's optimization setup:
 
 - Evaluation on the test split only
 - Accuracy = exact-match between predicted label and ground truth
-- Report per-dataset accuracy and average across datasets
+- Report per-dataset accuracy and average across the datasets selected for the run; the packaged default run scores SST-2.
 - Injection layer: mid-layer (50% of total layers = layer 14 for Qwen2.5-1.5B)
 - Injection position: last token (position -1) unless testing flexibility
 

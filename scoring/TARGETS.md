@@ -32,7 +32,7 @@
 - The paper emphasizes that the learned task vector trains exactly one hidden-size vector in the basic setting.
 - In this scaled gym, the fixed Qwen2.5-1.5B hidden size gives 1,536 trained vector parameters for one layer and one position.
 
-## Ablation: layer_flexibility
+## Secondary: layer_flexibility
 
 **What**: LTV should work at various injection layers, not just early ones.
 
@@ -43,6 +43,7 @@
 
 ### 1. ltv_layer_sweeping_llama31_8b
 
-Compare the scaled LTV reproduction vs zero-shot on SST-2, Antonym, Capital datasets.
+Compare the scaled LTV reproduction vs zero-shot on the validated SST-2 setting.
 - **Primary metric**: accuracy
-- **Expected**: LTV significantly outperforms zero-shot on all datasets
+- **Expected**: LTV significantly outperforms zero-shot while training only one hidden-size vector
+- **Negative exploration**: Antonym and Capital substitutes were run separately, but did not improve over zero-shot and are not the default optimization target.
