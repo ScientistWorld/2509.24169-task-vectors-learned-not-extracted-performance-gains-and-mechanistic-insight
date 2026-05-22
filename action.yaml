@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Rerun SST-2 mid-layer LTV/Vanilla TV with Appendix B 100-sample-per-epoch training, then add the Table 1 position-4 flexibility comparison."
+notes: "Continuation audit found no usable logs or P=4 artifacts from the prior submission. Rerun SST-2 mid-layer LTV/Vanilla TV with Appendix B 100-sample-per-epoch training, then add the Table 1 position-4 flexibility comparison."

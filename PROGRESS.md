@@ -61,6 +61,13 @@ Current turn update before submission:
 - Added position-aware artifact names and evaluator support so the Table 1 different-position setting, `P={4}`, can be scored without overwriting the standard `P={-1}` result.
 - Next submitted job reruns the standard mid-layer SST-2 LTV/Vanilla TV comparison and adds the `P={4}` flexibility comparison under the same Qwen2.5-1.5B scaled setup.
 
+Continuation audit at 2026-05-22 13:34 UTC:
+
+- Existing code still implements the paper's actual trained-vector injection method, not a surrogate: model weights remain frozen and only the hidden-size vector is optimized.
+- `eval/` remains artifact-only and does not import `method/`; `python3 validate.py --compare` passes on current artifacts.
+- No position-4 result files or job logs were present, so the prior follow-up did not leave usable evidence for `core_claim_plus` under the corrected training loop.
+- Added `logs/job.log` teeing in `scripts/run.sh` and resubmitting the regeneration/flexibility job.
+
 ## Remaining
 
 - Higher milestones would require additional paper datasets such as TREC/SNLI/RTE or reproducing the Myopic generation experiment.
