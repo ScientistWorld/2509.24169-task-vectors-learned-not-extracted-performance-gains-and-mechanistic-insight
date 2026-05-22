@@ -12,7 +12,7 @@ Large Language Models perform in-context learning (ICL) by compressing task demo
 ## Key Results
 
 - **Llama3.1-8B, 7-task average accuracy**: LTV achieves ~83% at baseline injection (P={-1}, L={16}), significantly outperforming Vanilla TV (37.8%) and FV (37.3%)
-- **Flexibility**: LTVs work at arbitrary positions (P={4}: 78.4%), multiple positions (P={-5,...,1}: 82.4%), multiple layers (L={0,4,8,...}: 86.4%), and even with ICL prompts (84.6%)
+- **Flexibility**: LTVs work at arbitrary positions (P={4}: 78.4%), multiple positions (P={-5,...,-1}: 82.4%), multiple layers (L={0,4,8,...}: 86.4%), and even with ICL prompts (84.6%)
 - **Late-layer injection**: LTVs maintain nontrivial performance at late layers where extracted TVs degrade severely
 - **Generation task (Myopic)**: LTV surpasses ICL, while Vanilla TV and FV fail to match ICL
 - **Mechanistic insight**: OV-circuit reconstruction recovers most TV effect; key heads identified by saliency ablation; linear transformation captures TV propagation
@@ -21,33 +21,31 @@ Large Language Models perform in-context learning (ICL) by compressing task demo
 
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-Large Language Models (LLMs) can perform new tasks from in-context demonstrations — given a few examples of input-output pairs, they can generalize to new examples without any parameter updates. This is called In-Context Learning (ICL). The central question is: **how does an LLM compress demonstrations into its internal representations, and how can we exploit this mechanism to steer the model toward desired behaviors without any training?**
+Large Language Models (LLMs) can adapt to new tasks from a small amount of task-specific information while keeping the base model weights fixed. The benchmark asks:
 
-Prior work hypothesized that demonstrations are compressed into "task vectors" (TVs) — compact directions in the LLM's hidden state space. These TVs can be extracted from ICL runs and injected into zero-shot prompts. However, existing extraction methods are cumbersome (requiring complex filtering, optimization, or head selection) and are limited to specific injection configurations (single layer, last token position).
+**Can a method produce a compact, reusable task adaptation that improves a frozen LLM's predictions on downstream tasks without changing the model weights or relying on full prompt demonstrations at evaluation time?**
+
+The core problem is to convert task supervision into a lightweight artifact that can be applied to new zero-shot prompts from the same task. A successful artifact should improve task accuracy, remain small compared with the base model, and work under fixed model and data conditions.
 
 ## Why It Matters
 
-Understanding how LLMs use in-context demonstrations enables:
-- Better interpretability of LLM behavior
-- Parameter-efficient model adaptation (steering vectors instead of full fine-tuning)
-- Cross-task transfer of learned representations
-- Improved mechanistic understanding of ICL
+This problem tests whether task behavior can be controlled without expensive full-model fine-tuning or large prompt contexts. A strong solution gives future systems:
 
-A good solution should produce task vectors that work at arbitrary layers and positions, generalize beyond the extraction configuration, and match or exceed ICL-level performance.
+- Better parameter efficiency for task adaptation
+- A reusable way to compare frozen-model steering methods
+- Clear accuracy and parameter-count trade-offs
+- A controlled setting for studying task behavior in LLMs
 
 ## Success Criteria
 
-A successful task vector method should:
-1. **Match or exceed ICL performance** on classification and generation tasks when injected into zero-shot prompts
-2. **Be flexible** — effective at arbitrary layers (not just early layers) and arbitrary positions (not just the last token)
-3. **Surpass extracted TVs** — trained TVs should outperform TVs distilled from ICL hidden states
-4. **Scale to diverse tasks** — work on sentiment classification, question answering, generation, and simple transformation tasks
+A successful method should:
+
+1. Improve exact-match task accuracy over zero-shot prompting on the same frozen model.
+2. Use far fewer trainable parameters than full-model fine-tuning.
+3. Preserve the fixed evaluation protocol: same model, same datasets, same train/test separation.
+4. Produce reusable output artifacts that the evaluator can score without importing the method implementation.
 
 ---
 
@@ -118,38 +116,44 @@ The modified hidden state propagates through subsequent layers to influence pred
 
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocol for other scientists trying to solve the same problem, where they should not see this paper's solution.
+This file defines how methods are scored. It intentionally avoids describing any particular solution strategy.
 
 ## Metrics
 
-- **Accuracy**: For classification tasks (SST-2, TREC, SNLI, RTE, Capital, Capitalize, Antonym), the primary metric is exact-match accuracy of the predicted label against the ground truth label. Higher is better.
-- **Generation rating**: For generation tasks (Myopic), responses are rated on a 10-point scale for how well they reflect the myopic/far-sighted choice. Higher is better.
-- **Cosine similarity**: For measuring task vector clustering/separability, average cosine similarity between same-task vs different-task vectors. Higher intra-task similarity and lower inter-task similarity is better.
+- **Dataset-average accuracy**: Exact-match accuracy of predicted labels, averaged across the scored task/configuration artifacts. Higher is better.
+- **Accuracy gain over zero-shot**: Difference between a submitted method's accuracy and the zero-shot baseline on the same examples and configuration. Higher is better.
+- **Trainable parameter count**: Number of task-specific trainable parameters used to produce the behavior being scored. Lower is better when accuracy is held fixed.
+- **Generation rating**: For behavior-generation tasks, evaluator rating on the task-specific preference scale. Higher is better. This is documented for paper context but is not part of the current reproduced score.
 
-## Baselines and Targets
+No scored metric depends on wall-clock runtime.
 
-### Reference Performance Levels
+## Baselines
 
-- **Zero-shot**: LLM prediction with no demonstrations (baseline, typically low accuracy)
-- **ICL (in-context learning)**: LLM prediction with k-shot demonstrations (ground truth target)
-- **Vanilla TV**: Task vector = difference between ICL and zero-shot last-token hidden states (prior work)
-- **Function Vector (FV)**: Task vector = sum of selected attention head outputs from ICL runs (prior work)
+The benchmark records:
 
-For Llama3.1-8B on 7 tasks (SST-2, TREC, SNLI, RTE, Capital, Capitalize, Antonym):
-- Zero-shot accuracy: ~50-65% depending on task
-- ICL accuracy: ~75-90% depending on task
-- Vanilla TV: modest improvement over zero-shot, degrades at late layers
-- Function Vector: better than Vanilla TV, but still below ICL
-- Trained Task Vector target: match or exceed ICL accuracy
+- **Zero-shot**: The frozen model answers the prompt without task-specific adaptation.
+- **Prior compact-adaptation baselines**: Paper baselines that use the same frozen model and task format.
+- **Submitted method**: Any future method that writes compatible result artifacts under the evaluation input directory.
+
+## Current Scored Experiment
+
+The packaged score uses a scaled SST-2 setting with a fixed Qwen2.5-1.5B-Instruct base model. A method is scored from JSON artifacts containing per-configuration zero-shot and adapted accuracies. The top-level evaluator reads those artifacts and writes `scoring/scores.json`.
+
+The visible train slice and held-out test slice use the same artifact contract:
+
+- `scripts/evaluate_train.sh` scores the visible development artifacts and writes `scoring/scores_train.json`.
+- `scripts/evaluate_test.sh` scores held-out artifacts with the same method identifiers and writes `scoring/scores_test.json`.
+
+Both slices are lightweight artifact evaluations. They do not train models or import solution code.
 
 ## Evaluation Protocol
 
-1. **Training**: Split each dataset into train/test portions as described in the paper (e.g., SST-2: first 10k train for demonstrations, first 1k test for evaluation; Capital: first 120 for training, remaining 97 for testing).
-2. **TV Training**: Train the task vector on the training split, optimize for label prediction accuracy on a validation subset (early stopping with patience=2).
-3. **Injection**: Inject the trained TV into specified layers/positions of zero-shot prompts and evaluate accuracy.
-4. **Layer Sweeping**: For primary results, sweep across all model layers and report the average or best accuracy.
-5. **Multiple Runs**: Report mean accuracy across all test examples. For key experiments, train with multiple random seeds and report average ± std.
-6. **Datasets**: SST-2, TREC, SNLI, RTE (HuggingFace), Capital, Capitalize, Antonym, Myopic (synthetic or external sources as available).
+1. Use only the fixed datasets and splits provided by `data/`.
+2. Keep the base model weights fixed.
+3. Produce result JSON files under the artifact directory, typically `checkpoints/`.
+4. Run `scripts/evaluate.sh` for the main score.
+5. Run `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` for the benchmark train/test split.
+6. Compare methods using the metrics and coefficients in `scoring/reference.json`.
 
 ---
 
@@ -681,6 +685,59 @@ For Llama3.1-8B on 7 tasks (SST-2, TREC, SNLI, RTE, Capital, Capitalize, Antonym
 - Fixed score structure after external validation rejected comparing the scaled SST-2 position-4 diagnostic against the paper's Table 1 average.
 - The position-4 run is retained only as top-level diagnostic artifact data; the paper-matched `flexibility_table_llama31_8b` entry is omitted from reproduced scores.
 - The final milestone remains `core_claim` because the only positive replicated claim is the validated last-token SST-2 LTV improvement.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 7m | **GPU**: 0.0h
+- **Jobs**: 43 total (27 completed, 11 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-22 13:31] - core_claim
+- Existing SST-2 scaled reproduction supports the core claim with LTV above zero-shot and Vanilla TV.
+- Corrected the training loop to match Appendix B's 100-sample-per-epoch procedure before rerunning the primary artifacts.
+- Prepared a follow-up job to add the paper's different-position flexibility setting, P={4}, without claiming a higher milestone before results return.
+
+### [2026-05-22 13:34] - core_claim
+- Continued audit found the implementation and evaluator structurally sound.
+- No usable logs or P={4} artifacts were present from the previous submission, so the higher milestone is not restored yet.
+- Resubmitting the corrected SST-2 standard plus P={4} flexibility job with explicit logging.
+
+### [2026-05-22 13:40] - core_claim
+- Job `63c90a37-9e7` failed before the reproduction script emitted diagnostics; no new artifacts were produced.
+- Removed process-substitution tee logging from `scripts/run.sh`, added a plain error trap and model preflight check, and kept the same corrected SST-2 standard plus P={4} flexibility target.
+- Resubmitting on a 1-GPU test node; no higher milestone is claimed until the rerun returns usable artifacts.
+
+### [2026-05-22 13:42] - core_claim
+- Job `5ba61c80-ecf` reached `scripts/run.sh` but failed because `PYTHONPATH` was unset in the clean compute environment under `set -u`.
+- Patched all shell entrypoints to use `${PYTHONPATH:-}` and remain portable across clean containers and interactive shells.
+- Resubmitting the same corrected SST-2 standard plus P={4} flexibility job; no higher milestone is claimed until artifacts exist.
+
+### [2026-05-22 13:49] - core_claim
+- Job `ce5c4e08-895` completed successfully with the corrected Appendix B 100-sample-per-epoch training loop.
+- SST-2 last-token layer 14 supports the core claim: LTV 85.55% versus zero-shot 81.19% and Vanilla TV 70.41%.
+- The position-4 comparison did not support a higher milestone: LTV 81.31% was essentially zero-shot and slightly below Vanilla TV 81.42%.
+- Expanded `scripts/run.sh` and `scripts/reproduce.sh` to rerun an early/middle/late last-token layer sweep plus the position-4 comparison before claiming `core_claim_plus`.
+
+### [2026-05-22 13:59] - core_claim
+- Job `8c25ff97-953` completed successfully and regenerated the corrected layer/position artifacts.
+- SST-2 last-token layer 14 supports the core claim more strongly in this run: LTV 88.19% versus zero-shot 81.19% and Vanilla TV 70.41%.
+- The added axes do not justify `core_claim_plus`: layer 0 improved only +0.34 points, layer 21 matched zero-shot, and position-4 LTV 81.31% was slightly below Vanilla TV 81.42%.
+- `python3 validate.py --compare` passed, including separation checks that `eval/` reads artifacts and does not import from `method/`.
+
+### [2026-05-22 14:01] - core_claim
+- Fixed score structure after external validation rejected comparing the scaled SST-2 position-4 diagnostic against the paper's Table 1 average.
+- The position-4 run is retained only as top-level diagnostic artifact data; the paper-matched `flexibility_table_llama31_8b` entry is omitted from reproduced scores.
+- The final milestone remains `core_claim` because the only positive replicated claim is the validated last-token SST-2 LTV improvement.
+
+### [2026-05-22 14:23] - core_claim
+- Final verification preserved the `core_claim` milestone.
+- Cleaned method-agnostic and high-level scoring documentation for from-scratch gym use.
+- Removed generated cache, job, and trajectory artifacts from git tracking.
+- `python3 validate.py --compare` and shell syntax checks passed.
 
 </details>
 
