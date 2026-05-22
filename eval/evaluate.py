@@ -67,6 +67,42 @@ def pick_midlayer_records(records):
     return selected
 
 
+def build_layer_flexibility_experiment(records):
+    by_dataset = {}
+    for record in records:
+        by_dataset.setdefault(record["dataset"], []).append(record)
+
+    sst2_records = sorted(by_dataset.get("sst2", []), key=lambda r: r["layer"])
+    if len(sst2_records) < 2:
+        return None
+
+    results = {}
+    for record in sst2_records:
+        suffix = f"layer{record['layer']}"
+        results[f"zero_shot_{suffix}"] = {
+            "accuracy": 100.0 * record["zero_shot"],
+            "accuracy_gain_over_zero_shot": 0.0,
+            "trainable_param_count": 0.0,
+        }
+        results[f"ltv_{suffix}"] = {
+            "accuracy": 100.0 * record["ltv"],
+            "accuracy_gain_over_zero_shot": 100.0 * record["improvement"],
+            "trainable_param_count": record["trainable_param_count"],
+        }
+
+    return {
+        "description": "Scaled reproduction: SST-2 LTV accuracy at multiple injection depths on Qwen2.5-1.5B-Instruct.",
+        "weight": 0.0,
+        "primary_metric": "accuracy",
+        "metrics": {
+            "accuracy": {"higher_is_better": True, "coefficient": 1.0},
+            "accuracy_gain_over_zero_shot": {"higher_is_better": True, "coefficient": 0.7},
+            "trainable_param_count": {"higher_is_better": False, "coefficient": -0.2},
+        },
+        "results": results,
+    }
+
+
 def build_scores(records, output_path, vanilla_records=None):
     selected = pick_midlayer_records(records)
     selected_vanilla = pick_midlayer_records(vanilla_records or [])
@@ -115,6 +151,9 @@ def build_scores(records, output_path, vanilla_records=None):
             "results": main_results,
         }
     }
+    layer_flexibility = build_layer_flexibility_experiment(records)
+    if layer_flexibility:
+        experiments["ltv_layer_flexibility_sst2"] = layer_flexibility
 
     scores = {
         "experiments": {

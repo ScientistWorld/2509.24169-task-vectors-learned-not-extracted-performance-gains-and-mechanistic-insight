@@ -97,8 +97,8 @@ def main():
         device=device,
     )
 
-    pool_size = min(args.pool_size, len(test_prompts), len(train_prompts))
-    query_prompts = test_prompts[:pool_size]
+    pool_size = min(args.pool_size, len(train_prompts))
+    query_prompts = train_prompts[:pool_size]
     icl_prompts = build_icl_prompts(
         query_prompts,
         train_prompts,
@@ -135,6 +135,7 @@ def main():
                 "layer": args.layer,
                 "shots": args.shots,
                 "pool_size": pool_size,
+                "extraction_split": "train",
                 "results": {
                     str(args.layer): {
                         "zero_shot_accuracy": float(zero_shot),

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Run a GPU smoke job for the newly added Vanilla TV extracted-baseline artifact, then rescore LTV vs zero-shot vs Vanilla TV on SST-2."
+notes: "Run SST-2 LTV at layers 0,14,21 plus the corrected train-split Vanilla TV baseline, then rescore core and layer-flexibility experiments."

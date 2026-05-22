@@ -11,7 +11,7 @@ export HF_DATASETS_CACHE=/home/user/data/downloads/hf_cache/datasets
 export PYTHONPATH="/home/user:$PYTHONPATH"
 
 export DATASETS=${DATASETS:-sst2}
-export LAYERS=${LAYERS:-14}
+export LAYERS=${LAYERS:-0,14,21}
 export EPOCHS=${EPOCHS:-6}
 
 python3 --version
