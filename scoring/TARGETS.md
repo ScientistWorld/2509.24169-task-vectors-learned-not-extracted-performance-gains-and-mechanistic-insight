@@ -42,9 +42,6 @@ Compare the scaled LTV reproduction vs zero-shot on the validated SST-2 setting.
 - **Negative exploration**: Antonym and Capital substitutes were run separately, but did not improve over zero-shot and are not the default optimization target.
 - **Diagnostic output**: `scoring/scores.json` may include `per_layer_sst2` with early, middle, and late layer results. This supports layer-flexibility analysis, but it is not a separate scored experiment because the paper does not report the same Qwen2.5/SST-2 layer grid.
 
-### 2. flexibility_table_llama31_8b
+## Diagnostics
 
-Compare the scaled LTV reproduction against the extracted Vanilla TV baseline when the vector is injected at token position 4 rather than the final token.
-- **Primary metric**: accuracy
-- **Expected from paper**: LTV remains useful at a non-final position, while extracted Vanilla TV is much less reliable.
-- **Current scaled result**: Qwen2.5-1.5B on SST-2 did not reproduce the expected gap; both methods stayed near zero-shot. This target is kept as a constraint/diagnostic so future agents cannot improve only the standard final-token setting while ignoring position robustness.
+Position-4 SST-2 artifacts are retained under `per_dataset_pos4` and `per_dataset_vanilla_tv_pos4` as diagnostics, not scored experiments. They are excluded from `experiments` because the paper's Table 1 value is a non-comparable multi-setting average and repository validation requires scored experiment keys to match `reference.json`.

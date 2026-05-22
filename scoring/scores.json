@@ -35,25 +35,6 @@
           "trainable_param_count": 1536
         }
       }
-    },
-    "flexibility_table_llama31_8b": {
-      "description": "Scaled reproduction of Table 1 different-position setting: mid-layer injection at token position 4 on Qwen2.5-1.5B-Instruct.",
-      "weight": 0.0,
-      "primary_metric": "accuracy",
-      "metrics": {
-        "accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0
-        }
-      },
-      "results": {
-        "diff_pos_ltv": {
-          "accuracy": 81.30733944954129
-        },
-        "diff_pos_vanilla_tv": {
-          "accuracy": 81.42201834862385
-        }
-      }
     }
   },
   "per_dataset": {

@@ -166,27 +166,6 @@ def build_scores(records, output_path, vanilla_records=None):
         }
     selected_pos4 = pick_records_by_position(records, 4)
     selected_vanilla_pos4 = pick_records_by_position(vanilla_records or [], 4)
-    if selected_pos4:
-        pos4_ltv_values = [record["ltv"] for record in selected_pos4.values()]
-        flexibility_results = {
-            "diff_pos_ltv": {
-                "accuracy": 100.0 * mean(pos4_ltv_values),
-            }
-        }
-        if selected_vanilla_pos4:
-            pos4_vanilla_values = [record["vanilla_tv"] for record in selected_vanilla_pos4.values()]
-            flexibility_results["diff_pos_vanilla_tv"] = {
-                "accuracy": 100.0 * mean(pos4_vanilla_values),
-            }
-        experiments["flexibility_table_llama31_8b"] = {
-            "description": "Scaled reproduction of Table 1 different-position setting: mid-layer injection at token position 4 on Qwen2.5-1.5B-Instruct.",
-            "weight": 0.0,
-            "primary_metric": "accuracy",
-            "metrics": {
-                "accuracy": {"higher_is_better": True, "coefficient": 1.0},
-            },
-            "results": flexibility_results,
-        }
     scores = {
         "experiments": {
             **experiments
@@ -229,9 +208,9 @@ def main():
             f"ltv={result['ltv']['dataset_avg_accuracy']:.4f}, "
             f"improvement={result['ltv']['accuracy_gain_over_zero_shot']:+.4f}"
         )
-    if "flexibility_table_llama31_8b" in scores["experiments"]:
-        result = scores["experiments"]["flexibility_table_llama31_8b"]["results"]
-        ltv_acc = result["diff_pos_ltv"]["accuracy"]
+    if "per_dataset_pos4" in scores:
+        result = scores["per_dataset_pos4"]
+        ltv_acc = 100.0 * mean(record["ltv"] for record in result.values())
         print(f"Position-4 LTV accuracy: {ltv_acc:.4f}")
 
 

@@ -116,6 +116,7 @@ Job `8c25ff97-953` completed the expanded corrected run:
 - Job `5ba61c80-ecf` exposed a clean-environment startup bug from an unset `PYTHONPATH`; all shell entrypoints now tolerate an unset variable.
 - Job `ce5c4e08-895` confirmed the corrected one-vector LTV core result, but the scaled position-4 run was essentially tied with zero-shot and Vanilla TV. The next run expands along layer depth rather than relying on that weak position-4 setting.
 - Job `8c25ff97-953` confirmed the corrected core result and validated the full package. The extra layer/position settings were useful diagnostics but did not support a milestone above `core_claim`.
+- Validation follow-up: the position-4 diagnostic was removed from the scored `experiments` map because the scaled SST-2 result is not numerically comparable to the paper's Table 1 dataset average and the repository validator only permits reference-matched experiment keys. The raw position-4 artifacts remain in `per_dataset_pos4` and `per_dataset_vanilla_tv_pos4`.
 
 ## Deviations from Paper
 

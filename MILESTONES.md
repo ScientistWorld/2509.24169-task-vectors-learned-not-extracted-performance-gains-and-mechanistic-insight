@@ -36,5 +36,10 @@
 - The added axes do not justify `core_claim_plus`: layer 0 improved only +0.34 points, layer 21 matched zero-shot, and position-4 LTV 81.31% was slightly below Vanilla TV 81.42%.
 - `python3 validate.py --compare` passed, including separation checks that `eval/` reads artifacts and does not import from `method/`.
 
+### [2026-05-22 14:01] - core_claim
+- Fixed score structure after external validation rejected comparing the scaled SST-2 position-4 diagnostic against the paper's Table 1 average.
+- The position-4 run is retained only as top-level diagnostic artifact data; the paper-matched `flexibility_table_llama31_8b` entry is omitted from reproduced scores.
+- The final milestone remains `core_claim` because the only positive replicated claim is the validated last-token SST-2 LTV improvement.
+
 ## Stop Justification
 - Stopping at `core_claim`. The corrected implementation reproduces the central LTV claim on a non-trivial SST-2 scaled setting, but the expanded layer/position diagnostics did not provide reliable positive evidence for a higher milestone under the available package.
