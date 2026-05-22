@@ -15,6 +15,8 @@ def load_result_files(input_dir):
     paths = sorted(glob.glob(os.path.join(input_dir, "results_*.json")))
     records = []
     for path in paths:
+        if os.path.basename(path).startswith("results_vanilla_"):
+            continue
         with open(path) as f:
             payload = json.load(f)
         dataset = payload.get("dataset") or os.path.basename(path).removeprefix("results_").removesuffix(".json")
@@ -25,6 +27,27 @@ def load_result_files(input_dir):
                     "layer": int(layer),
                     "zero_shot": float(values["zero_shot_accuracy"]),
                     "ltv": float(values["ltv_accuracy"]),
+                    "improvement": float(values["improvement"]),
+                    "trainable_param_count": int(values.get("trainable_param_count", 1536)),
+                }
+            )
+    return records
+
+
+def load_vanilla_result_files(input_dir):
+    paths = sorted(glob.glob(os.path.join(input_dir, "results_vanilla_*.json")))
+    records = []
+    for path in paths:
+        with open(path) as f:
+            payload = json.load(f)
+        dataset = payload.get("dataset") or os.path.basename(path).removeprefix("results_vanilla_").removesuffix(".json")
+        for layer, values in payload.get("results", {}).items():
+            records.append(
+                {
+                    "dataset": dataset,
+                    "layer": int(layer),
+                    "zero_shot": float(values["zero_shot_accuracy"]),
+                    "vanilla_tv": float(values["vanilla_tv_accuracy"]),
                     "improvement": float(values["improvement"]),
                     "trainable_param_count": int(values.get("trainable_param_count", 1536)),
                 }
@@ -44,8 +67,9 @@ def pick_midlayer_records(records):
     return selected
 
 
-def build_scores(records, output_path):
+def build_scores(records, output_path, vanilla_records=None):
     selected = pick_midlayer_records(records)
+    selected_vanilla = pick_midlayer_records(vanilla_records or [])
     zs_values = [record["zero_shot"] for record in selected.values()]
     ltv_values = [record["ltv"] for record in selected.values()]
     improvement_values = [record["improvement"] for record in selected.values()]
@@ -54,6 +78,29 @@ def build_scores(records, output_path):
     avg_ltv = 100.0 * (mean(ltv_values) if ltv_values else 0.0)
     avg_improvement = 100.0 * (mean(improvement_values) if improvement_values else 0.0)
     avg_trainable_params = mean([record["trainable_param_count"] for record in selected.values()]) if selected else 0.0
+
+    main_results = {
+        "zero_shot": {
+            "dataset_avg_accuracy": avg_zs,
+            "accuracy_gain_over_zero_shot": 0.0,
+            "trainable_param_count": 0.0,
+        },
+        "ltv": {
+            "dataset_avg_accuracy": avg_ltv,
+            "accuracy_gain_over_zero_shot": avg_improvement,
+            "trainable_param_count": avg_trainable_params,
+        },
+    }
+
+    if selected_vanilla:
+        vanilla_values = [record["vanilla_tv"] for record in selected_vanilla.values()]
+        vanilla_improvements = [record["improvement"] for record in selected_vanilla.values()]
+        vanilla_params = [record["trainable_param_count"] for record in selected_vanilla.values()]
+        main_results["vanilla_tv"] = {
+            "dataset_avg_accuracy": 100.0 * mean(vanilla_values),
+            "accuracy_gain_over_zero_shot": 100.0 * mean(vanilla_improvements),
+            "trainable_param_count": mean(vanilla_params),
+        }
 
     experiments = {
         "ltv_layer_sweeping_llama31_8b": {
@@ -65,18 +112,7 @@ def build_scores(records, output_path):
                 "accuracy_gain_over_zero_shot": {"higher_is_better": True, "coefficient": 0.7},
                 "trainable_param_count": {"higher_is_better": False, "coefficient": -0.2},
             },
-            "results": {
-                "zero_shot": {
-                    "dataset_avg_accuracy": avg_zs,
-                    "accuracy_gain_over_zero_shot": 0.0,
-                    "trainable_param_count": 0.0,
-                },
-                "ltv": {
-                    "dataset_avg_accuracy": avg_ltv,
-                    "accuracy_gain_over_zero_shot": avg_improvement,
-                    "trainable_param_count": avg_trainable_params,
-                },
-            },
+            "results": main_results,
         }
     }
 
@@ -85,6 +121,7 @@ def build_scores(records, output_path):
             **experiments
         },
         "per_dataset": selected,
+        "per_dataset_vanilla_tv": selected_vanilla,
     }
 
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
@@ -103,7 +140,8 @@ def main():
     if not records:
         raise FileNotFoundError(f"No method result artifacts found in {args.input_dir}")
 
-    scores = build_scores(records, args.output)
+    vanilla_records = load_vanilla_result_files(args.input_dir)
+    scores = build_scores(records, args.output, vanilla_records=vanilla_records)
     result = scores["experiments"]["ltv_layer_sweeping_llama31_8b"]["results"]
     print(f"Wrote {args.output}")
     print(

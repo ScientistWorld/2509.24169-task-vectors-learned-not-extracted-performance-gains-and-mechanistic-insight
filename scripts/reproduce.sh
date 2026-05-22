@@ -18,4 +18,8 @@ echo "=== Step 2: Train and evaluate LTV ==="
 bash scripts/method.sh /home/user/data/downloads/Qwen2.5-1.5B-Instruct "${DATASETS:-sst2}"
 
 echo ""
+echo "=== Step 3: Extract and evaluate Vanilla TV baseline ==="
+bash scripts/baseline.sh /home/user/data/downloads/Qwen2.5-1.5B-Instruct "${DATASETS:-sst2}"
+
+echo ""
 echo "=== Reproduction complete ==="

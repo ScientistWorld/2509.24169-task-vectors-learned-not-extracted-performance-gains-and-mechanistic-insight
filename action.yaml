@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
-test: false
-milestone: core_claim_plus
-notes: "Reproduced the core LTV claim on SST-2 with a corrected full-answer objective and documented successful layer-flexibility plus negative synthetic explorations."
+action: submit
+gpus: 1
+test: true
+milestone: core_claim
+notes: "Run a GPU smoke job for the newly added Vanilla TV extracted-baseline artifact, then rescore LTV vs zero-shot vs Vanilla TV on SST-2."

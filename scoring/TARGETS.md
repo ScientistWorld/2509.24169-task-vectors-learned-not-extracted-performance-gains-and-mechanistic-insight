@@ -32,13 +32,6 @@
 - The paper emphasizes that the learned task vector trains exactly one hidden-size vector in the basic setting.
 - In this scaled gym, the fixed Qwen2.5-1.5B hidden size gives 1,536 trained vector parameters for one layer and one position.
 
-## Secondary: layer_flexibility
-
-**What**: LTV should work at various injection layers, not just early ones.
-
-**Metric**: accuracy at different injection layers
-- Compare accuracy at early (layer 0-7), mid (layer 8-20), and late (layer 21-27) positions
-
 ## Experiments
 
 ### 1. ltv_layer_sweeping_llama31_8b

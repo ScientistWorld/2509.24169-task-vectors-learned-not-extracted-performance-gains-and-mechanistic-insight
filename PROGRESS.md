@@ -48,6 +48,7 @@ Job `eb919f95-7ce` reran the default SST-2 reproduction after the full-answer ob
 
 ## Remaining
 
+- The next submitted job adds a Vanilla TV extracted-baseline artifact to strengthen the direct comparison against prior task-vector extraction.
 - Higher milestones would require additional paper datasets such as TREC/SNLI/RTE or reproducing the Myopic generation experiment.
 - The packaged default is intentionally SST-2 because it is the validated non-trivial setting that supports the core claim under the available budget.
 
