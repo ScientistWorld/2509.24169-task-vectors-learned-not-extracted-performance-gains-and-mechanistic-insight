@@ -1,34 +1,40 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocol for other scientists trying to solve the same problem, where they should not see this paper's solution.
+This file defines how methods are scored. It intentionally avoids describing any particular solution strategy.
 
 ## Metrics
 
-- **Accuracy**: For classification tasks (SST-2, TREC, SNLI, RTE, Capital, Capitalize, Antonym), the primary metric is exact-match accuracy of the predicted label against the ground truth label. Higher is better.
-- **Generation rating**: For generation tasks (Myopic), responses are rated on a 10-point scale for how well they reflect the myopic/far-sighted choice. Higher is better.
-- **Cosine similarity**: For measuring task vector clustering/separability, average cosine similarity between same-task vs different-task vectors. Higher intra-task similarity and lower inter-task similarity is better.
+- **Dataset-average accuracy**: Exact-match accuracy of predicted labels, averaged across the scored task/configuration artifacts. Higher is better.
+- **Accuracy gain over zero-shot**: Difference between a submitted method's accuracy and the zero-shot baseline on the same examples and configuration. Higher is better.
+- **Trainable parameter count**: Number of task-specific trainable parameters used to produce the behavior being scored. Lower is better when accuracy is held fixed.
+- **Generation rating**: For behavior-generation tasks, evaluator rating on the task-specific preference scale. Higher is better. This is documented for paper context but is not part of the current reproduced score.
 
-## Baselines and Targets
+No scored metric depends on wall-clock runtime.
 
-### Reference Performance Levels
+## Baselines
 
-- **Zero-shot**: LLM prediction with no demonstrations (baseline, typically low accuracy)
-- **ICL (in-context learning)**: LLM prediction with k-shot demonstrations (ground truth target)
-- **Vanilla TV**: Task vector = difference between ICL and zero-shot last-token hidden states (prior work)
-- **Function Vector (FV)**: Task vector = sum of selected attention head outputs from ICL runs (prior work)
+The benchmark records:
 
-For Llama3.1-8B on 7 tasks (SST-2, TREC, SNLI, RTE, Capital, Capitalize, Antonym):
-- Zero-shot accuracy: ~50-65% depending on task
-- ICL accuracy: ~75-90% depending on task
-- Vanilla TV: modest improvement over zero-shot, degrades at late layers
-- Function Vector: better than Vanilla TV, but still below ICL
-- Trained Task Vector target: match or exceed ICL accuracy
+- **Zero-shot**: The frozen model answers the prompt without task-specific adaptation.
+- **Prior compact-adaptation baselines**: Paper baselines that use the same frozen model and task format.
+- **Submitted method**: Any future method that writes compatible result artifacts under the evaluation input directory.
+
+## Current Scored Experiment
+
+The packaged score uses a scaled SST-2 setting with a fixed Qwen2.5-1.5B-Instruct base model. A method is scored from JSON artifacts containing per-configuration zero-shot and adapted accuracies. The top-level evaluator reads those artifacts and writes `scoring/scores.json`.
+
+The visible train slice and held-out test slice use the same artifact contract:
+
+- `scripts/evaluate_train.sh` scores the visible development artifacts and writes `scoring/scores_train.json`.
+- `scripts/evaluate_test.sh` scores held-out artifacts with the same method identifiers and writes `scoring/scores_test.json`.
+
+Both slices are lightweight artifact evaluations. They do not train models or import solution code.
 
 ## Evaluation Protocol
 
-1. **Training**: Split each dataset into train/test portions as described in the paper (e.g., SST-2: first 10k train for demonstrations, first 1k test for evaluation; Capital: first 120 for training, remaining 97 for testing).
-2. **TV Training**: Train the task vector on the training split, optimize for label prediction accuracy on a validation subset (early stopping with patience=2).
-3. **Injection**: Inject the trained TV into specified layers/positions of zero-shot prompts and evaluate accuracy.
-4. **Layer Sweeping**: For primary results, sweep across all model layers and report the average or best accuracy.
-5. **Multiple Runs**: Report mean accuracy across all test examples. For key experiments, train with multiple random seeds and report average ± std.
-6. **Datasets**: SST-2, TREC, SNLI, RTE (HuggingFace), Capital, Capitalize, Antonym, Myopic (synthetic or external sources as available).
+1. Use only the fixed datasets and splits provided by `data/`.
+2. Keep the base model weights fixed.
+3. Produce result JSON files under the artifact directory, typically `checkpoints/`.
+4. Run `scripts/evaluate.sh` for the main score.
+5. Run `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` for the benchmark train/test split.
+6. Compare methods using the metrics and coefficients in `scoring/reference.json`.

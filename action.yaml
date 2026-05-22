@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Core claim reproduction is packaged and validated. Final cleanup fixed evaluator input-dir forwarding and corrected documentation wording/typo; validate.py --compare passes."
+notes: "Final verification complete: core_claim remains valid, method-agnostic docs cleaned, generated artifacts untracked, validate.py --compare passes."

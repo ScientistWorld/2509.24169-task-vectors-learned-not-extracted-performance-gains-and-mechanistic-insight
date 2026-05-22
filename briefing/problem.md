@@ -1,29 +1,27 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-Large Language Models (LLMs) can perform new tasks from in-context demonstrations — given a few examples of input-output pairs, they can generalize to new examples without any base-model parameter updates. This is called In-Context Learning (ICL). The central question is: **how does an LLM compress task information into its internal representations, and how can this mechanism be exploited to steer the model toward desired behaviors without updating the base model?**
+Large Language Models (LLMs) can adapt to new tasks from a small amount of task-specific information while keeping the base model weights fixed. The benchmark asks:
 
-Prior work hypothesized that demonstrations are compressed into "task vectors" (TVs) — compact directions in the LLM's hidden state space. These TVs can be extracted from ICL runs and injected into zero-shot prompts. However, existing extraction methods are cumbersome (requiring complex filtering, optimization, or head selection) and are limited to specific injection configurations (single layer, last token position).
+**Can a method produce a compact, reusable task adaptation that improves a frozen LLM's predictions on downstream tasks without changing the model weights or relying on full prompt demonstrations at evaluation time?**
+
+The core problem is to convert task supervision into a lightweight artifact that can be applied to new zero-shot prompts from the same task. A successful artifact should improve task accuracy, remain small compared with the base model, and work under fixed model and data conditions.
 
 ## Why It Matters
 
-Understanding how LLMs use in-context demonstrations enables:
-- Better interpretability of LLM behavior
-- Parameter-efficient model adaptation (steering vectors instead of full fine-tuning)
-- Cross-task transfer of learned representations
-- Improved mechanistic understanding of ICL
+This problem tests whether task behavior can be controlled without expensive full-model fine-tuning or large prompt contexts. A strong solution gives future systems:
 
-A good solution should produce task vectors that work at arbitrary layers and positions, generalize beyond the extraction configuration, and match or exceed ICL-level performance.
+- Better parameter efficiency for task adaptation
+- A reusable way to compare frozen-model steering methods
+- Clear accuracy and parameter-count trade-offs
+- A controlled setting for studying task behavior in LLMs
 
 ## Success Criteria
 
-A successful task vector method should:
-1. **Match or exceed ICL performance** on classification and generation tasks when injected into zero-shot prompts
-2. **Be flexible** — effective at arbitrary layers (not just early layers) and arbitrary positions (not just the last token)
-3. **Surpass extracted TVs** — trained TVs should outperform TVs distilled from ICL hidden states
-4. **Scale to diverse tasks** — work on sentiment classification, question answering, generation, and simple transformation tasks
+A successful method should:
+
+1. Improve exact-match task accuracy over zero-shot prompting on the same frozen model.
+2. Use far fewer trainable parameters than full-model fine-tuning.
+3. Preserve the fixed evaluation protocol: same model, same datasets, same train/test separation.
+4. Produce reusable output artifacts that the evaluator can score without importing the method implementation.

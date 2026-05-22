@@ -41,5 +41,11 @@
 - The position-4 run is retained only as top-level diagnostic artifact data; the paper-matched `flexibility_table_llama31_8b` entry is omitted from reproduced scores.
 - The final milestone remains `core_claim` because the only positive replicated claim is the validated last-token SST-2 LTV improvement.
 
+### [2026-05-22 14:23] - core_claim
+- Final verification preserved the `core_claim` milestone.
+- Cleaned method-agnostic and high-level scoring documentation for from-scratch gym use.
+- Removed generated cache, job, and trajectory artifacts from git tracking.
+- `python3 validate.py --compare` and shell syntax checks passed.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.
