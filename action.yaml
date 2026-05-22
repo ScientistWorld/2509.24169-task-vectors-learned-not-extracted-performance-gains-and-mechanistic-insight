@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Rerun the synthetic Antonym and Capital settings after fixing the method to train and score full answer-token likelihoods instead of first-label-token shortcuts."
+notes: "Run a fresh SST-2 layer-14 reproduction with the corrected full-answer likelihood objective so scores.json is restored from a successful artifact-scored core-claim run."

@@ -27,3 +27,8 @@
 - SST-2 layer sweep completed on one H100 at layers 0, 14, and 21.
 - All tested layers improved over the zero-shot baseline: +9.63, +10.89, and +6.88 accuracy points respectively.
 - Added full-answer likelihood training/evaluation for multi-token labels before rerunning the synthetic Antonym and Capital settings.
+
+### [2026-05-22 12:57] - core_claim_plus
+- Full-answer Antonym/Capital exploratory run completed without errors.
+- Antonym regressed from 3.23% zero-shot to 1.61% LTV; Capital tied zero-shot at 55.56%.
+- Kept the milestone at core_claim_plus based on the successful SST-2 layer sweep and queued a fresh SST-2 run with the corrected full-answer objective.

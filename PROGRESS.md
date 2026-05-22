@@ -34,9 +34,16 @@ Job `6bdf26f4-ff3` ran a focused SST-2 layer sweep with Qwen2.5-1.5B-Instruct:
 
 This extends the core claim beyond one injection depth and supports the paper's layer-flexibility claim in the scaled SST-2 setting.
 
+Job `4366ffd9-f39` reran the small synthetic Antonym and Capital substitutes after switching to full-answer likelihood scoring:
+
+- Antonym: zero-shot 3.23%, LTV 1.61%, change -1.61 points.
+- Capital: zero-shot 55.56%, LTV 55.56%, no change.
+
+This did not advance the milestone. The Antonym split is especially brittle: the substitute has one answer per prompt, a small train set, and many candidate answers, so the learned vector did not generalize beyond the model's baseline lexical behavior. These results are retained as a negative exploration rather than included as the primary score target.
+
 ## Remaining
 
-- Rerun Antonym and Capital after switching from first-token label scoring to full-answer likelihood scoring
+- Rerun SST-2 with the corrected full-answer objective so `scores.json` is based on a fresh successful artifact after the negative Antonym/Capital exploration
 - Potentially expand to TREC/SNLI/RTE if download and runtime budget permit
 
 ## Issues
@@ -44,7 +51,7 @@ This extends the core claim beyond one injection depth and supports the paper's 
 - Previous submission invoked stale `run_wrapper.py`, which duplicated old dataset split and label-scoring logic. Fixed by replacing it with a shim that delegates to `scripts/reproduce.sh`.
 - Previous submission also showed CUDA unavailable in the test run; the next submission requests a normal 1-GPU job and logs torch/CUDA status at startup.
 - `transformers==4.57.3` is paired with a compatible pre-1.0 `huggingface-hub==0.36.0` in `environment/setup.sh`.
-- The corrected job used CUDA successfully. Antonym and Capital remained at zero-shot performance in the first run; one concrete issue was that the implementation only trained/scored the first label token. This has been fixed so the next job scores full answer strings.
+- The corrected job used CUDA successfully. Antonym and Capital remained weak after full-answer scoring; these small synthetic substitutes are not reliable enough to support a higher milestone on their own.
 - TREC/SNLI/RTE are not part of the first submitted run.
 - SST-2 is stored as tracked JSON for offline compute use.
 
