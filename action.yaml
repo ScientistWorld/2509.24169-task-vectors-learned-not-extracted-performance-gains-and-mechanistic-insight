@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: ""
+notes: "configuration holdout: train scores mid-layer last-token artifacts, test scores held-out position-4 artifacts; 3 shared metrics per slice; scripts written, scores produced later."
