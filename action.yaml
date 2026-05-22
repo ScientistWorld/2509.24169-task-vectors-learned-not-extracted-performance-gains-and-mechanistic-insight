@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: core_claim
-notes: "Continuation audit found no usable logs or P=4 artifacts from the prior submission. Rerun SST-2 mid-layer LTV/Vanilla TV with Appendix B 100-sample-per-epoch training, then add the Table 1 position-4 flexibility comparison."
+notes: "Retry after job 63c90a37-9e7 failed before scripts/run.sh emitted diagnostics. Removed process-substitution tee startup logging and rerun SST-2 mid-layer LTV/Vanilla TV plus Table 1 position-4 flexibility comparison under the Appendix B 100-sample-per-epoch loop."
