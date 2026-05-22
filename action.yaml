@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
-milestone: core_claim_plus
-notes: "Validated SST-2 LTV against zero-shot and train-split Vanilla TV, plus multiple injection depths. Environment passes python3 validate.py --compare."
+milestone: core_claim
+notes: ""
