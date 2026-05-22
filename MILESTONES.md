@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -22,3 +22,8 @@
 - SST-2 held-out accuracy improved from 80.16% zero-shot to 89.91% with a trained LTV at layer 14.
 - The run preserved the compact-vector constraint: 1,536 trainable vector parameters for Qwen2.5-1.5B-Instruct.
 - Antonym and Capital did not improve, so broader reproduction remains incomplete.
+
+### [2026-05-22 12:46] - core_claim_plus
+- SST-2 layer sweep completed on one H100 at layers 0, 14, and 21.
+- All tested layers improved over the zero-shot baseline: +9.63, +10.89, and +6.88 accuracy points respectively.
+- Added full-answer likelihood training/evaluation for multi-token labels before rerunning the synthetic Antonym and Capital settings.

@@ -12,6 +12,7 @@
 - All scripts (run.sh, method.sh, baseline.sh, evaluate.sh, reproduce.sh, download.sh)
 - Environment setup (container.def, setup.sh)
 - Qwen2.5-1.5B-Instruct model is used through `data/downloads/Qwen2.5-1.5B-Instruct`
+- Full-answer token likelihood scoring for labels, including multi-token answers such as "New Delhi" and "Mexico City"
 
 ## Results
 
@@ -25,17 +26,25 @@ Job `11693e43-9aa` ran the corrected packaged path on one H100 with Qwen2.5-1.5B
 
 This supports the core claim on SST-2 but does not yet show robust gains across the small synthetic Antonym/Capital substitutes.
 
+Job `6bdf26f4-ff3` ran a focused SST-2 layer sweep with Qwen2.5-1.5B-Instruct:
+
+- Layer 0: zero-shot 80.16%, LTV 89.79%, gain +9.63 points.
+- Layer 14: zero-shot 80.16%, LTV 91.06%, gain +10.89 points.
+- Layer 21: zero-shot 80.16%, LTV 87.04%, gain +6.88 points.
+
+This extends the core claim beyond one injection depth and supports the paper's layer-flexibility claim in the scaled SST-2 setting.
+
 ## Remaining
 
-- Run a focused SST-2 layer-flexibility check at layers 0, 14, and 21
-- Potentially expand to more datasets and layer configurations
+- Rerun Antonym and Capital after switching from first-token label scoring to full-answer likelihood scoring
+- Potentially expand to TREC/SNLI/RTE if download and runtime budget permit
 
 ## Issues
 
 - Previous submission invoked stale `run_wrapper.py`, which duplicated old dataset split and label-scoring logic. Fixed by replacing it with a shim that delegates to `scripts/reproduce.sh`.
 - Previous submission also showed CUDA unavailable in the test run; the next submission requests a normal 1-GPU job and logs torch/CUDA status at startup.
 - `transformers==4.57.3` is paired with a compatible pre-1.0 `huggingface-hub==0.36.0` in `environment/setup.sh`.
-- The corrected job used CUDA successfully. Antonym and Capital remained at zero-shot performance; likely causes are very small train splits and the scaled substitute's candidate-label setting rather than failure of the LTV hook/training path, because SST-2 loss, validation accuracy, and held-out accuracy all improved.
+- The corrected job used CUDA successfully. Antonym and Capital remained at zero-shot performance in the first run; one concrete issue was that the implementation only trained/scored the first label token. This has been fixed so the next job scores full answer strings.
 - TREC/SNLI/RTE are not part of the first submitted run.
 - SST-2 is stored as tracked JSON for offline compute use.
 

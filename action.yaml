@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Run a focused SST-2 layer-flexibility follow-up with the same LTV algorithm on Qwen2.5-1.5B-Instruct: layers 0,14,21, six epochs max, then write artifact-scored core and layer-flexibility results."
+milestone: core_claim_plus
+notes: "Rerun the synthetic Antonym and Capital settings after fixing the method to train and score full answer-token likelihoods instead of first-label-token shortcuts."

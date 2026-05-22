@@ -80,27 +80,6 @@ def build_scores(records, output_path):
         }
     }
 
-    sst2_layers = sorted([record for record in records if record["dataset"] == "sst2"], key=lambda r: r["layer"])
-    if len(sst2_layers) > 1:
-        experiments["sst2_layer_flexibility_qwen25_1_5b"] = {
-            "description": "Scaled layer-flexibility check on SST-2: same vector-training procedure evaluated at multiple injection depths.",
-            "weight": 0.0,
-            "primary_metric": "accuracy",
-            "metrics": {
-                "accuracy": {"higher_is_better": True, "coefficient": 1.0},
-                "accuracy_gain_over_zero_shot": {"higher_is_better": True, "coefficient": 0.7},
-                "trainable_param_count": {"higher_is_better": False, "coefficient": -0.2},
-            },
-            "results": {
-                f"ltv_layer_{record['layer']}": {
-                    "accuracy": 100.0 * record["ltv"],
-                    "accuracy_gain_over_zero_shot": 100.0 * record["improvement"],
-                    "trainable_param_count": record["trainable_param_count"],
-                }
-                for record in sst2_layers
-            },
-        }
-
     scores = {
         "experiments": {
             **experiments
