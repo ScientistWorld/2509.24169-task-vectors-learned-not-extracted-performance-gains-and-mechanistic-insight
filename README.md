@@ -590,6 +590,53 @@ For Llama3.1-8B on 7 tasks (SST-2, TREC, SNLI, RTE, Capital, Capitalize, Antonym
 
 </details>
 
+### Iteration 6: gpt-5.5 (designer_stage_3)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 1m | **GPU**: 0.0h
+- **Jobs**: 43 total (27 completed, 11 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-22 13:31] - core_claim
+- Existing SST-2 scaled reproduction supports the core claim with LTV above zero-shot and Vanilla TV.
+- Corrected the training loop to match Appendix B's 100-sample-per-epoch procedure before rerunning the primary artifacts.
+- Prepared a follow-up job to add the paper's different-position flexibility setting, P={4}, without claiming a higher milestone before results return.
+
+### [2026-05-22 13:34] - core_claim
+- Continued audit found the implementation and evaluator structurally sound.
+- No usable logs or P={4} artifacts were present from the previous submission, so the higher milestone is not restored yet.
+- Resubmitting the corrected SST-2 standard plus P={4} flexibility job with explicit logging.
+
+### [2026-05-22 13:40] - core_claim
+- Job `63c90a37-9e7` failed before the reproduction script emitted diagnostics; no new artifacts were produced.
+- Removed process-substitution tee logging from `scripts/run.sh`, added a plain error trap and model preflight check, and kept the same corrected SST-2 standard plus P={4} flexibility target.
+- Resubmitting on a 1-GPU test node; no higher milestone is claimed until the rerun returns usable artifacts.
+
+### [2026-05-22 13:42] - core_claim
+- Job `5ba61c80-ecf` reached `scripts/run.sh` but failed because `PYTHONPATH` was unset in the clean compute environment under `set -u`.
+- Patched all shell entrypoints to use `${PYTHONPATH:-}` and remain portable across clean containers and interactive shells.
+- Resubmitting the same corrected SST-2 standard plus P={4} flexibility job; no higher milestone is claimed until artifacts exist.
+
+### [2026-05-22 13:49] - core_claim
+- Job `ce5c4e08-895` completed successfully with the corrected Appendix B 100-sample-per-epoch training loop.
+- SST-2 last-token layer 14 supports the core claim: LTV 85.55% versus zero-shot 81.19% and Vanilla TV 70.41%.
+- The position-4 comparison did not support a higher milestone: LTV 81.31% was essentially zero-shot and slightly below Vanilla TV 81.42%.
+- Expanded `scripts/run.sh` and `scripts/reproduce.sh` to rerun an early/middle/late last-token layer sweep plus the position-4 comparison before claiming `core_claim_plus`.
+
+### [2026-05-22 13:59] - core_claim
+- Job `8c25ff97-953` completed successfully and regenerated the corrected layer/position artifacts.
+- SST-2 last-token layer 14 supports the core claim more strongly in this run: LTV 88.19% versus zero-shot 81.19% and Vanilla TV 70.41%.
+- The added axes do not justify `core_claim_plus`: layer 0 improved only +0.34 points, layer 21 matched zero-shot, and position-4 LTV 81.31% was slightly below Vanilla TV 81.42%.
+- `python3 validate.py --compare` passed, including separation checks that `eval/` reads artifacts and does not import from `method/`.
+
+### [2026-05-22 14:01] - core_claim
+- Fixed score structure after external validation rejected comparing the scaled SST-2 position-4 diagnostic against the paper's Table 1 average.
+- The position-4 run is retained only as top-level diagnostic artifact data; the paper-matched `flexibility_table_llama31_8b` entry is omitted from reproduced scores.
+- The final milestone remains `core_claim` because the only positive replicated claim is the validated last-token SST-2 LTV improvement.
+
+</details>
+
 
 ---
 
