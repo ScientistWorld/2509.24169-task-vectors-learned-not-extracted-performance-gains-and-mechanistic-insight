@@ -111,10 +111,19 @@ Current turn update before submission:
 - Updated `scripts/download.sh` so a fresh clone can repopulate the TREC files without relying on local shared storage.
 - Updated `scripts/run.sh` to train/evaluate the LTV and Vanilla TV at the same mid-layer, last-token setting on TREC. If TREC improves along with the existing SST-2 artifact, this may support `core_claim_plus`.
 
+Final verification update on 2026-05-22:
+
+- The TREC extension is implemented and downloadable, but no successful TREC GPU artifact was present during final verification, so it remains optional and unclaimed.
+- Restored the default `scripts/reproduce.sh` and `scripts/run.sh` path to the validated SST-2 `core_claim` setting; additional datasets can still be requested through `DATASETS=sst2,trec`.
+- Removed generated scheduler logs and trajectory files from git tracking while leaving local copies on disk.
+- Added reference notes for image-only paper figures whose exact numeric values were approximated for context.
+- `python3 validate.py --compare` and shell syntax checks passed after verification fixes.
+
 ## Remaining
 
 - Higher milestones require additional successful paper settings such as TREC/SNLI/RTE or reproducing the Myopic generation experiment.
 - The submitted TREC job is intended to test whether the current package can move beyond `core_claim` to a second real dataset.
+- The TREC extension is implemented but unverified by a successful GPU run; future work can run `DATASETS=trec bash scripts/reproduce.sh` or `DATASETS=sst2,trec bash scripts/reproduce.sh` to attempt a higher milestone.
 - The packaged default is intentionally SST-2 because it is the validated non-trivial setting that supports the core claim under the available budget.
 - The current expanded diagnostics are not strong enough to claim `core_claim_plus`; future work should add another validated dataset or a successful paper-matched flexibility setting before raising the milestone.
 
@@ -125,6 +134,7 @@ Current turn update before submission:
 - `transformers==4.57.3` is paired with a compatible pre-1.0 `huggingface-hub==0.36.0` in `environment/setup.sh`.
 - The corrected job used CUDA successfully. Antonym and Capital remained weak after full-answer scoring; these small synthetic substitutes are not reliable enough to support a higher milestone on their own.
 - TREC is now implemented as a downloaded raw-file dataset and is being submitted for a GPU run; SNLI/RTE are not part of the current run.
+- Final verification kept TREC as an optional extension because no successful TREC result artifacts were present.
 - SST-2 is stored as tracked JSON for offline compute use.
 - The multi-layer SST-2 run is retained as diagnostic evidence rather than a separate scored experiment because `reference.json` must only contain paper-reported comparable experiment groups.
 - Earlier successful SST-2 jobs trained on the whole train subset each epoch. The implementation has been corrected to the paper's 100-sample-per-epoch protocol, and the next job will regenerate the primary artifacts under that protocol.

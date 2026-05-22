@@ -52,5 +52,11 @@
 - Updated download and reproduction scripts so TREC can be regenerated and included in the default end-to-end run.
 - Submitting a 1-GPU TREC mid-layer last-token LTV plus Vanilla TV run; milestone remains `core_claim` until the job produces positive artifacts.
 
+### [2026-05-22 14:38] - core_claim
+- Final verification preserved the `core_claim` milestone.
+- No successful TREC result artifacts were present, so TREC remains an implemented optional extension rather than evidence for `core_claim_plus`.
+- Restored the default job/reproduction path to the validated SST-2 setting and removed generated job/trajectory files from git tracking.
+- `python3 validate.py --compare` and shell syntax checks passed.
+
 ## Stop Justification
-- Not stopping; submitting a TREC expansion job to attempt progress beyond `core_claim`.
+- Final verification complete. The workspace is ready for gym use at `core_claim`; higher milestones require another successful dataset or paper flexibility setting.

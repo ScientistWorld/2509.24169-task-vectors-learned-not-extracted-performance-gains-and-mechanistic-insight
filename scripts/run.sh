@@ -22,8 +22,5 @@ print("cuda_available", torch.cuda.is_available())
 print("model_path_exists", os.path.exists("/home/user/data/downloads/Qwen2.5-1.5B-Instruct/config.json"))
 PY
 
-echo "=== Add real TREC dataset reproduction at mid-layer last-token injection ==="
-LAYERS=14 POSITION=-1 EPOCHS=${EPOCHS:-10} bash scripts/method.sh "$MODEL_PATH" trec
-POSITION=-1 LAYER=14 bash scripts/baseline.sh "$MODEL_PATH" trec
-
-python3 validate.py --compare
+echo "=== Run validated core-claim reproduction path ==="
+bash scripts/reproduce.sh

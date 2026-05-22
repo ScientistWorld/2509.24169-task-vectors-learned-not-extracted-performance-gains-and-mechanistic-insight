@@ -2,6 +2,7 @@
   "experiments": {
     "ltv_layer_sweeping_llama31_8b": {
       "description": "Dataset-average accuracy of injecting LTV vs Vanilla TV vs FV to the last token hidden state across all layers on Llama3.1-8B. LTV consistently outperforms baselines at all layers (Figure 2 in paper).",
+      "notes": "Figure 2 is image-only in the provided paper conversion, so the reference values here are approximate dataset-average readings used for context. Reproduced scores use the scaled Qwen2.5-1.5B SST-2 setting documented in scores.json.",
       "weight": 0.3,
       "primary_metric": "dataset_avg_accuracy",
       "metrics": {
@@ -59,6 +60,7 @@
     },
     "myopic_generation": {
       "description": "Myopic dataset (generation task) - LTV surpasses ICL, baselines fail (Figure 3 in paper).",
+      "notes": "Figure 3 reports qualitative/rating-style bars rather than a machine-readable table in the provided conversion; values are approximate readings for paper context and are not part of the current reproduced score.",
       "weight": 0.2,
       "primary_metric": "mean_rating",
       "metrics": {

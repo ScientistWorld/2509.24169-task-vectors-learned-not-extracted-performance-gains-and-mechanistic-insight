@@ -17,6 +17,7 @@ Do not switch to a larger or different base model to improve scores. Model chang
 Use only data provided by this workspace:
 
 - `data/sst2.json` for the default scored SST-2 benchmark
+- `data/downloads/trec/` for the optional TREC question-classification extension
 - Synthetic exploratory tasks exposed by `data/loaders.py` when explicitly running those diagnostics
 
 Do not add external training data, data augmentation, or replacement test sets for scored comparisons. The test split must not be used for training, validation, model selection, or prompt selection.
