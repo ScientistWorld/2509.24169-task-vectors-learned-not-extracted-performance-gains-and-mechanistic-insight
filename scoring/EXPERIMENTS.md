@@ -17,4 +17,6 @@ when multiple layer runs are available.
 Tests whether the same kind of compact steering artifact still works when applied
 away from the final token position. This is a scaled version of the paper's
 different-position comparison and is meant to catch methods that only work in the
-standard final-token setting.
+standard final-token setting. The current scaled reproduction records this as a
+diagnostic/constraint comparison; it does not show the large paper-reported gap
+between the learned artifact and the extracted baseline.

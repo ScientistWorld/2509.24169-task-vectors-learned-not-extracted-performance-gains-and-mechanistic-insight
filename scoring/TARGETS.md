@@ -46,4 +46,5 @@ Compare the scaled LTV reproduction vs zero-shot on the validated SST-2 setting.
 
 Compare the scaled LTV reproduction against the extracted Vanilla TV baseline when the vector is injected at token position 4 rather than the final token.
 - **Primary metric**: accuracy
-- **Expected**: LTV remains useful at a non-final position, while extracted Vanilla TV is much less reliable.
+- **Expected from paper**: LTV remains useful at a non-final position, while extracted Vanilla TV is much less reliable.
+- **Current scaled result**: Qwen2.5-1.5B on SST-2 did not reproduce the expected gap; both methods stayed near zero-shot. This target is kept as a constraint/diagnostic so future agents cannot improve only the standard final-token setting while ignoring position robustness.

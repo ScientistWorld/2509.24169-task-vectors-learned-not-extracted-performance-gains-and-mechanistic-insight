@@ -89,10 +89,18 @@ Job `ce5c4e08-895` completed the corrected Appendix B sampling run:
 - Updated `scripts/run.sh` and `scripts/reproduce.sh` to regenerate a corrected early/middle/late last-token layer sweep plus the position-4 comparison in one pass.
 - Next submitted job reruns that expanded coverage; if another last-token layer also improves over zero-shot and Vanilla TV, this will support `core_claim_plus`.
 
+Job `8c25ff97-953` completed the expanded corrected run:
+
+- Main scored setting, SST-2 last-token layer 14: zero-shot 81.19%, Vanilla TV 70.41%, LTV 88.19% (+7.00 over zero-shot, +17.78 over Vanilla TV).
+- Last-token layer diagnostics: layer 0 LTV 81.54% (+0.34), layer 14 LTV 88.19% (+7.00), layer 21 LTV 81.19% (+0.00), all versus the same 81.19% zero-shot baseline.
+- Position-4 setting: zero-shot 81.19%, Vanilla TV 81.42%, LTV 81.31%. This remains a negative or neutral scaled diagnostic, not support for the paper's position-flexibility claim.
+- `python3 validate.py --compare` passed. The final packaged scores are real artifacts from the method/baseline runs, with the primary claim supported and the weak diagnostics documented.
+
 ## Remaining
 
 - Higher milestones would require additional paper datasets such as TREC/SNLI/RTE or reproducing the Myopic generation experiment.
 - The packaged default is intentionally SST-2 because it is the validated non-trivial setting that supports the core claim under the available budget.
+- The current expanded diagnostics are not strong enough to claim `core_claim_plus`; future work should add another validated dataset or a successful paper-matched flexibility setting before raising the milestone.
 
 ## Issues
 
@@ -107,6 +115,7 @@ Job `ce5c4e08-895` completed the corrected Appendix B sampling run:
 - Job `63c90a37-9e7` failed at container/script startup before entering the reproduction script. The rerun removes process-substitution logging to avoid early shell startup failure under `apptainer --containall`.
 - Job `5ba61c80-ecf` exposed a clean-environment startup bug from an unset `PYTHONPATH`; all shell entrypoints now tolerate an unset variable.
 - Job `ce5c4e08-895` confirmed the corrected one-vector LTV core result, but the scaled position-4 run was essentially tied with zero-shot and Vanilla TV. The next run expands along layer depth rather than relying on that weak position-4 setting.
+- Job `8c25ff97-953` confirmed the corrected core result and validated the full package. The extra layer/position settings were useful diagnostics but did not support a milestone above `core_claim`.
 
 ## Deviations from Paper
 

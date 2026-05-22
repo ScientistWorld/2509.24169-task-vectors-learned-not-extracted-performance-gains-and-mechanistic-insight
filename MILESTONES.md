@@ -30,5 +30,11 @@
 - The position-4 comparison did not support a higher milestone: LTV 81.31% was essentially zero-shot and slightly below Vanilla TV 81.42%.
 - Expanded `scripts/run.sh` and `scripts/reproduce.sh` to rerun an early/middle/late last-token layer sweep plus the position-4 comparison before claiming `core_claim_plus`.
 
+### [2026-05-22 13:59] - core_claim
+- Job `8c25ff97-953` completed successfully and regenerated the corrected layer/position artifacts.
+- SST-2 last-token layer 14 supports the core claim more strongly in this run: LTV 88.19% versus zero-shot 81.19% and Vanilla TV 70.41%.
+- The added axes do not justify `core_claim_plus`: layer 0 improved only +0.34 points, layer 21 matched zero-shot, and position-4 LTV 81.31% was slightly below Vanilla TV 81.42%.
+- `python3 validate.py --compare` passed, including separation checks that `eval/` reads artifacts and does not import from `method/`.
+
 ## Stop Justification
-- Not stopping this turn; submitting a follow-up job to regenerate the corrected layer sweep and position-4 comparison in one validated run.
+- Stopping at `core_claim`. The corrected implementation reproduces the central LTV claim on a non-trivial SST-2 scaled setting, but the expanded layer/position diagnostics did not provide reliable positive evidence for a higher milestone under the available package.
