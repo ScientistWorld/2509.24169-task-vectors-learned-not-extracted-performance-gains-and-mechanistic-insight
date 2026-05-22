@@ -25,5 +25,4 @@
 - `python3 validate.py --compare` passes with import separation and artifact-only evaluation checks.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`; the environment is packaged and validated for the central claim plus an extracted-vector baseline and multiple injection depths.
-- Higher milestones would require implementing more paper datasets such as TREC/SNLI/RTE or reproducing the Myopic generation experiment.
+- Completed at milestone `core_claim_plus`.
