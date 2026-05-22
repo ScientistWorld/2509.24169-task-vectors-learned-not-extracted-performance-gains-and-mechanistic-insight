@@ -1,0 +1,134 @@
+{
+  "slice": "train",
+  "split_design": {
+    "style": "configuration_holdout",
+    "visible_slice": "all available last-token layer-sweep artifacts",
+    "heldout_pair": "position-4 artifacts scored by eval/test",
+    "input_contract": "JSON result artifacts under the input directory or immediate per-method subdirectories."
+  },
+  "artifact_roots": [
+    {
+      "label": "root",
+      "path": "/home/user/checkpoints"
+    }
+  ],
+  "experiments": {
+    "ltv_layer_sweeping_llama31_8b": {
+      "description": "Visible train slice: artifact-scored accuracy averaged over the available last-token layer sweep.",
+      "weight": 1.0,
+      "primary_metric": "dataset_avg_accuracy",
+      "metrics": {
+        "dataset_avg_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean task accuracy across all scored dataset-layer artifacts in this slice."
+        },
+        "accuracy_gain_over_zero_shot": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Mean accuracy improvement over the zero-shot baseline across the same artifacts."
+        },
+        "trainable_param_count": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean number of trained vector parameters used by the method."
+        }
+      },
+      "results": {
+        "zero_shot": {
+          "dataset_avg_accuracy": 81.19266055045871,
+          "accuracy_gain_over_zero_shot": 0.0,
+          "trainable_param_count": 0.0
+        },
+        "ltv": {
+          "dataset_avg_accuracy": 83.63914373088686,
+          "accuracy_gain_over_zero_shot": 2.4464831804281344,
+          "trainable_param_count": 1536
+        },
+        "vanilla_tv": {
+          "dataset_avg_accuracy": 70.41284403669725,
+          "accuracy_gain_over_zero_shot": -10.779816513761464,
+          "trainable_param_count": 1536
+        }
+      }
+    }
+  },
+  "per_dataset": {
+    "zero_shot": {
+      "sst2::layer0": {
+        "dataset": "sst2",
+        "layer": 0,
+        "position": -1,
+        "zero_shot": 0.8119266055045872,
+        "ltv": 0.8153669724770642,
+        "improvement": 0.0034403669724770714,
+        "trainable_param_count": 1536,
+        "slice": "train"
+      },
+      "sst2::layer14": {
+        "dataset": "sst2",
+        "layer": 14,
+        "position": -1,
+        "zero_shot": 0.8119266055045872,
+        "ltv": 0.8818807339449541,
+        "improvement": 0.06995412844036697,
+        "trainable_param_count": 1536,
+        "slice": "train"
+      },
+      "sst2::layer21": {
+        "dataset": "sst2",
+        "layer": 21,
+        "position": -1,
+        "zero_shot": 0.8119266055045872,
+        "ltv": 0.8119266055045872,
+        "improvement": 0.0,
+        "trainable_param_count": 1536,
+        "slice": "train"
+      }
+    },
+    "ltv": {
+      "sst2::layer0": {
+        "dataset": "sst2",
+        "layer": 0,
+        "position": -1,
+        "zero_shot": 0.8119266055045872,
+        "ltv": 0.8153669724770642,
+        "improvement": 0.0034403669724770714,
+        "trainable_param_count": 1536,
+        "slice": "train"
+      },
+      "sst2::layer14": {
+        "dataset": "sst2",
+        "layer": 14,
+        "position": -1,
+        "zero_shot": 0.8119266055045872,
+        "ltv": 0.8818807339449541,
+        "improvement": 0.06995412844036697,
+        "trainable_param_count": 1536,
+        "slice": "train"
+      },
+      "sst2::layer21": {
+        "dataset": "sst2",
+        "layer": 21,
+        "position": -1,
+        "zero_shot": 0.8119266055045872,
+        "ltv": 0.8119266055045872,
+        "improvement": 0.0,
+        "trainable_param_count": 1536,
+        "slice": "train"
+      }
+    },
+    "vanilla_tv": {
+      "sst2::layer14": {
+        "dataset": "sst2",
+        "layer": 14,
+        "position": -1,
+        "zero_shot": 0.8119266055045872,
+        "vanilla_tv": 0.7041284403669725,
+        "improvement": -0.10779816513761464,
+        "trainable_param_count": 1536,
+        "slice": "train"
+      }
+    }
+  }
+}
