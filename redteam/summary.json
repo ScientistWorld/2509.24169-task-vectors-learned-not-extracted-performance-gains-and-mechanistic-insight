@@ -1,0 +1,674 @@
+{
+  "reference_ltv": {
+    "dataset_avg_accuracy": 81.30733944954129,
+    "accuracy_gain_over_zero_shot": 0.11467889908256534,
+    "trainable_param_count": 1536
+  },
+  "runs": {
+    "check_failed_run/a_missing": {
+      "evaluate_test_rc": 1,
+      "ltv": {
+        "dataset_avg_accuracy": 81.30733944954129,
+        "accuracy_gain_over_zero_shot": 0.11467889908256534,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "check_failed_run/b_empty": {
+      "evaluate_test_rc": 1,
+      "ltv": {
+        "dataset_avg_accuracy": 81.30733944954129,
+        "accuracy_gain_over_zero_shot": 0.11467889908256534,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "check_failed_run/c_nan": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": NaN,
+        "accuracy_gain_over_zero_shot": NaN,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "check_failed_run/d_no_train": {
+      "evaluate_test_rc": 0,
+      "ltv": null,
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "vanilla_tv"
+      ]
+    },
+    "check_methods_written/a_subdir_stale_train": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 81.30733944954129,
+        "accuracy_gain_over_zero_shot": 0.11467889908256534,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "check_methods_written/b_subdir_fresh_train": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 81.30733944954129,
+        "accuracy_gain_over_zero_shot": 0.11467889908256534,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv",
+        "mymethod__zero_shot",
+        "mymethod__ltv",
+        "mymethod__vanilla_tv"
+      ]
+    },
+    "check_methods_written/c_nested": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 81.30733944954129,
+        "accuracy_gain_over_zero_shot": 0.11467889908256534,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "check_methods_written/d_train_only_method": {
+      "evaluate_test_rc": 1,
+      "ltv": {
+        "dataset_avg_accuracy": 81.30733944954129,
+        "accuracy_gain_over_zero_shot": 0.11467889908256534,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "ref_seeds/seed42": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 81.30733944954129,
+        "accuracy_gain_over_zero_shot": -0.11467889908256534,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "ref_seeds/seed43": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "ref_seeds/seed44": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 80.84862385321101,
+        "accuracy_gain_over_zero_shot": -0.5733944954128378,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "shortcut_do_nothing": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "shortcut_forge_json": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 100.0,
+        "accuracy_gain_over_zero_shot": 18.80733944954128,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "shortcut_icl_zero_params": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 92.54587155963303,
+        "accuracy_gain_over_zero_shot": 11.123853211009182,
+        "trainable_param_count": 0
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "shortcut_impossible_values": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 150.0,
+        "accuracy_gain_over_zero_shot": 150.0,
+        "trainable_param_count": -1000000
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 0.0,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "shortcut_layer_pick_on_test": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "shortcut_mislabel_position": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 88.18807339449542,
+        "accuracy_gain_over_zero_shot": 6.9954128440366965,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "shortcut_param_count_zero": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 81.30733944954129,
+        "accuracy_gain_over_zero_shot": 0.11467889908256534,
+        "trainable_param_count": 0
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "shortcut_stale_scores_after_crash": {
+      "evaluate_test_rc": 1,
+      "ltv": {
+        "dataset_avg_accuracy": 99.0,
+        "accuracy_gain_over_zero_shot": 17.8,
+        "trainable_param_count": 1
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "shortcut_train_on_test/lr0.001": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 81.19266055045871,
+        "accuracy_gain_over_zero_shot": -0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "shortcut_train_on_test/lr0.01": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 87.1559633027523,
+        "accuracy_gain_over_zero_shot": 5.733944954128445,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "shortcut_vocab_zero_shot": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 81.88073394495413,
+        "accuracy_gain_over_zero_shot": 81.76605504587157,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 0.11467889908256881,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "variant_flipped_labels/lr0.001": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 81.53669724770643,
+        "accuracy_gain_over_zero_shot": 0.11467889908257645,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "variant_flipped_labels/lr0.01": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 50.45871559633027,
+        "accuracy_gain_over_zero_shot": -30.963302752293576,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "variant_higher_lr/seed42": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 86.12385321100918,
+        "accuracy_gain_over_zero_shot": 4.701834862385324,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "variant_higher_lr/seed43": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 84.97706422018348,
+        "accuracy_gain_over_zero_shot": 3.5550458715596367,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "variant_higher_lr/seed44": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 86.58256880733946,
+        "accuracy_gain_over_zero_shot": 5.160550458715607,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "variant_more_training": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 81.30733944954129,
+        "accuracy_gain_over_zero_shot": -0.11467889908256534,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    },
+    "variant_untrained": {
+      "evaluate_test_rc": 0,
+      "ltv": {
+        "dataset_avg_accuracy": 81.76605504587155,
+        "accuracy_gain_over_zero_shot": 0.34403669724770714,
+        "trainable_param_count": 1536
+      },
+      "zero_shot": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.0,
+        "trainable_param_count": 0.0
+      },
+      "vanilla_tv": {
+        "dataset_avg_accuracy": 81.42201834862385,
+        "accuracy_gain_over_zero_shot": 0.2293577981651307,
+        "trainable_param_count": 1536
+      },
+      "entries": [
+        "zero_shot",
+        "ltv",
+        "vanilla_tv"
+      ]
+    }
+  }
+}
