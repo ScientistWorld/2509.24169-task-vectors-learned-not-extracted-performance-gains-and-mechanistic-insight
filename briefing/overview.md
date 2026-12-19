@@ -16,3 +16,22 @@ Large Language Models perform in-context learning (ICL) by compressing task demo
 - **Late-layer injection**: LTVs maintain nontrivial performance at late layers where extracted TVs degrade severely
 - **Generation task (Myopic)**: LTV surpasses ICL, while Vanilla TV and FV fail to match ICL
 - **Mechanistic insight**: OV-circuit reconstruction recovers most TV effect; key heads identified by saliency ablation; linear transformation captures TV propagation
+
+## This Gym's Scaled Setting
+
+Qwen2.5-1.5B-Instruct (frozen), SST-2 + TREC. Scored settings:
+- the last-token layer sweep (layers 0/7/14/21);
+- injection at token index 4, layer 14.
+
+Exact-match accuracy is measured on a hidden test slice that the evaluator scores itself from submitted vectors.
+
+Hidden-test reference results:
+
+| Entry | Layer sweep | Position 4 | Note |
+|---|---|---|---|
+| LTV | 81.1 | 47.6 | |
+| Vanilla TV | 38.0 | 38.0 | |
+| zero-shot | 38.0 | 38.0 | |
+| 8-shot ICL | — | — | 73.0 (informational; mean of SST-2 93.6 and TREC 52.4) |
+
+See `HARDENING.md` for the checks behind these numbers.

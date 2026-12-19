@@ -21,12 +21,20 @@ Where:
 - L is the set of layer indices where θ is injected
 - P is the set of token positions where θ is injected
 
-**Training details** (from paper):
+**Training details** (Appendix B):
 - Optimizer: AdamW, lr=0.001, weight_decay=0.01
-- Epochs: up to 10, with early stopping (patience=2)
-- Batch: 100 examples per epoch (or entire split if smaller)
-- Training split: first N examples from train set (where N = test set size), split 60/40 into train/val
-- The TV is initialized randomly and optimized from scratch
+- Epochs: up to 10, each on 100 examples sampled from the train part, with early stopping (patience=2) on validation performance, keeping the best-validation vector
+- Training split: first N examples of the task's train set (N = evaluation-set size), split 60/40 into train/val
+- The TV is initialized randomly and optimized from scratch; the model stays frozen
+
+**Implementation in this gym** (`method/ltv.py`, `method/train_ltv.py`; details the paper leaves open):
+- one update per sampled example (batch size 1, i.e. 100 updates per epoch)
+- validation performance = exact-match accuracy, ties broken by lower validation loss
+- init N(0, 0.02^2), gradient-norm clipping 1.0, float32 frozen model
+- N = 872 SST-2 train rows and 500 TREC train rows (the sizes of the visible dev sets)
+- **epoch cap 20 instead of 10** (setup scale, not procedure): with the 1.5B model, 8 of the
+  10 sites were still improving on validation when they hit the 10-epoch cap, so early stopping
+  never ran there. `--epochs 10` restores the paper's cap (it scores lower, see `HARDENING.md`).
 
 ### Injection
 
@@ -42,6 +50,11 @@ The modified hidden state propagates through subsequent layers to influence pred
 2. **Function Vector (FV)**: θ = Σ_{(l,k)∈I} a_{N,k,ICL}^l (sum of selected attention head outputs)
 3. **Zero-shot**: No TV injection, standard prompting
 4. **ICL**: Standard k-shot in-context demonstrations
+
+In this gym: Vanilla TV (`baseline/vanilla_tv.py`, mean over 64 training queries of the 8-shot minus
+zero-shot last-token state; the layer-14 vector is reused at position 4) and zero-shot (zero vectors,
+`baseline/zero_shot.py`) are scored entries; 8-shot ICL is reported by the evaluator as context.
+FV is not implemented.
 
 ## Main Claims
 

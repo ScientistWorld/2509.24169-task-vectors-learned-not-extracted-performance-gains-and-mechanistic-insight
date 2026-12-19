@@ -157,3 +157,25 @@ ACCEPTABLE deviations (milestones still valid):
 
 UNACCEPTABLE deviations (would invalidate milestones):
 - Replaced the training algorithm with a fundamentally different approach
+
+## Hardening iteration (2026-12-19), current state
+
+This section supersedes the notes above where they conflict.
+
+- **Datasets.** SST-2 and TREC are both scored. The synthetic Capital and Antonym tasks are no longer used.
+- **Evaluator.**
+  - `eval/test/evaluate.py` (hidden) and `eval/train/evaluate.py` (visible) load `checkpoints/<method>/tv_{task}_L{layer}_P{pos}.npy` and run the frozen model in float32.
+  - They score exact-match accuracy of the greedy next token over the full vocabulary.
+  - They fail closed on bad or missing artifacts and on evaluator errors.
+  - The old JSON-reading evaluator (`eval/evaluate.py`) was removed.
+- **Reference recipe.** Appendix B, with the epoch cap raised to 20. The epoch cap is the only setup change: with the paper's 10-epoch cap, 8 of the 10 sites hit the cap before early stopping triggered. Unstated details: batch 1, validation-loss tie-break, N(0, 0.02²) init, gradient clipping 1.0.
+- **Jobs.**
+
+  | Job | Outcome |
+  |---|---|
+  | `9ad656ed-827` | round 1 (batch 4): reference undertrained |
+  | `f04b3b0c-2b7` | crashed on prompts too short for position 4; fixed by skipping the update |
+  | `ada2c21d-fd8` | round 2 (batch 1, 10-epoch cap) |
+  | `698e2032-9f2` | final (20-epoch cap). Hidden test: LTV 81.09 / 76.19 \| 47.62 / 18.80; Vanilla TV 38.04 / 33.02 \| 37.95 / 0.00; zero-shot 38.00 / 38.00 \| 38.00 / 0.00 |
+
+- **Deviations.** Qwen2.5-1.5B-Instruct instead of Llama-3.1-8B; 2 of the 9 tasks; 4 sweep layers; P4 at layer 14; no Function Vectors. See `HARDENING.md` §8.

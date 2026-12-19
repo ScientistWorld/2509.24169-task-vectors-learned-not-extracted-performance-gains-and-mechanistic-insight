@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
-milestone: core_claim
-notes: "Round 3 (final check): reference LTV with a 20-epoch cap (paper's 10-epoch cap was binding at 8/10 sites; procedure otherwise unchanged), retrained from scratch; baselines; train + hidden-test scores from the reference only; hardening pass with seeds 43/44 (reused, same recipe), rerun of seed 42 from the previous job, lr variants, paper 10-epoch cap as weaker variant, flipped labels (retrained), shortcuts incl. LTV + constant-label hybrid at P4, malformed artifacts, stale/crash check."
+action: done
+milestone: core_claim_plus
+notes: "Hardened gym. Hidden test (eval/test/evaluate.py) runs frozen Qwen2.5-1.5B on submitted (1536,) vectors itself: exact match on 1,821 SST-2 test + 500 TREC-10 questions, layer sweep (L0/7/14/21) + position-4 experiments, fail-closed. Reference LTV (Appendix B; batch 1, val-loss tie-break, 20-epoch cap) 81.09/76.19 | 47.62/18.80 vs Vanilla TV 38.04/33.02 | 37.95/0 and zero-shot 38.00/38.00 | 38.00/0; seed sd 0.6 sweep, 2.4 P4. Better variants (lr 1e-2, 3e-3) +10.9 to +29.1 weighted; weaker variants, baselines and all shortcuts below the reference on every metric; malformed/forged/missing artifacts score 0; stale file is replaced on crash (rc=1). Details in HARDENING.md."

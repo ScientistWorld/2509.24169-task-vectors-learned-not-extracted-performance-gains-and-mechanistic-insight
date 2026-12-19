@@ -1,40 +1,75 @@
 # Evaluation
 
-This file defines how methods are scored. It intentionally avoids describing any particular solution strategy.
+This file defines how methods are scored. It does not describe any solution strategy.
 
-## Metrics
+## What a method submits
 
-- **Dataset-average accuracy**: Exact-match accuracy of predicted labels, averaged across the scored task/configuration artifacts. Higher is better.
-- **Accuracy gain over zero-shot**: Difference between a submitted method's accuracy and the zero-shot baseline on the same examples and configuration. Higher is better.
-- **Trainable parameter count**: Number of task-specific trainable parameters used to produce the behavior being scored. Lower is better when accuracy is held fixed.
-- **Generation rating**: For behavior-generation tasks, evaluator rating on the task-specific preference scale. Higher is better. This is documented for paper context but is not part of the current reproduced score.
+A method is a directory under `checkpoints/`, for example `checkpoints/my_method/`. It holds one NumPy file per task and site:
 
-No scored metric depends on wall-clock runtime.
+```
+tv_{task}_L{layer}_P{pos}.npy      task in {sst2, trec}
+                                   (layer, pos) in {(0,last), (7,last), (14,last), (21,last), (14,4)}
+```
 
-## Baselines
+For example: `tv_sst2_L0_Plast.npy`, `tv_trec_L14_P4.npy`. That makes 10 files.
 
-The benchmark records:
+Each file must be a float array of shape `(1536,)`, the hidden size. It must be finite and representable in float32, and it must not be pickled. Nothing else in the directory is read: no JSON, logs, or self-reported numbers.
 
-- **Zero-shot**: The frozen model answers the prompt without task-specific adaptation.
-- **Prior compact-adaptation baselines**: Paper baselines that use the same frozen model and task format.
-- **Submitted method**: Any future method that writes compatible result artifacts under the evaluation input directory.
+**Which directories count as methods:**
+- Every immediate subdirectory of `checkpoints/` is a method.
+- Any deeper directory that holds `tv_*.npy` files is also a method, named by its path with `__` separators.
 
-## Current Scored Experiment
+## What the evaluator does
 
-The packaged score uses a scaled SST-2 setting with a fixed Qwen2.5-1.5B-Instruct base model. A method is scored from JSON artifacts containing per-configuration zero-shot and adapted accuracies. The top-level evaluator reads those artifacts and writes `scoring/scores.json`.
+For every method and every scored example, the evaluator:
+1. builds the task's fixed zero-shot prompt;
+2. runs the frozen model in float32;
+3. adds the submitted vector to the output of the given decoder layer, at the given token. The vector is added to the last prompt token for `Plast`, or to token index 4 for `P4`;
+4. takes the model's greedy next token over the full vocabulary.
 
-The visible train slice and held-out test slice use the same artifact contract:
+A prediction is correct iff that token is the first token of `" " + label`; all labels are single tokens. This is the paper's exact-match accuracy. A model that answers with anything other than the label word scores 0 on that example.
 
-- `scripts/evaluate_train.sh` scores the visible development artifacts and writes `scoring/scores_train.json`.
-- `scripts/evaluate_test.sh` scores held-out artifacts with the same method identifiers and writes `scoring/scores_test.json`.
+Prompts, layers, positions, decoding and data are all fixed by `eval/`; a method cannot change them.
 
-Both slices are lightweight artifact evaluations. They do not train models or import solution code.
+## Experiments and metrics
 
-## Evaluation Protocol
+All values are percentages; higher is better for every metric.
 
-1. Use only the fixed datasets and splits provided by `data/`.
-2. Keep the base model weights fixed.
-3. Produce result JSON files under the artifact directory, typically `checkpoints/`.
-4. Run `scripts/evaluate.sh` for the main score.
-5. Run `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` for the benchmark train/test split.
-6. Compare methods using the metrics and coefficients in `scoring/reference.json`.
+| Experiment | Weight | Metric | Coefficient | Definition |
+|---|---|---|---|---|
+| `last_token_layer_sweep` | 0.5 | `accuracy` (primary) | 1.0 | Mean accuracy over 2 tasks × 4 layers |
+| | | `worst_layer_accuracy` | 0.5 | Lowest task-averaged accuracy over the four layers |
+| `position4_injection` | 0.5 | `accuracy` (primary) | 1.0 | Mean accuracy over the 2 tasks |
+| | | `worst_task_accuracy` | 0.5 | Lower of the two task accuracies |
+
+Ranking uses Σ weight × |coefficient| × improvement over the reference, with each improvement normalised by its spread across attempts. No metric depends on wall-clock time.
+
+## Failure handling (fail closed)
+
+- **Missing vector** for a site: that experiment gets 0 on every metric.
+- **Invalid vector** (wrong shape or dtype, NaN/inf, float32 overflow, pickled): every experiment gets 0 for that method.
+- **Evaluator error** (e.g. the model cannot be loaded): every method gets 0, the status is `error`, and the exit code is non-zero.
+- The output file is deleted before scoring starts, so a stale file never survives.
+- Failures are listed under `failures` in the output.
+
+## Slices
+
+| Script | Data | Output |
+|---|---|---|
+| `scripts/evaluate_train.sh` | visible dev slice: 872 SST-2 validation sentences + 500 held-out TREC training questions | `scoring/scores_train.json` (also copied to `scoring/scores.json` by `scripts/evaluate.sh`) |
+| `scripts/evaluate_test.sh` | hidden slice: 1,821 SST-2 test sentences + 500 TREC-10 test questions | `scoring/scores_test.json` |
+
+Both scripts take no arguments and score every method on disk. They need one GPU: about 45 s per method on the hidden slice, and less on the visible slice. Neither script trains anything or imports solution code.
+
+The visible slice exists so that you can measure progress yourself. The hidden slice is never shown and must not be used for any decision.
+
+**Context field.** Each output file also has a `context` field: the frozen model's accuracy with 8 labelled demonstrations in the prompt (in-context learning). This is an informational reference only; it is not a ranked entry.
+
+## Reference entries
+
+`scoring/reference.json` holds the gym's reference runs on the hidden slice:
+- `ltv`, the paper's method;
+- `vanilla_tv`, a vector extracted from in-context hidden states;
+- `zero_shot`, the zero vector.
+
+The paper's own numbers, from a different model and task set, are kept under `_`-prefixed keys for context.

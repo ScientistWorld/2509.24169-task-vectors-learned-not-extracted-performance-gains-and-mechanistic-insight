@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -58,5 +58,27 @@
 - Restored the default job/reproduction path to the validated SST-2 setting and removed generated job/trajectory files from git tracking.
 - `python3 validate.py --compare` and shell syntax checks passed.
 
+### [2026-12-19] - core_claim_plus (hardening iteration)
+- The hidden test now runs the frozen model on submitted vectors itself, using the paper's exact-match metric. Data: 1,821 SST-2 test sentences and 500 TREC-10 questions. Two scored experiments: the last-token layer sweep (layers 0/7/14/21) and position-4 injection.
+- Reference LTV (Appendix B recipe; batch 1, validation-loss tie-break, 20-epoch cap):
+
+  | | Layer sweep | Position 4 |
+  |---|---|---|
+  | LTV | 81.09 / 76.19 | 47.62 / 18.80 |
+  | Vanilla TV | 38.04 / 33.02 | 37.95 / 0.00 |
+  | zero-shot | 38.00 / 38.00 | 38.00 / 0.00 |
+
+  8-shot ICL reaches 73.0 (context only, not ranked).
+- Claims reproduced, all beyond seed noise:
+  - Core claim: LTV beats extracted task vectors at every scored layer on both tasks.
+  - Additional setting: Table 1's P={4} column (LTV > Vanilla TV).
+  - LTV ≥ ICL.
+- Not reproduced:
+  - the mechanistic claims (OV circuits, key heads, linearity);
+  - Function Vectors;
+  - the Myopic generation task;
+  - the other models.
+- Hardening checks are in `HARDENING.md` (better and weaker variants, shortcuts, malformed artifacts, fail-closed behaviour).
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`: the layer-sweep core claim and the position-4 flexibility claim are reproduced on SST-2 + TREC with Qwen2.5-1.5B. The secondary (mechanistic) claims are not attempted.

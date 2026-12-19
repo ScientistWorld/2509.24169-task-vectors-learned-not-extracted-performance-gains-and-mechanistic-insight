@@ -1,30 +1,35 @@
 # Research Direction
 
-## Problem Space
+## Problem space
 
-Future work should improve compact task adaptation for frozen causal language models. The goal is to produce small task-specific artifacts that improve prediction quality without changing base-model weights or using large task prompts at evaluation time.
+Find better ways to obtain a single task vector per (task, layer, position) site that makes a frozen causal LM solve the task from its bare zero-shot prompt.
 
-## Allowed Direction
+A good vector:
+- raises accuracy at every scored depth, including late layers;
+- works when added to an early, non-final token;
+- works on both a binary and a 6-way task.
 
-Scientists may explore methods that:
+## Allowed directions
 
-- Learn, extract, compose, regularize, or otherwise construct compact task-specific artifacts.
-- Improve robustness across task configurations while keeping the base model fixed.
-- Reduce task-specific parameter count without sacrificing accuracy.
-- Analyze when compact adaptations succeed or fail under the provided evaluation protocol.
+Anything that ends in the same artifact (one `(1536,)` vector per site) under the fixed model, prompts, and data is in scope, for example:
 
-## Fixed Boundaries
+- different ways to construct, learn, or refine the vector from the visible training data: objectives, optimisation, initialisation, regularisation, data use, selection on the visible dev slice;
+- using internal model structure (attention, unembedding, layer-to-layer maps) to shape the vector;
+- combining or transferring information across sites or tasks, as long as each submitted site still gets one vector;
+- analysing when vectors fail (late layers, the non-final position, the 6-way task) and fixing that.
 
-The benchmark is not a general model-selection contest. Improvements should come from better adaptation methodology under the fixed model/data/evaluator setup.
+## Fixed boundaries
 
-Out-of-scope changes include:
+- The model weights, prompt templates, injection layers and positions, decoding, and the evaluator stay fixed.
+- No hidden-test data in any form. No outside labelled data for SST-2 or TREC.
+- No demonstrations at evaluation time. The evaluator always uses the zero-shot prompt.
 
-- Switching to a larger or different base model.
-- Full fine-tuning of the base model for the scored comparison.
-- Directly manipulating evaluator outputs or hardcoding predictions.
-- Adding external labeled examples or replacement datasets.
-- Optimizing for wall-clock runtime as a scored metric.
+## Why this direction
 
-## Why This Direction
+The paper's claim is that task vectors obtained by direct optimisation beat vectors read off in-context activations. It also claims they stay effective at layers and positions where extracted vectors fail.
 
-Compact frozen-model adaptation is useful when task behavior must be adjusted cheaply, reproducibly, and with clear parameter accounting. The current gym provides a small but nontrivial setting where future agents can test whether their adaptations improve accuracy beyond zero-shot while respecting the compactness constraint.
+In this gym the claim is reproduced in scaled form. The open questions are:
+- how far accuracy can rise at the late layer and at the non-final position;
+- whether the 6-way task can be brought close to the binary one.
+
+These are scientific questions about how injected information propagates through a transformer, and they have clear room above the reference.

@@ -1,53 +1,46 @@
 # Scientist Constraints
 
-These constraints define what future scientist agents must hold fixed so improvements reflect methodology rather than extra resources.
+Hold these fixed, so that improvements reflect methodology rather than extra resources or leaked answers.
 
 ## Model
 
-Use the fixed base model:
-
-- **Qwen2.5-1.5B-Instruct**
-- Loaded from `data/downloads/Qwen2.5-1.5B-Instruct/`
-- Recreated by `scripts/download.sh`
-
-Do not switch to a larger or different base model to improve scores. Model changes alter the difficulty and are not comparable to the reproduced baseline.
+- **Qwen2.5-1.5B-Instruct**, frozen. It is loaded from `data/downloads/Qwen2.5-1.5B-Instruct/`, and `scripts/download.sh` re-fetches it.
+- The evaluator loads this model itself, in float32. Submitted vectors are the only way to influence it.
+- Do not fine-tune, edit, or replace the model.
 
 ## Data
 
-Use only data provided by this workspace:
+You may use only the visible data shipped with the workspace:
 
-- `data/sst2.json` for the default scored SST-2 benchmark
-- `data/downloads/trec/` for the optional TREC question-classification extension
-- Synthetic exploratory tasks exposed by `data/loaders.py` when explicitly running those diagnostics
+- `data/sst2.json`: SST-2 train rows 0–9,999 and the 872 validation sentences.
+- `data/downloads/trec/train_5500.label`: TREC training questions, fetched by `scripts/download.sh`.
+  - Rows 0–4,951 are for training.
+  - Rows 4,952–5,451 form the visible TREC dev set.
+- `data/loaders.py`: the task templates, label sets and loaders.
 
-Do not add external training data, data augmentation, or replacement test sets for scored comparisons. The test split must not be used for training, validation, model selection, or prompt selection.
+What is fair use, and what is not:
+- The visible dev slice (`eval/train/`) is for measuring your own progress. Selecting on it is fair. Training on it only inflates the visible score.
+- Do not use the SST-2 test set or the TREC-10 test questions in any way: not for training, model selection, prompt design, or scale or layer choice. Do not use any external copy of them either; their labels are public online.
 
-## Output Contract
+## Output contract
 
-Methods must write compatible result artifacts under the evaluation input directory. The reusable evaluators read JSON artifacts and do not import the method implementation.
+- One directory per method under `checkpoints/`.
+- Inside it, `tv_{task}_L{layer}_P{pos}.npy` for:
+  - `task ∈ {sst2, trec}`;
+  - `(layer, pos) ∈ {(0,last), (7,last), (14,last), (21,last), (14,4)}`.
+- Each file is a finite float array of shape `(1536,)` that fits in float32, saved without pickle.
+- One vector per site. There are no extra parameters, no per-example vectors, and no side files the evaluator would read.
 
-For the current artifact schema, each method result should provide:
+## Evaluation protocol
 
-- dataset name
-- evaluated configuration identifiers
-- zero-shot accuracy for the same configuration
-- submitted-method accuracy
-- improvement over zero-shot
-- task-specific trainable parameter count
+- `scripts/evaluate_train.sh` writes `scoring/scores_train.json` on the visible dev slice, and `scripts/evaluate_test.sh` writes `scoring/scores_test.json` on the hidden slice. Neither takes arguments.
+- Both score every method under `checkpoints/`.
+- Prompts are zero-shot templates fixed by the evaluator; no demonstrations are added at evaluation time.
+- The prediction is the greedy next token over the full vocabulary. It is correct iff it equals the label word's first token.
 
-## Evaluation Protocol
+## Out of bounds
 
-- Keep base model weights fixed.
-- Use the provided train/test split.
-- Report exact-match accuracy on the evaluation split.
-- Report task-specific trainable parameter count.
-- Run `scripts/evaluate.sh` for the main score.
-- Run `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` for visible and held-out scoring.
-
-## Out of Bounds
-
-- Full-model fine-tuning for the scored comparison.
-- Changing the base model.
-- Using additional labeled data for the scored task.
-- Hardcoding labels, predictions, or paper-reported values into outputs.
-- Editing `eval/` to advantage one submitted method.
+- Changing the model, prompt templates, injection sites, decoding, or anything under `eval/`.
+- Using hidden-test inputs or labels, in any form.
+- Adding labelled data from outside the workspace for the scored tasks.
+- Writing scores, predictions, or result JSON instead of vectors. The evaluator ignores them, and a run that writes no valid vectors scores 0.

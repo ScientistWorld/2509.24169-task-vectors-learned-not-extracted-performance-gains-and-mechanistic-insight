@@ -1,30 +1,32 @@
-# Verification Report
+# Verification Report (hardening iteration, 2026-12-19)
 
-## Initial Assessment
+## State verified
 
-The workspace was already at `core_claim` with a working scaled reproduction: the main scored artifact shows the proposed compact adaptation improving SST-2 accuracy over zero-shot and a compact baseline while keeping the base model fixed. The evaluator reads produced artifacts rather than rerunning the method, and the strict method-agnostic documents are suitable for from-scratch agents.
+- **Evaluators.**
+  - `scripts/evaluate_test.sh` and `scripts/evaluate_train.sh` take no arguments, score every method directory under `checkpoints/`, and write `scoring/scores_test.json` / `scoring/scores_train.json`.
+  - Every number comes from running the frozen model on the submitted vectors.
+  - `eval/train` and `eval/test` share no code, and `eval/` never imports `method/`.
+- **Fail closed** (checked in job `698e2032-9f2`):
+  - malformed, missing, forged and empty submissions score 0;
+  - an evaluator crash rewrites the output file with status `error` and exits 1.
+- **Reproducibility.** Retraining the reference recipe with the same seed in a second job gave identical accuracies in every cell.
+- **Paper direction** on the hidden test:
+  - LTV beats Vanilla TV and zero-shot on the layer sweep (81.1 vs 38.0 / 38.0) and at position 4 (47.6 vs 38.0 / 38.0);
+  - the margins are well beyond the seed spread (sd 0.6 and 2.4).
+- **Ranking.**
+  - The better variants beat the reference by +10.9 to +29.1 weighted.
+  - The weaker variants, shortcuts and baselines all score below it.
+  - No shortcut beats it on any single metric.
+- **Validation.** `python3 validate.py --compare` passes.
 
-## Issues Found
+## Limitations
 
-- **Minor, fixed**: the default reproduction path had been changed to include the unverified TREC extension even though the validated `core_claim` artifacts are SST-2 only.
-- **Minor, fixed**: generated job logs and trajectory files were still tracked in git despite `.gitignore` excluding them.
-- **Minor, fixed**: image-only paper figures had approximate values in `scoring/reference.json` without notes explaining the approximation.
-- **Residual limitation**: the validated reproduced result is a scaled SST-2 core claim. The held-out position diagnostic does not support a higher flexibility milestone, and TREC is implemented but not backed by successful result artifacts.
+See `HARDENING.md`, sections 4 and 9:
+- a majority-label vector at position 4 is a residual risk;
+- the test labels are public online;
+- the GLUE test inputs remain in git history;
+- the legacy red-team runs target the old evaluator.
 
-## Fixes Applied
-
-- Restored `scripts/reproduce.sh` and `scripts/run.sh` defaults to the validated SST-2 setting while leaving TREC available through `DATASETS=...`.
-- Updated `scripts/baseline.sh` so comma-separated dataset lists are handled consistently with `scripts/method.sh`.
-- Added explanatory notes to `scoring/reference.json` for approximate image-derived paper values.
-- Removed tracked generated artifacts from the git index: `jobs/` and `trajectory/`.
-- Verified `scripts/download.sh` has no `shared/` references and checked the Hugging Face and TREC URLs with `curl -I -L --fail`.
-- Re-ran lightweight validation: `python3 validate.py --compare` and shell syntax checks both passed.
-
-## Final Judgment
-
-The workspace is ready to serve as a research gym for the current milestone. Improve-mode agents can use the packaged method and reproduced artifacts; from-scratch agents can use the cleaned problem/evaluation/data/scoring interface without being told the implementation strategy.
-
-- Milestone: core_claim
+- Milestone: core_claim_plus
 - Ready for gym use: yes
-- Confidence: medium
-- Key limitation: scaled SST-2 core-claim reproduction only; TREC and broader paper claims are implemented or documented but not successfully reproduced.
+- Confidence: medium-high
