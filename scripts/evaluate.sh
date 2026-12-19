@@ -1,12 +1,10 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Standard evaluation: the visible-slice evaluator, written to scoring/scores.json.
 set -e
-
 cd /home/user
-export PYTHONPATH="/home/user:${PYTHONPATH:-}"
-
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
 mkdir -p scoring
 
-python3 eval/evaluate.py --input_dir /home/user/checkpoints --output /home/user/scoring/scores.json
-
+python3 eval/train/evaluate.py --output /home/user/scoring/scores.json "$@"
 echo "Evaluation complete. Results written to scoring/scores.json"

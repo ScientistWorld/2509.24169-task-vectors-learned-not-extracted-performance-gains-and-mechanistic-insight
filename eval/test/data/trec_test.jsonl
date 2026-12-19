@@ -1,0 +1,500 @@
+{"text": "How far is it from Denver to Aspen ?", "label": "number"}
+{"text": "What county is Modesto , California in ?", "label": "location"}
+{"text": "Who was Galileo ?", "label": "human"}
+{"text": "What is an atom ?", "label": "description"}
+{"text": "When did Hawaii become a state ?", "label": "number"}
+{"text": "How tall is the Sears Building ?", "label": "number"}
+{"text": "George Bush purchased a small interest in which baseball team ?", "label": "human"}
+{"text": "What is Australia 's national flower ?", "label": "entity"}
+{"text": "Why does the moon turn orange ?", "label": "description"}
+{"text": "What is autism ?", "label": "description"}
+{"text": "What city had a world fair in 1900 ?", "label": "location"}
+{"text": "What person 's head is on a dime ?", "label": "human"}
+{"text": "What is the average weight of a Yellow Labrador ?", "label": "number"}
+{"text": "Who was the first man to fly across the Pacific Ocean ?", "label": "human"}
+{"text": "When did Idaho become a state ?", "label": "number"}
+{"text": "What is the life expectancy for crickets ?", "label": "number"}
+{"text": "What metal has the highest melting point ?", "label": "entity"}
+{"text": "Who developed the vaccination against polio ?", "label": "human"}
+{"text": "What is epilepsy ?", "label": "description"}
+{"text": "What year did the Titanic sink ?", "label": "number"}
+{"text": "Who was the first American to walk in space ?", "label": "human"}
+{"text": "What is a biosphere ?", "label": "description"}
+{"text": "What river in the US is known as the Big Muddy ?", "label": "location"}
+{"text": "What is bipolar disorder ?", "label": "description"}
+{"text": "What is cholesterol ?", "label": "description"}
+{"text": "Who developed the Macintosh computer ?", "label": "human"}
+{"text": "What is caffeine ?", "label": "description"}
+{"text": "What imaginary line is halfway between the North and South Poles ?", "label": "location"}
+{"text": "Where is John Wayne airport ?", "label": "location"}
+{"text": "What hemisphere is the Philippines in ?", "label": "location"}
+{"text": "What is the average speed of the horses at the Kentucky Derby ?", "label": "number"}
+{"text": "Where are the Rocky Mountains ?", "label": "location"}
+{"text": "What are invertebrates ?", "label": "description"}
+{"text": "What is the temperature at the center of the earth ?", "label": "number"}
+{"text": "When did John F. Kennedy get elected as President ?", "label": "number"}
+{"text": "How old was Elvis Presley when he died ?", "label": "number"}
+{"text": "Where is the Orinoco River ?", "label": "location"}
+{"text": "How far is the service line from the net in tennis ?", "label": "number"}
+{"text": "How much fiber should you have per day ?", "label": "number"}
+{"text": "How many Great Lakes are there ?", "label": "number"}
+{"text": "Material called linen is made from what plant ?", "label": "entity"}
+{"text": "What is Teflon ?", "label": "description"}
+{"text": "What is amitriptyline ?", "label": "description"}
+{"text": "What is a shaman ?", "label": "description"}
+{"text": "What is the proper name for a female walrus ?", "label": "entity"}
+{"text": "What is a group of turkeys called ?", "label": "entity"}
+{"text": "How long did Rip Van Winkle sleep ?", "label": "number"}
+{"text": "What are triglycerides ?", "label": "description"}
+{"text": "How many liters in a gallon ?", "label": "number"}
+{"text": "What is the name of the chocolate company in San Francisco ?", "label": "human"}
+{"text": "What are amphibians ?", "label": "description"}
+{"text": "Who discovered x-rays ?", "label": "human"}
+{"text": "Which comedian 's signature line is `` Can we talk '' ?", "label": "human"}
+{"text": "What is fibromyalgia ?", "label": "description"}
+{"text": "What is done with worn or outdated flags ?", "label": "description"}
+{"text": "What does cc in engines mean ?", "label": "description"}
+{"text": "When did Elvis Presley die ?", "label": "number"}
+{"text": "What is the capital of Yugoslavia ?", "label": "location"}
+{"text": "Where is Milan ?", "label": "location"}
+{"text": "What is the speed hummingbirds fly ?", "label": "number"}
+{"text": "What is the oldest city in the United States ?", "label": "location"}
+{"text": "What was W.C. Fields ' real name ?", "label": "human"}
+{"text": "What river flows between Fargo , North Dakota and Moorhead , Minnesota ?", "label": "location"}
+{"text": "What do bats eat ?", "label": "entity"}
+{"text": "What state did the Battle of Bighorn take place in ?", "label": "location"}
+{"text": "Who was Abraham Lincoln ?", "label": "human"}
+{"text": "What do you call a newborn kangaroo ?", "label": "entity"}
+{"text": "What are spider veins ?", "label": "description"}
+{"text": "What day and month did John Lennon die ?", "label": "number"}
+{"text": "What strait separates North America from Asia ?", "label": "location"}
+{"text": "What is the population of Seattle ?", "label": "number"}
+{"text": "How much was a ticket for the Titanic ?", "label": "number"}
+{"text": "What is the largest city in the world ?", "label": "location"}
+{"text": "What American composer wrote the music for `` West Side Story '' ?", "label": "human"}
+{"text": "Where is the Mall of the America ?", "label": "location"}
+{"text": "What is the pH scale ?", "label": "description"}
+{"text": "What type of currency is used in Australia ?", "label": "entity"}
+{"text": "How tall is the Gateway Arch in St. Louis , MO ?", "label": "number"}
+{"text": "How much does the human adult female brain weigh ?", "label": "number"}
+{"text": "Who was the first governor of Alaska ?", "label": "human"}
+{"text": "What is a prism ?", "label": "description"}
+{"text": "When was the first liver transplant ?", "label": "number"}
+{"text": "Who was elected president of South Africa in 1994 ?", "label": "human"}
+{"text": "What is the population of China ?", "label": "number"}
+{"text": "When was Rosa Parks born ?", "label": "number"}
+{"text": "Why is a ladybug helpful ?", "label": "description"}
+{"text": "What is amoxicillin ?", "label": "description"}
+{"text": "Who was the first female United States Representative ?", "label": "human"}
+{"text": "What are xerophytes ?", "label": "description"}
+{"text": "What country did Ponce de Leon come from ?", "label": "location"}
+{"text": "The U.S. Department of Treasury first issued paper currency for the U.S. during which war ?", "label": "entity"}
+{"text": "What is desktop publishing ?", "label": "description"}
+{"text": "What is the temperature of the sun 's surface ?", "label": "number"}
+{"text": "What year did Canada join the United Nations ?", "label": "number"}
+{"text": "What is the oldest university in the US ?", "label": "human"}
+{"text": "Where is Prince Edward Island ?", "label": "location"}
+{"text": "Mercury , what year was it discovered ?", "label": "number"}
+{"text": "What is cryogenics ?", "label": "description"}
+{"text": "What are coral reefs ?", "label": "description"}
+{"text": "What is the longest major league baseball-winning streak ?", "label": "entity"}
+{"text": "What is neurology ?", "label": "description"}
+{"text": "Who invented the calculator ?", "label": "human"}
+{"text": "How do you measure earthquakes ?", "label": "description"}
+{"text": "Who is Duke Ellington ?", "label": "human"}
+{"text": "What county is Phoenix , AZ in ?", "label": "location"}
+{"text": "What is a micron ?", "label": "description"}
+{"text": "The sun 's core , what is the temperature ?", "label": "number"}
+{"text": "What is the Ohio state bird ?", "label": "entity"}
+{"text": "When were William Shakespeare 's twins born ?", "label": "number"}
+{"text": "What is the highest dam in the U.S. ?", "label": "location"}
+{"text": "What color is a poison arrow frog ?", "label": "entity"}
+{"text": "What is acupuncture ?", "label": "description"}
+{"text": "What is the length of the coastline of the state of Alaska ?", "label": "number"}
+{"text": "What is the name of Neil Armstrong 's wife ?", "label": "human"}
+{"text": "What is Hawaii 's state flower ?", "label": "entity"}
+{"text": "Who won Ms. American in 1989 ?", "label": "human"}
+{"text": "When did the Hindenberg crash ?", "label": "number"}
+{"text": "What mineral helps prevent osteoporosis ?", "label": "entity"}
+{"text": "What was the last year that the Chicago Cubs won the World Series ?", "label": "number"}
+{"text": "Where is Perth ?", "label": "location"}
+{"text": "What year did WWII begin ?", "label": "number"}
+{"text": "What is the diameter of a golf ball ?", "label": "number"}
+{"text": "What is an eclipse ?", "label": "description"}
+{"text": "Who discovered America ?", "label": "human"}
+{"text": "What is the earth 's diameter ?", "label": "number"}
+{"text": "Which president was unmarried ?", "label": "human"}
+{"text": "How wide is the Milky Way galaxy ?", "label": "number"}
+{"text": "During which season do most thunderstorms occur ?", "label": "number"}
+{"text": "What is Wimbledon ?", "label": "description"}
+{"text": "What is the gestation period for a cat ?", "label": "number"}
+{"text": "How far is a nautical mile ?", "label": "number"}
+{"text": "Who was the abolitionist who led the raid on Harper 's Ferry in 1859 ?", "label": "human"}
+{"text": "What does target heart rate mean ?", "label": "description"}
+{"text": "What was the first satellite to go into space ?", "label": "entity"}
+{"text": "What is foreclosure ?", "label": "description"}
+{"text": "What is the major fault line near Kentucky ?", "label": "entity"}
+{"text": "Where is the Holland Tunnel ?", "label": "location"}
+{"text": "Who wrote the hymn `` Amazing Grace '' ?", "label": "human"}
+{"text": "What position did Willie Davis play in baseball ?", "label": "human"}
+{"text": "What are platelets ?", "label": "description"}
+{"text": "What is severance pay ?", "label": "description"}
+{"text": "What is the name of Roy Roger 's dog ?", "label": "entity"}
+{"text": "Where are the National Archives ?", "label": "location"}
+{"text": "What is a baby turkey called ?", "label": "entity"}
+{"text": "What is poliomyelitis ?", "label": "description"}
+{"text": "What is the longest bone in the human body ?", "label": "entity"}
+{"text": "Who is a German philosopher ?", "label": "human"}
+{"text": "What were Christopher Columbus ' three ships ?", "label": "entity"}
+{"text": "What does Phi Beta Kappa mean ?", "label": "description"}
+{"text": "What is nicotine ?", "label": "description"}
+{"text": "What is another name for vitamin B1 ?", "label": "entity"}
+{"text": "Who discovered radium ?", "label": "human"}
+{"text": "What are sunspots ?", "label": "description"}
+{"text": "When was Algeria colonized ?", "label": "number"}
+{"text": "What baseball team was the first to make numbers part of their uniform ?", "label": "human"}
+{"text": "What continent is Egypt on ?", "label": "location"}
+{"text": "What is the capital of Mongolia ?", "label": "location"}
+{"text": "What is nanotechnology ?", "label": "description"}
+{"text": "In the late 1700 's British convicts were used to populate which colony ?", "label": "location"}
+{"text": "What state is the geographic center of the lower 48 states ?", "label": "location"}
+{"text": "What is an obtuse angle ?", "label": "description"}
+{"text": "What are polymers ?", "label": "description"}
+{"text": "When is hurricane season in the Caribbean ?", "label": "number"}
+{"text": "Where is the volcano Mauna Loa ?", "label": "location"}
+{"text": "What is another astronomic term for the Northern Lights ?", "label": "entity"}
+{"text": "What peninsula is Spain part of ?", "label": "location"}
+{"text": "When was Lyndon B. Johnson born ?", "label": "number"}
+{"text": "What is acetaminophen ?", "label": "description"}
+{"text": "What state has the least amount of rain per year ?", "label": "location"}
+{"text": "Who founded American Red Cross ?", "label": "human"}
+{"text": "What year did the Milwaukee Braves become the Atlanta Braves ?", "label": "number"}
+{"text": "How fast is alcohol absorbed ?", "label": "number"}
+{"text": "When is the summer solstice ?", "label": "number"}
+{"text": "What is supernova ?", "label": "description"}
+{"text": "Where is the Shawnee National Forest ?", "label": "location"}
+{"text": "What U.S. state 's motto is `` Live free or Die '' ?", "label": "location"}
+{"text": "Where is the Lourve ?", "label": "location"}
+{"text": "When was the first stamp issued ?", "label": "number"}
+{"text": "What primary colors do you mix to make orange ?", "label": "entity"}
+{"text": "How far is Pluto from the sun ?", "label": "number"}
+{"text": "What body of water are the Canary Islands in ?", "label": "location"}
+{"text": "What is neuropathy ?", "label": "description"}
+{"text": "Where is the Euphrates River ?", "label": "location"}
+{"text": "What is cryptography ?", "label": "description"}
+{"text": "What is natural gas composed of ?", "label": "entity"}
+{"text": "Who is the Prime Minister of Canada ?", "label": "human"}
+{"text": "What French ruler was defeated at the battle of Waterloo ?", "label": "human"}
+{"text": "What is leukemia ?", "label": "description"}
+{"text": "Where did Howard Hughes die ?", "label": "location"}
+{"text": "What is the birthstone for June ?", "label": "entity"}
+{"text": "What is the sales tax in Minnesota ?", "label": "entity"}
+{"text": "What is the distance in miles from the earth to the sun ?", "label": "number"}
+{"text": "What is the average life span for a chicken ?", "label": "number"}
+{"text": "When was the first Wal-Mart store opened ?", "label": "number"}
+{"text": "What is relative humidity ?", "label": "description"}
+{"text": "What city has the zip code of 35824 ?", "label": "location"}
+{"text": "What currency is used in Algeria ?", "label": "entity"}
+{"text": "Who invented the hula hoop ?", "label": "human"}
+{"text": "What was the most popular toy in 1957 ?", "label": "entity"}
+{"text": "What is pastrami made of ?", "label": "entity"}
+{"text": "What is the name of the satellite that the Soviet Union sent into space in 1957 ?", "label": "entity"}
+{"text": "What city 's newspaper is called `` The Enquirer '' ?", "label": "location"}
+{"text": "Who invented the slinky ?", "label": "human"}
+{"text": "What are the animals that don 't have backbones called ?", "label": "entity"}
+{"text": "What is the melting point of copper ?", "label": "number"}
+{"text": "Where is the volcano Olympus Mons located ?", "label": "location"}
+{"text": "Who was the 23rd president of the United States ?", "label": "human"}
+{"text": "What is the average body temperature ?", "label": "number"}
+{"text": "What does a defibrillator do ?", "label": "description"}
+{"text": "What is the effect of acid rain ?", "label": "description"}
+{"text": "What year did the United States abolish the draft ?", "label": "number"}
+{"text": "How fast is the speed of light ?", "label": "number"}
+{"text": "What province is Montreal in ?", "label": "location"}
+{"text": "What New York City structure is also known as the Twin Towers ?", "label": "location"}
+{"text": "What is fungus ?", "label": "description"}
+{"text": "What is the most frequently spoken language in the Netherlands ?", "label": "entity"}
+{"text": "What is sodium chloride ?", "label": "description"}
+{"text": "What are the spots on dominoes called ?", "label": "entity"}
+{"text": "How many pounds in a ton ?", "label": "number"}
+{"text": "What is influenza ?", "label": "description"}
+{"text": "What is ozone depletion ?", "label": "description"}
+{"text": "What year was the Mona Lisa painted ?", "label": "number"}
+{"text": "What does `` Sitting Shiva '' mean ?", "label": "description"}
+{"text": "What is the electrical output in Madrid , Spain ?", "label": "entity"}
+{"text": "Which mountain range in North America stretches from Maine to Georgia ?", "label": "location"}
+{"text": "What is plastic made of ?", "label": "entity"}
+{"text": "What is the population of Nigeria ?", "label": "number"}
+{"text": "What does your spleen do ?", "label": "description"}
+{"text": "Where is the Grand Canyon ?", "label": "location"}
+{"text": "Who invented the telephone ?", "label": "human"}
+{"text": "What year did the U.S. buy Alaska ?", "label": "number"}
+{"text": "What is the name of the leader of Ireland ?", "label": "human"}
+{"text": "What is phenylalanine ?", "label": "description"}
+{"text": "How many gallons of water are there in a cubic foot ?", "label": "number"}
+{"text": "What are the two houses of the Legislative branch ?", "label": "entity"}
+{"text": "What is sonar ?", "label": "description"}
+{"text": "In Poland , where do most people live ?", "label": "location"}
+{"text": "What is phosphorus ?", "label": "description"}
+{"text": "What is the location of the Sea of Tranquility ?", "label": "location"}
+{"text": "How fast is sound ?", "label": "number"}
+{"text": "What French province is cognac produced in ?", "label": "location"}
+{"text": "What is Valentine 's Day ?", "label": "description"}
+{"text": "What causes gray hair ?", "label": "description"}
+{"text": "What is hypertension ?", "label": "description"}
+{"text": "What is bandwidth ?", "label": "description"}
+{"text": "What is the longest suspension bridge in the U.S. ?", "label": "location"}
+{"text": "What is a parasite ?", "label": "description"}
+{"text": "What is home equity ?", "label": "description"}
+{"text": "What do meteorologists do ?", "label": "description"}
+{"text": "What is the criterion for being legally blind ?", "label": "entity"}
+{"text": "Who is the tallest man in the world ?", "label": "human"}
+{"text": "What are the twin cities ?", "label": "location"}
+{"text": "What did Edward Binney and Howard Smith invent in 1903 ?", "label": "entity"}
+{"text": "What is the statue of liberty made of ?", "label": "entity"}
+{"text": "What is pilates ?", "label": "description"}
+{"text": "What planet is known as the `` red '' planet ?", "label": "location"}
+{"text": "What is the depth of the Nile river ?", "label": "number"}
+{"text": "What is the colorful Korean traditional dress called ?", "label": "entity"}
+{"text": "What is Mardi Gras ?", "label": "description"}
+{"text": "Mexican pesos are worth what in U.S. dollars ?", "label": "number"}
+{"text": "Who was the first African American to play for the Brooklyn Dodgers ?", "label": "human"}
+{"text": "Who was the first Prime Minister of Canada ?", "label": "human"}
+{"text": "How many Admirals are there in the U.S. Navy ?", "label": "number"}
+{"text": "What instrument did Glenn Miller play ?", "label": "entity"}
+{"text": "How old was Joan of Arc when she died ?", "label": "number"}
+{"text": "What does the word fortnight mean ?", "label": "description"}
+{"text": "What is dianetics ?", "label": "description"}
+{"text": "What is the capital of Ethiopia ?", "label": "location"}
+{"text": "For how long is an elephant pregnant ?", "label": "number"}
+{"text": "How did Janice Joplin die ?", "label": "description"}
+{"text": "What is the primary language in Iceland ?", "label": "entity"}
+{"text": "What is the difference between AM radio stations and FM radio stations ?", "label": "description"}
+{"text": "What is osteoporosis ?", "label": "description"}
+{"text": "Who was the first woman governor in the U.S. ?", "label": "human"}
+{"text": "What is peyote ?", "label": "description"}
+{"text": "What is the esophagus used for ?", "label": "description"}
+{"text": "What is viscosity ?", "label": "description"}
+{"text": "What year did Oklahoma become a state ?", "label": "number"}
+{"text": "What is the abbreviation for Texas ?", "label": "abbreviation"}
+{"text": "What is a mirror made out of ?", "label": "entity"}
+{"text": "Where on the body is a mortarboard worn ?", "label": "location"}
+{"text": "What was J.F.K. 's wife 's name ?", "label": "human"}
+{"text": "What does I.V. stand for ?", "label": "abbreviation"}
+{"text": "What is the chunnel ?", "label": "description"}
+{"text": "Where is Hitler buried ?", "label": "location"}
+{"text": "What are antacids ?", "label": "description"}
+{"text": "What is pulmonary fibrosis ?", "label": "description"}
+{"text": "What are Quaaludes ?", "label": "description"}
+{"text": "What is naproxen ?", "label": "description"}
+{"text": "What is strep throat ?", "label": "description"}
+{"text": "What is the largest city in the U.S. ?", "label": "location"}
+{"text": "What is foot and mouth disease ?", "label": "entity"}
+{"text": "What is the life expectancy of a dollar bill ?", "label": "number"}
+{"text": "What do you call a professional map drawer ?", "label": "entity"}
+{"text": "What are Aborigines ?", "label": "description"}
+{"text": "What is hybridization ?", "label": "description"}
+{"text": "What color is indigo ?", "label": "entity"}
+{"text": "How old do you have to be in order to rent a car in Italy ?", "label": "number"}
+{"text": "What does a barometer measure ?", "label": "entity"}
+{"text": "What color is a giraffe 's tongue ?", "label": "entity"}
+{"text": "What does USPS stand for ?", "label": "abbreviation"}
+{"text": "What year did the NFL go on strike ?", "label": "number"}
+{"text": "What is solar wind ?", "label": "description"}
+{"text": "What date did Neil Armstrong land on the moon ?", "label": "number"}
+{"text": "When was Hiroshima bombed ?", "label": "number"}
+{"text": "Where is the Savannah River ?", "label": "location"}
+{"text": "Who was the first woman killed in the Vietnam War ?", "label": "human"}
+{"text": "What planet has the strongest magnetic field of all the planets ?", "label": "location"}
+{"text": "Who is the governor of Alaska ?", "label": "human"}
+{"text": "What year did Mussolini seize power in Italy ?", "label": "number"}
+{"text": "What is the capital of Persia ?", "label": "location"}
+{"text": "Where is the Eiffel Tower ?", "label": "location"}
+{"text": "How many hearts does an octopus have ?", "label": "number"}
+{"text": "What is pneumonia ?", "label": "description"}
+{"text": "What is the deepest lake in the US ?", "label": "location"}
+{"text": "What is a fuel cell ?", "label": "description"}
+{"text": "Who was the first U.S. president to appear on TV ?", "label": "human"}
+{"text": "Where is the Little League Museum ?", "label": "location"}
+{"text": "What are the two types of twins ?", "label": "entity"}
+{"text": "What is the brightest star ?", "label": "location"}
+{"text": "What is diabetes ?", "label": "description"}
+{"text": "When was President Kennedy shot ?", "label": "number"}
+{"text": "What is TMJ ?", "label": "abbreviation"}
+{"text": "What color is yak milk ?", "label": "entity"}
+{"text": "What date was Dwight D. Eisenhower born ?", "label": "number"}
+{"text": "What does the technical term ISDN mean ?", "label": "abbreviation"}
+{"text": "Why is the sun yellow ?", "label": "description"}
+{"text": "What is the conversion rate between dollars and pounds ?", "label": "number"}
+{"text": "When was Abraham Lincoln born ?", "label": "number"}
+{"text": "What is the Milky Way ?", "label": "description"}
+{"text": "What is mold ?", "label": "description"}
+{"text": "What year was Mozart born ?", "label": "number"}
+{"text": "What is a group of frogs called ?", "label": "entity"}
+{"text": "What is the name of William Penn 's ship ?", "label": "entity"}
+{"text": "What is the melting point of gold ?", "label": "number"}
+{"text": "What is the street address of the White House ?", "label": "location"}
+{"text": "What is semolina ?", "label": "description"}
+{"text": "What fruit is Melba sauce made from ?", "label": "entity"}
+{"text": "What is Ursa Major ?", "label": "description"}
+{"text": "What is the percentage of water content in the human body ?", "label": "number"}
+{"text": "How much does water weigh ?", "label": "number"}
+{"text": "What was President Lyndon Johnson 's reform program called ?", "label": "entity"}
+{"text": "What is the murder rate in Windsor , Ontario ?", "label": "number"}
+{"text": "Who is the only president to serve 2 non-consecutive terms ?", "label": "human"}
+{"text": "What is the population of Australia ?", "label": "number"}
+{"text": "Who painted the ceiling of the Sistine Chapel ?", "label": "human"}
+{"text": "Name a stimulant .", "label": "entity"}
+{"text": "What is the effect of volcanoes on the climate ?", "label": "description"}
+{"text": "What year did the Andy Griffith show begin ?", "label": "number"}
+{"text": "What is acid rain ?", "label": "description"}
+{"text": "What is the date of Mexico 's independence ?", "label": "number"}
+{"text": "What is the location of Lake Champlain ?", "label": "location"}
+{"text": "What is the Illinois state flower ?", "label": "entity"}
+{"text": "What is Maryland 's state bird ?", "label": "entity"}
+{"text": "What is quicksilver ?", "label": "description"}
+{"text": "Who wrote `` The Divine Comedy '' ?", "label": "human"}
+{"text": "What is the speed of light ?", "label": "number"}
+{"text": "What is the width of a football field ?", "label": "number"}
+{"text": "Why in tennis are zero points called love ?", "label": "description"}
+{"text": "What kind of dog was Toto in the Wizard of Oz ?", "label": "entity"}
+{"text": "What is a thyroid ?", "label": "description"}
+{"text": "What does ciao mean ?", "label": "description"}
+{"text": "What is the only artery that carries blue blood from the heart to the lungs ?", "label": "entity"}
+{"text": "How often does Old Faithful erupt at Yellowstone National Park ?", "label": "number"}
+{"text": "What is acetic acid ?", "label": "description"}
+{"text": "What is the elevation of St. Louis , MO ?", "label": "number"}
+{"text": "What color does litmus paper turn when it comes into contact with a strong acid ?", "label": "entity"}
+{"text": "What are the colors of the German flag ?", "label": "entity"}
+{"text": "What is the Moulin Rouge ?", "label": "description"}
+{"text": "What soviet seaport is on the Black Sea ?", "label": "location"}
+{"text": "What is the atomic weight of silver ?", "label": "number"}
+{"text": "What currency do they use in Brazil ?", "label": "entity"}
+{"text": "What are pathogens ?", "label": "description"}
+{"text": "What is mad cow disease ?", "label": "description"}
+{"text": "Name a food high in zinc .", "label": "entity"}
+{"text": "When did North Carolina enter the union ?", "label": "number"}
+{"text": "Where do apple snails live ?", "label": "location"}
+{"text": "What are ethics ?", "label": "description"}
+{"text": "What does CPR stand for ?", "label": "abbreviation"}
+{"text": "What is an annuity ?", "label": "description"}
+{"text": "Who killed John F. Kennedy ?", "label": "human"}
+{"text": "Who was the first vice president of the U.S. ?", "label": "human"}
+{"text": "What birthstone is turquoise ?", "label": "entity"}
+{"text": "Who was the first US President to ride in an automobile to his inauguration ?", "label": "human"}
+{"text": "How old was the youngest president of the United States ?", "label": "number"}
+{"text": "When was Ulysses S. Grant born ?", "label": "number"}
+{"text": "What is Muscular Dystrophy ?", "label": "description"}
+{"text": "Who lived in the Neuschwanstein castle ?", "label": "human"}
+{"text": "What is propylene glycol ?", "label": "description"}
+{"text": "What is a panic disorder ?", "label": "description"}
+{"text": "Who invented the instant Polaroid camera ?", "label": "human"}
+{"text": "What is a carcinogen ?", "label": "description"}
+{"text": "What is a baby lion called ?", "label": "entity"}
+{"text": "What is the world 's population ?", "label": "number"}
+{"text": "What is nepotism ?", "label": "description"}
+{"text": "What is die-casting ?", "label": "description"}
+{"text": "What is myopia ?", "label": "description"}
+{"text": "What is the sales tax rate in New York ?", "label": "number"}
+{"text": "Developing nations comprise what percentage of the world 's population ?", "label": "number"}
+{"text": "What is the fourth highest mountain in the world ?", "label": "location"}
+{"text": "What is Shakespeare 's nickname ?", "label": "human"}
+{"text": "What is the heaviest naturally occurring element ?", "label": "entity"}
+{"text": "When is Father 's Day ?", "label": "number"}
+{"text": "What does the acronym NASA stand for ?", "label": "abbreviation"}
+{"text": "How long is the Columbia River in miles ?", "label": "number"}
+{"text": "What city 's newspaper is called `` The Star '' ?", "label": "location"}
+{"text": "What is carbon dioxide ?", "label": "description"}
+{"text": "Where is the Mason/Dixon line ?", "label": "location"}
+{"text": "When was the Boston tea party ?", "label": "number"}
+{"text": "What is metabolism ?", "label": "description"}
+{"text": "Which U.S.A. president appeared on `` Laugh-In '' ?", "label": "human"}
+{"text": "What are cigarettes made of ?", "label": "entity"}
+{"text": "What is the capital of Zimbabwe ?", "label": "location"}
+{"text": "What does NASA stand for ?", "label": "abbreviation"}
+{"text": "What is the state flower of Michigan ?", "label": "entity"}
+{"text": "What are semiconductors ?", "label": "description"}
+{"text": "What is nuclear power ?", "label": "description"}
+{"text": "What is a tsunami ?", "label": "description"}
+{"text": "Who is the congressman from state of Texas on the armed forces committee ?", "label": "human"}
+{"text": "Who was president in 1913 ?", "label": "human"}
+{"text": "When was the first kidney transplant ?", "label": "number"}
+{"text": "What are Canada 's two territories ?", "label": "location"}
+{"text": "What was the name of the plane Lindbergh flew solo across the Atlantic ?", "label": "entity"}
+{"text": "What is genocide ?", "label": "description"}
+{"text": "What continent is Argentina on ?", "label": "location"}
+{"text": "What monastery was raided by Vikings in the late eighth century ?", "label": "entity"}
+{"text": "What is an earthquake ?", "label": "description"}
+{"text": "Where is the tallest roller coaster located ?", "label": "location"}
+{"text": "What are enzymes ?", "label": "description"}
+{"text": "Who discovered oxygen ?", "label": "human"}
+{"text": "What is bangers and mash ?", "label": "description"}
+{"text": "What is the name given to the Tiger at Louisiana State University ?", "label": "entity"}
+{"text": "Where are the British crown jewels kept ?", "label": "location"}
+{"text": "Who was the first person to reach the North Pole ?", "label": "human"}
+{"text": "What is an ulcer ?", "label": "description"}
+{"text": "What is vertigo ?", "label": "description"}
+{"text": "What is the spirometer test ?", "label": "description"}
+{"text": "When is the official first day of summer ?", "label": "number"}
+{"text": "What does the abbreviation SOS mean ?", "label": "abbreviation"}
+{"text": "What is the smallest bird in Britain ?", "label": "entity"}
+{"text": "Who invented Trivial Pursuit ?", "label": "human"}
+{"text": "What gasses are in the troposphere ?", "label": "entity"}
+{"text": "Which country has the most water pollution ?", "label": "location"}
+{"text": "What is the scientific name for elephant ?", "label": "entity"}
+{"text": "Who is the actress known for her role in the movie `` Gypsy '' ?", "label": "human"}
+{"text": "What breed of hunting dog did the Beverly Hillbillies own ?", "label": "entity"}
+{"text": "What is the rainiest place on Earth ?", "label": "location"}
+{"text": "Who was the first African American to win the Nobel Prize in literature ?", "label": "human"}
+{"text": "When is St. Patrick 's Day ?", "label": "number"}
+{"text": "What was FDR 's dog 's name ?", "label": "entity"}
+{"text": "What colors need to be mixed to get the color pink ?", "label": "entity"}
+{"text": "What is the most popular sport in Japan ?", "label": "entity"}
+{"text": "What is the active ingredient in baking soda ?", "label": "entity"}
+{"text": "When was Thomas Jefferson born ?", "label": "number"}
+{"text": "How cold should a refrigerator be ?", "label": "number"}
+{"text": "When was the telephone invented ?", "label": "number"}
+{"text": "What is the most common eye color ?", "label": "entity"}
+{"text": "Where was the first golf course in the United States ?", "label": "location"}
+{"text": "What is schizophrenia ?", "label": "description"}
+{"text": "What is angiotensin ?", "label": "description"}
+{"text": "What did Jesse Jackson organize ?", "label": "human"}
+{"text": "What is New York 's state bird ?", "label": "entity"}
+{"text": "What is the National Park in Utah ?", "label": "location"}
+{"text": "What is Susan B. Anthony 's birthday ?", "label": "number"}
+{"text": "In which state would you find the Catskill Mountains ?", "label": "location"}
+{"text": "What do you call a word that is spelled the same backwards and forwards ?", "label": "entity"}
+{"text": "What are pediatricians ?", "label": "description"}
+{"text": "What chain store is headquartered in Bentonville , Arkansas ?", "label": "human"}
+{"text": "What are solar cells ?", "label": "description"}
+{"text": "What is compounded interest ?", "label": "description"}
+{"text": "What are capers ?", "label": "description"}
+{"text": "What is an antigen ?", "label": "description"}
+{"text": "What currency does Luxembourg use ?", "label": "entity"}
+{"text": "What is the population of Venezuela ?", "label": "number"}
+{"text": "What type of polymer is used for bulletproof vests ?", "label": "entity"}
+{"text": "What currency does Argentina use ?", "label": "entity"}
+{"text": "What is a thermometer ?", "label": "description"}
+{"text": "What Canadian city has the largest population ?", "label": "location"}
+{"text": "What color are crickets ?", "label": "entity"}
+{"text": "Which country gave New York the Statue of Liberty ?", "label": "location"}
+{"text": "What was the name of the first U.S. satellite sent into space ?", "label": "entity"}
+{"text": "What precious stone is a form of pure carbon ?", "label": "entity"}
+{"text": "What kind of gas is in a fluorescent bulb ?", "label": "entity"}
+{"text": "What is rheumatoid arthritis ?", "label": "description"}
+{"text": "What river runs through Rowe , Italy ?", "label": "location"}
+{"text": "What is cerebral palsy ?", "label": "description"}
+{"text": "What city is also known as `` The Gateway to the West '' ?", "label": "location"}
+{"text": "How far away is the moon ?", "label": "number"}
+{"text": "What is the source of natural gas ?", "label": "entity"}
+{"text": "In what spacecraft did U.S. astronaut Alan Shepard make his historic 1961 flight ?", "label": "entity"}
+{"text": "What is pectin ?", "label": "description"}
+{"text": "What is bio-diversity ?", "label": "description"}
+{"text": "What 's the easiest way to remove wallpaper ?", "label": "entity"}
+{"text": "What year did the Titanic start on its journey ?", "label": "number"}
+{"text": "How much of an apple is water ?", "label": "number"}
+{"text": "Who was the 22nd President of the US ?", "label": "human"}
+{"text": "What is the money they use in Zambia ?", "label": "entity"}
+{"text": "How many feet in a mile ?", "label": "number"}
+{"text": "What is the birthstone of October ?", "label": "entity"}
+{"text": "What is e-coli ?", "label": "description"}

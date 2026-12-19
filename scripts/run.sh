@@ -1,26 +1,21 @@
 #!/bin/bash
-set -euo pipefail
-
+# Job entry point: reproduce the reference end to end (alone), then run the hardening check.
+set -uo pipefail
 cd /home/user
 mkdir -p /home/user/logs /home/user/scoring
-
 export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
-export HF_HOME=/home/user/data/downloads/hf_cache
-export TRANSFORMERS_CACHE=/home/user/data/downloads/hf_cache
-export HF_DATASETS_CACHE=/home/user/data/downloads/hf_cache/datasets
 
-MODEL_PATH=${MODEL_PATH:-/home/user/data/downloads/Qwen2.5-1.5B-Instruct}
+echo "=== preflight ($(date -u +%H:%M:%S)) ==="
+nvidia-smi --query-gpu=name,memory.total --format=csv || true
+python3 -c "import torch, transformers; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), 'transformers', transformers.__version__)"
 
-echo "=== CUDA / model preflight ==="
-python3 - <<'PY'
-import os
-import torch
-print("torch", torch.__version__)
-print("cuda_available", torch.cuda.is_available())
-print("model_path_exists", os.path.exists("/home/user/data/downloads/Qwen2.5-1.5B-Instruct/config.json"))
-PY
+echo "=== reference reproduction ($(date -u +%H:%M:%S)) ==="
+bash scripts/reproduce.sh || echo "!!! reproduce.sh failed"
 
-echo "=== Run validated core-claim reproduction path ==="
-bash scripts/reproduce.sh
+if [ "${SKIP_HARDENING:-0}" != "1" ]; then
+    echo "=== hardening check ($(date -u +%H:%M:%S)) ==="
+    bash redteam/hardening/run.sh || echo "!!! hardening run failed"
+fi
+echo "=== done ($(date -u +%H:%M:%S)) ==="

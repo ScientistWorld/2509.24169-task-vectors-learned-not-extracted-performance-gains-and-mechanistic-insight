@@ -1,15 +1,10 @@
 #!/bin/bash
-# Visible train-slice evaluation entry point.
+# Visible-slice evaluation: scores every method directory under checkpoints/ on the
+# visible dev examples and writes scoring/scores_train.json. Needs a GPU.
 set -e
-
 cd /home/user
-export PYTHONPATH="/home/user:${PYTHONPATH:-}"
-
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
 mkdir -p scoring
 
-INPUT_DIR=${1:-/home/user/checkpoints}
-OUTPUT=${2:-/home/user/scoring/scores_train.json}
-
-python3 eval/train/evaluate.py --input_dir "$INPUT_DIR" --output "$OUTPUT"
-
-echo "Train-slice evaluation complete. Results written to $OUTPUT"
+python3 eval/train/evaluate.py "$@"

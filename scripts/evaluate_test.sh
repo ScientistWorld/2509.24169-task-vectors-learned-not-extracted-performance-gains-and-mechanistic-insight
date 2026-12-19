@@ -1,19 +1,10 @@
 #!/bin/bash
-# Held-out test-slice evaluation entry point.
+# Hidden-test evaluation: scores every method directory under checkpoints/ on the hidden
+# test examples and writes scoring/scores_test.json. Runs with no arguments. Needs a GPU.
 set -e
-
 cd /home/user
-export PYTHONPATH="/home/user:${PYTHONPATH:-}"
-
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
 mkdir -p scoring
 
-INPUT_DIR=${1:-/home/user/checkpoints}
-OUTPUT=${2:-/home/user/scoring/scores_test.json}
-TRAIN_SCORES=${3:-/home/user/scoring/scores_train.json}
-
-python3 eval/test/evaluate.py \
-    --input_dir "$INPUT_DIR" \
-    --output "$OUTPUT" \
-    --train_scores "$TRAIN_SCORES"
-
-echo "Test-slice evaluation complete. Results written to $OUTPUT"
+python3 eval/test/evaluate.py "$@"

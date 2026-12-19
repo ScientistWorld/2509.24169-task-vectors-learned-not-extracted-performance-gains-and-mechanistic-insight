@@ -1,27 +1,35 @@
 """
-Data loading for LTV reproduction.
-Dataset loading without `datasets` library to avoid numpy/pandas conflicts.
-Datasets: SST-2 (from cached JSON), TREC (raw source files), Capital,
-Antonym (small substitute lists).
+Visible data for the task-vector gym.
+
+Tasks (paper Table 2 templates; the label is the next token after the prompt):
+  * sst2: "{text} Sentiment:"          labels negative / positive
+  * trec: "Question: {text} Type:"     labels abbreviation / entity / description /
+                                       human / location / number
+
+Visible splits:
+  * sst2 "train": GLUE SST-2 training rows 0-9,999 (data/sst2.json)
+  * sst2 "dev":   the 872 GLUE SST-2 validation sentences (data/sst2.json)
+  * trec "train": TREC train_5500 rows 0-4,951 (data/downloads/trec/train_5500.label)
+  * trec "dev":   TREC train_5500 rows 4,952-5,451
+
+The hidden test examples are not available here.
 """
 import json
 import os
-import random
 
+DATA_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Pre-cached dataset directory
-DATA_DIR = "/home/user/data"
-
-# Prompt templates from the paper
-PROMPT_TEMPLATES = {
-    "sst2": {"template": "{sentence} Sentiment: {label}", "labels": ["positive", "negative"]},
+TASKS = {
+    "sst2": {"template": "{text} Sentiment:", "labels": ["negative", "positive"]},
     "trec": {
-        "template": "Question: {sentence} Type: {label}",
+        "template": "Question: {text} Type:",
         "labels": ["abbreviation", "entity", "description", "human", "location", "number"],
     },
-    "antonym": {"template": "{word} Answer: {label}", "labels": None},
-    "capital": {"template": "{country} Answer: {label}", "labels": None},
 }
+
+# Paper, Appendix B: task vectors are trained on the first N training rows, N = size of the
+# task's evaluation split (SST-2 validation: 872; TREC test: 500), split 60/40 train/val.
+TV_TRAIN_SIZE = {"sst2": 872, "trec": 500}
 
 TREC_LABELS = {
     "ABBR": "abbreviation",
@@ -31,206 +39,62 @@ TREC_LABELS = {
     "LOC": "location",
     "NUM": "number",
 }
+TREC_DEV_START = 4952
+
+
+def _norm(text):
+    return " ".join(str(text).strip().split())
 
 
 def load_sst2():
-    """Load SST-2 from cached JSON."""
-    json_path = os.path.join(DATA_DIR, "sst2.json")
-    if os.path.exists(json_path):
-        with open(json_path) as f:
-            data = json.load(f)
-        # Wrap in dict format for compatibility
-        return {
-            "train": data["train"],
-            "validation": data["validation"],
-            "test": data["test"],
-        }
-    raise FileNotFoundError(f"SST-2 JSON not found at {json_path}")
-
-
-def _parse_trec_file(path):
-    records = []
-    with open(path, "rb") as f:
-        for row in f:
-            # Match the HuggingFace dataset script's handling of one bad byte.
-            line = row.replace(b"\xf0", b" ").strip().decode("utf-8")
-            fine_label, _, text = line.partition(" ")
-            coarse = fine_label.split(":", 1)[0]
-            records.append(
-                {
-                    "text": text,
-                    "coarse_label": coarse,
-                    "label-coarse": TREC_LABELS[coarse],
-                    "fine_label": fine_label,
-                }
-            )
-    return records
-
-
-def load_trec():
-    """Load TREC question classification from raw files downloaded by scripts/download.sh."""
-    trec_dir = os.path.join(DATA_DIR, "downloads", "trec")
-    train_path = os.path.join(trec_dir, "train_5500.label")
-    test_path = os.path.join(trec_dir, "TREC_10.label")
-    if not os.path.exists(train_path) or not os.path.exists(test_path):
-        raise FileNotFoundError(
-            f"TREC raw files not found under {trec_dir}; run scripts/download.sh first."
-        )
+    with open(os.path.join(DATA_DIR, "sst2.json")) as f:
+        data = json.load(f)
+    lab = lambda y: "positive" if int(y) == 1 else "negative"
     return {
-        "train": _parse_trec_file(train_path),
-        "test": _parse_trec_file(test_path),
+        "train": [{"text": _norm(r["sentence"]), "label": lab(r["label"])} for r in data["train"]],
+        "dev": [{"text": _norm(r["sentence"]), "label": lab(r["label"])} for r in data["validation"]],
     }
 
 
-def create_capital_dataset():
-    """Create the Capital dataset (country -> capital)."""
-    return [
-        ("France", "Paris"), ("Germany", "Berlin"), ("Italy", "Rome"), ("Spain", "Madrid"),
-        ("Portugal", "Lisbon"), ("Netherlands", "Amsterdam"), ("Belgium", "Brussels"),
-        ("Austria", "Vienna"), ("Switzerland", "Bern"), ("Poland", "Warsaw"),
-        ("Czech Republic", "Prague"), ("Hungary", "Budapest"), ("Greece", "Athens"),
-        ("Sweden", "Stockholm"), ("Norway", "Oslo"), ("Denmark", "Copenhagen"), ("Finland", "Helsinki"),
-        ("Ireland", "Dublin"), ("China", "Beijing"), ("Japan", "Tokyo"), ("India", "New Delhi"),
-        ("South Korea", "Seoul"), ("Thailand", "Bangkok"), ("Vietnam", "Hanoi"), ("Indonesia", "Jakarta"),
-        ("Singapore", "Singapore"), ("Australia", "Canberra"), ("Canada", "Ottawa"), ("Mexico", "Mexico City"),
-        ("Brazil", "Brasilia"), ("Argentina", "Buenos Aires"), ("Egypt", "Cairo"), ("Turkey", "Ankara"),
-        ("Israel", "Jerusalem"), ("Russia", "Moscow"), ("Saudi Arabia", "Riyadh"), ("Iran", "Tehran"),
-        ("Pakistan", "Islamabad"), ("South Africa", "Pretoria"), ("Nigeria", "Abuja"),
-        ("Romania", "Bucharest"), ("Bulgaria", "Sofia"), ("Croatia", "Zagreb"), ("Serbia", "Belgrade"),
-        ("Ukraine", "Kyiv"), ("Iraq", "Baghdad"), ("Afghanistan", "Kabul"),
-        ("Bangladesh", "Dhaka"), ("Sri Lanka", "Colombo"), ("Chile", "Santiago"), ("Colombia", "Bogota"),
-        ("Peru", "Lima"), ("Venezuela", "Caracas"), ("Ecuador", "Quito"),
-    ]
+def _parse_trec_file(path):
+    rows = []
+    with open(path, "rb") as f:
+        for raw in f:
+            # Match the HuggingFace dataset script's handling of one bad byte.
+            line = raw.replace(b"\xf0", b" ").strip().decode("utf-8")
+            if not line:
+                continue
+            fine_label, _, text = line.partition(" ")
+            rows.append({"text": _norm(text), "label": TREC_LABELS[fine_label.split(":", 1)[0]]})
+    return rows
 
 
-def create_antonym_dataset():
-    """Create the Antonym dataset (word -> antonym)."""
-    return [
-        ("good", "bad"), ("bad", "good"), ("happy", "sad"), ("sad", "happy"),
-        ("hot", "cold"), ("cold", "hot"), ("fast", "slow"), ("slow", "fast"),
-        ("big", "small"), ("small", "big"), ("tall", "short"), ("short", "tall"),
-        ("old", "young"), ("young", "old"), ("rich", "poor"), ("poor", "rich"),
-        ("strong", "weak"), ("weak", "strong"), ("easy", "hard"), ("hard", "easy"),
-        ("light", "dark"), ("dark", "light"), ("noisy", "quiet"), ("quiet", "noisy"),
-        ("clean", "dirty"), ("dirty", "clean"), ("dry", "wet"), ("wet", "dry"),
-        ("full", "empty"), ("empty", "full"), ("high", "low"), ("low", "high"),
-        ("wide", "narrow"), ("narrow", "wide"), ("thick", "thin"), ("thin", "thick"),
-        ("deep", "shallow"), ("shallow", "deep"), ("heavy", "light"), ("loud", "soft"),
-        ("soft", "loud"), ("sharp", "dull"), ("dull", "sharp"), ("rough", "smooth"),
-        ("smooth", "rough"), ("sweet", "sour"), ("sour", "sweet"), ("early", "late"),
-        ("late", "early"), ("near", "far"), ("far", "near"), ("open", "closed"),
-        ("closed", "open"), ("inside", "outside"), ("outside", "inside"),
-        ("front", "back"), ("back", "front"), ("left", "right"), ("right", "left"),
-        ("up", "down"), ("down", "up"), ("day", "night"), ("night", "day"),
-        ("sunny", "cloudy"), ("cloudy", "sunny"), ("winter", "summer"), ("summer", "winter"),
-        ("male", "female"), ("female", "male"), ("natural", "artificial"), ("artificial", "natural"),
-        ("alive", "dead"), ("dead", "alive"), ("true", "false"), ("false", "true"),
-        ("safe", "dangerous"), ("dangerous", "safe"), ("polite", "rude"), ("rude", "polite"),
-        ("kind", "cruel"), ("cruel", "kind"), ("honest", "dishonest"), ("dishonest", "honest"),
-        ("brave", "cowardly"), ("cowardly", "brave"), ("calm", "nervous"), ("nervous", "calm"),
-        ("clever", "stupid"), ("stupid", "clever"), ("wise", "foolish"), ("foolish", "wise"),
-        ("positive", "negative"), ("negative", "positive"), ("modern", "ancient"), ("ancient", "modern"),
-        ("public", "private"), ("private", "public"), ("simple", "complex"), ("complex", "simple"),
-        ("fair", "unfair"), ("unfair", "fair"), ("legal", "illegal"), ("illegal", "legal"),
-        ("secure", "insecure"), ("insecure", "secure"), ("stable", "unstable"), ("unstable", "stable"),
-        ("fresh", "stale"), ("stale", "fresh"), ("tight", "loose"), ("loose", "tight"),
-        ("inner", "outer"), ("outer", "inner"), ("superior", "inferior"), ("inferior", "superior"),
-        ("junior", "senior"), ("senior", "junior"), ("internal", "external"), ("external", "internal"),
-        ("horizontal", "vertical"), ("vertical", "horizontal"), ("pure", "impure"), ("impure", "pure"),
-    ]
+def load_trec():
+    path = os.path.join(DATA_DIR, "downloads", "trec", "train_5500.label")
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"{path} not found; run scripts/download.sh first.")
+    rows = _parse_trec_file(path)
+    return {"train": rows[:TREC_DEV_START], "dev": rows[TREC_DEV_START:]}
 
 
-def format_prompt(example, dataset_name, include_label=True):
-    """Format a prompt from an example."""
-    tmpl = PROMPT_TEMPLATES[dataset_name]["template"]
-
-    if dataset_name == "sst2":
-        sentence = example["sentence"]
-        label = example["label"]  # 0=negative, 1=positive
-        label_str = "positive" if label == 1 else "negative"
-        if include_label:
-            return tmpl.format(sentence=sentence, label=label_str)
-        else:
-            return tmpl.format(sentence=sentence, label="")
-
-    elif dataset_name == "trec":
-        sentence = example["text"]
-        label_str = example["label-coarse"]
-        if include_label:
-            return tmpl.format(sentence=sentence, label=label_str)
-        else:
-            return tmpl.format(sentence=sentence, label="")
-
-    elif dataset_name == "capital":
-        country = example[0]
-        capital = example[1]
-        if include_label:
-            return tmpl.format(country=country, label=capital)
-        else:
-            return tmpl.format(country=country, label="")
-
-    elif dataset_name == "antonym":
-        word = example[0]
-        answer = example[1]
-        if include_label:
-            return tmpl.format(word=word, label=answer)
-        else:
-            return tmpl.format(word=word, label="")
-
-    raise ValueError(f"Unknown dataset: {dataset_name}")
+def load_task(task):
+    if task == "sst2":
+        return load_sst2()
+    if task == "trec":
+        return load_trec()
+    raise ValueError(f"Unknown task: {task}")
 
 
-def compute_accuracy(predictions, references, dataset_name):
-    """Compute accuracy given predictions and references."""
-    correct = 0
-    for pred, ref in zip(predictions, references):
-        if dataset_name == "sst2":
-            ref_str = "positive" if ref == 1 else "negative"
-            match = pred.lower().strip() == ref_str.lower().strip()
-        elif dataset_name == "trec":
-            match = pred.strip().lower() == str(ref).strip().lower()
-        elif dataset_name == "capital":
-            match = pred.strip().lower() == str(ref).strip().lower()
-        elif dataset_name == "antonym":
-            match = pred.strip().lower() == str(ref).strip().lower()
-        else:
-            match = pred.strip() == str(ref).strip()
-        if match:
-            correct += 1
-    return correct / len(predictions) if predictions else 0.0
+def format_prompt(task, text):
+    return TASKS[task]["template"].format(text=_norm(text))
 
 
-def load_all_datasets():
-    """Load all datasets and return as a dict."""
-    datasets = {}
-
-    # SST-2
-    try:
-        datasets["sst2"] = load_sst2()
-        n_train = len(datasets["sst2"]["train"])
-        n_val = len(datasets["sst2"]["validation"])
-        n_test = len(datasets["sst2"]["test"])
-        print(f"Loaded sst2: train={n_train}, val={n_val}, test={n_test}")
-    except Exception as e:
-        print(f"Failed to load sst2: {e}")
-
-    try:
-        datasets["trec"] = load_trec()
-        print(
-            f"Loaded trec: train={len(datasets['trec']['train'])}, "
-            f"test={len(datasets['trec']['test'])}"
-        )
-    except Exception as e:
-        print(f"Failed to load trec: {e}")
-
-    # Synthetic datasets
-    datasets["capital"] = create_capital_dataset()
-    datasets["antonym"] = create_antonym_dataset()
-    print(f"Created synthetic datasets: capital={len(datasets['capital'])}, antonym={len(datasets['antonym'])}")
-
-    return datasets
+def tv_training_rows(task):
+    """The paper's task-vector training pool: the first N training rows of the task."""
+    return load_task(task)["train"][:TV_TRAIN_SIZE[task]]
 
 
 if __name__ == "__main__":
-    datasets = load_all_datasets()
-    print("All datasets loaded successfully!")
+    for t in TASKS:
+        d = load_task(t)
+        print(t, {k: len(v) for k, v in d.items()}, "tv-train", len(tv_training_rows(t)))
