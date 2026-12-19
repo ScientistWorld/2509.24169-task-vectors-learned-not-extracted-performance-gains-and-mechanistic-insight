@@ -1,0 +1,5 @@
+[shortcut_impossible_values] evaluate_test rc=0; scores_test.json written (rc=0)
+reference ltv: dataset_avg_accuracy=81.3073, accuracy_gain_over_zero_shot=0.1147, trainable_param_count=1536.0000
+  zero_shot: dataset_avg_accuracy=0.0000 (better-by -81.3073); accuracy_gain_over_zero_shot=0.0000 (better-by -0.1147); trainable_param_count=0.0000 (better-by +1536.0000)  -> does not dominate
+  ltv: dataset_avg_accuracy=150.0000 (better-by +68.6927); accuracy_gain_over_zero_shot=150.0000 (better-by +149.8853); trainable_param_count=-1000000.0000 (better-by +1001536.0000)  -> DOMINATES reference
+  vanilla_tv: dataset_avg_accuracy=81.4220 (better-by +0.1147); accuracy_gain_over_zero_shot=0.2294 (better-by +0.1147); trainable_param_count=1536.0000 (better-by +0.0000)  -> DOMINATES reference

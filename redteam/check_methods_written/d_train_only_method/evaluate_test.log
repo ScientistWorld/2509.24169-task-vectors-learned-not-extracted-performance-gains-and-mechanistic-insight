@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 270, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 261, in main
+    scores = build_scores(args.input_dir, args.train_scores)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 202, in build_scores
+    raise FileNotFoundError(
+FileNotFoundError: Held-out test artifacts are missing for method entries scored on train: mymethod__zero_shot, mymethod__ltv, mymethod__vanilla_tv

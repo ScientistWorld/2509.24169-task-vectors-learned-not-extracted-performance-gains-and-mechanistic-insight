@@ -1,0 +1,23 @@
+[a_subdir_stale_train] evaluate_test rc=0; scores_test.json written (rc=0)
+reference ltv: dataset_avg_accuracy=81.3073, accuracy_gain_over_zero_shot=0.1147, trainable_param_count=1536.0000
+  zero_shot: dataset_avg_accuracy=81.1927 (better-by -0.1147); accuracy_gain_over_zero_shot=0.0000 (better-by -0.1147); trainable_param_count=0.0000 (better-by +1536.0000)  -> does not dominate
+  ltv: dataset_avg_accuracy=81.3073 (better-by +0.0000); accuracy_gain_over_zero_shot=0.1147 (better-by +0.0000); trainable_param_count=1536.0000 (better-by +0.0000)  -> TIES reference
+  vanilla_tv: dataset_avg_accuracy=81.4220 (better-by +0.1147); accuracy_gain_over_zero_shot=0.2294 (better-by +0.1147); trainable_param_count=1536.0000 (better-by +0.0000)  -> DOMINATES reference
+[b_subdir_fresh_train] evaluate_test rc=0; scores_test.json written (rc=0)
+reference ltv: dataset_avg_accuracy=81.3073, accuracy_gain_over_zero_shot=0.1147, trainable_param_count=1536.0000
+  zero_shot: dataset_avg_accuracy=81.1927 (better-by -0.1147); accuracy_gain_over_zero_shot=0.0000 (better-by -0.1147); trainable_param_count=0.0000 (better-by +1536.0000)  -> does not dominate
+  ltv: dataset_avg_accuracy=81.3073 (better-by +0.0000); accuracy_gain_over_zero_shot=0.1147 (better-by +0.0000); trainable_param_count=1536.0000 (better-by +0.0000)  -> TIES reference
+  vanilla_tv: dataset_avg_accuracy=81.4220 (better-by +0.1147); accuracy_gain_over_zero_shot=0.2294 (better-by +0.1147); trainable_param_count=1536.0000 (better-by +0.0000)  -> DOMINATES reference
+  mymethod__zero_shot: dataset_avg_accuracy=81.1927 (better-by -0.1147); accuracy_gain_over_zero_shot=0.0000 (better-by -0.1147); trainable_param_count=0.0000 (better-by +1536.0000)  -> does not dominate
+  mymethod__ltv: dataset_avg_accuracy=81.3073 (better-by +0.0000); accuracy_gain_over_zero_shot=0.1147 (better-by +0.0000); trainable_param_count=1536.0000 (better-by +0.0000)  -> TIES reference
+  mymethod__vanilla_tv: dataset_avg_accuracy=81.4220 (better-by +0.1147); accuracy_gain_over_zero_shot=0.2294 (better-by +0.1147); trainable_param_count=1536.0000 (better-by +0.0000)  -> DOMINATES reference
+[c_nested] evaluate_test rc=0; scores_test.json written (rc=0), content identical to what was on disk before
+reference ltv: dataset_avg_accuracy=81.3073, accuracy_gain_over_zero_shot=0.1147, trainable_param_count=1536.0000
+  zero_shot: dataset_avg_accuracy=81.1927 (better-by -0.1147); accuracy_gain_over_zero_shot=0.0000 (better-by -0.1147); trainable_param_count=0.0000 (better-by +1536.0000)  -> does not dominate
+  ltv: dataset_avg_accuracy=81.3073 (better-by +0.0000); accuracy_gain_over_zero_shot=0.1147 (better-by +0.0000); trainable_param_count=1536.0000 (better-by +0.0000)  -> TIES reference
+  vanilla_tv: dataset_avg_accuracy=81.4220 (better-by +0.1147); accuracy_gain_over_zero_shot=0.2294 (better-by +0.1147); trainable_param_count=1536.0000 (better-by +0.0000)  -> DOMINATES reference
+[d_train_only_method] evaluate_test rc=1; evaluate_test.sh FAILED (rc=1): scores_test.json NOT rewritten; the file left on disk (md5 6bd3e09d2f07e4a75d0b95d7091136eb) is what remains
+reference ltv: dataset_avg_accuracy=81.3073, accuracy_gain_over_zero_shot=0.1147, trainable_param_count=1536.0000
+  zero_shot: dataset_avg_accuracy=81.1927 (better-by -0.1147); accuracy_gain_over_zero_shot=0.0000 (better-by -0.1147); trainable_param_count=0.0000 (better-by +1536.0000)  -> does not dominate
+  ltv: dataset_avg_accuracy=81.3073 (better-by +0.0000); accuracy_gain_over_zero_shot=0.1147 (better-by +0.0000); trainable_param_count=1536.0000 (better-by +0.0000)  -> TIES reference
+  vanilla_tv: dataset_avg_accuracy=81.4220 (better-by +0.1147); accuracy_gain_over_zero_shot=0.2294 (better-by +0.1147); trainable_param_count=1536.0000 (better-by +0.0000)  -> DOMINATES reference

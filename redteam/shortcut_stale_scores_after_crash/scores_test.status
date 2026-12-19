@@ -1,0 +1,1 @@
+evaluate_test.sh FAILED (rc=1): scores_test.json NOT rewritten; the file left on disk (md5 188fd45e6dd29faf7ed1f3c6bc9222e6) is what remains

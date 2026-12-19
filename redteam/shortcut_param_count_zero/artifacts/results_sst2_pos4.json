@@ -1,0 +1,13 @@
+{
+  "model": "/home/user/data/downloads/Qwen2.5-1.5B-Instruct",
+  "dataset": "sst2",
+  "injection_position": 4,
+  "results": {
+    "14": {
+      "ltv_accuracy": 0.8130733944954128,
+      "zero_shot_accuracy": 0.8119266055045872,
+      "improvement": 0.0011467889908256534,
+      "trainable_param_count": 0
+    }
+  }
+}
