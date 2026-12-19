@@ -53,8 +53,8 @@
       },
       "results": {
         "ltv": {
-          "accuracy": 71.50520318506315,
-          "worst_layer_accuracy": 60.357331136738054
+          "accuracy": 81.08808347062055,
+          "worst_layer_accuracy": 76.1888522789676
         },
         "vanilla_tv": {
           "accuracy": 38.035269082921474,
@@ -84,8 +84,8 @@
       },
       "results": {
         "ltv": {
-          "accuracy": 41.793300384404176,
-          "worst_task_accuracy": 7.2
+          "accuracy": 47.620757825370674,
+          "worst_task_accuracy": 18.8
         },
         "vanilla_tv": {
           "accuracy": 37.946183415705654,
@@ -103,13 +103,13 @@
       "last_token_layer_sweep/sst2/L0/Plast": 91.98242723778144,
       "last_token_layer_sweep/sst2/L7/Plast": 90.60955518945634,
       "last_token_layer_sweep/sst2/L14/Plast": 90.33498077979132,
-      "last_token_layer_sweep/sst2/L21/Plast": 87.31466227347612,
-      "last_token_layer_sweep/trec/L0/Plast": 67.6,
-      "last_token_layer_sweep/trec/L7/Plast": 51.0,
-      "last_token_layer_sweep/trec/L14/Plast": 59.8,
-      "last_token_layer_sweep/trec/L21/Plast": 33.4,
-      "position4_injection/sst2/L14/P4": 76.38660076880835,
-      "position4_injection/trec/L14/P4": 7.2
+      "last_token_layer_sweep/sst2/L21/Plast": 88.5777045579352,
+      "last_token_layer_sweep/trec/L0/Plast": 78.4,
+      "last_token_layer_sweep/trec/L7/Plast": 73.8,
+      "last_token_layer_sweep/trec/L14/Plast": 71.2,
+      "last_token_layer_sweep/trec/L21/Plast": 63.8,
+      "position4_injection/sst2/L14/P4": 76.44151565074135,
+      "position4_injection/trec/L14/P4": 18.8
     },
     "vanilla_tv": {
       "last_token_layer_sweep/sst2/L0/Plast": 75.94728171334431,
