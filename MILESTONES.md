@@ -81,4 +81,4 @@
 - Hardening checks are in `HARDENING.md` (better and weaker variants, shortcuts, malformed artifacts, fail-closed behaviour).
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`: the layer-sweep core claim and the position-4 flexibility claim are reproduced on SST-2 + TREC with Qwen2.5-1.5B. The secondary (mechanistic) claims are not attempted.
+- Completed at milestone `core_claim`.
