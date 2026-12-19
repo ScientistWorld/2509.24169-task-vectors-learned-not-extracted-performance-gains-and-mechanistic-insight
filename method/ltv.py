@@ -12,13 +12,18 @@ Appendix B training procedure:
     train / validation;
   * AdamW, lr = 1e-3, weight decay = 0.01;
   * up to 10 epochs, each on 100 examples sampled from the train part;
-  * early stopping with patience 2 on validation accuracy, keeping the best theta.
+  * early stopping with patience 2 on validation performance, keeping the theta with the
+    best validation accuracy.
 
 Accuracy is the paper's exact-match accuracy: the model's own greedy next token (over the
 full vocabulary) must be the label's first token.
 
-Details the paper leaves open, fixed here: theta ~ N(0, 0.02^2) at init, batch size 4,
-gradient-norm clipping at 1.0, the frozen model run in float32.
+Details the paper leaves open, fixed here:
+  * one update per sampled example (batch size 1), i.e. 100 updates per epoch;
+  * "validation performance" is validation accuracy, ties broken by lower validation
+    loss (exact-match accuracy is flat at 0 until the label format is learned, and the
+    paper's run does not stop there);
+  * theta ~ N(0, 0.02^2) at init, gradient-norm clipping at 1.0, float32 frozen model.
 """
 import random
 
@@ -177,8 +182,17 @@ def answer_nll(model, tok, prompts, labels, sites):
     return torch.stack(losses).mean()
 
 
+@torch.no_grad()
+def mean_answer_nll(model, tok, prompts, labels, sites, batch_size=32):
+    total = 0.0
+    for start in range(0, len(prompts), batch_size):
+        p, l = prompts[start:start + batch_size], labels[start:start + batch_size]
+        total += float(answer_nll(model, tok, p, l, sites)) * len(p)
+    return total / max(1, len(prompts))
+
+
 def train_ltv(model, tok, prompts, labels, label_set, site, lr=1e-3, weight_decay=0.01,
-              epochs=10, patience=2, batch_size=4, samples_per_epoch=100, init_std=0.02,
+              epochs=10, patience=2, batch_size=1, samples_per_epoch=100, init_std=0.02,
               seed=42, verbose=True):
     """Train one LTV for one (layer, position) site. Returns (theta as float32 numpy, log)."""
     device = model_device(model)
@@ -193,7 +207,7 @@ def train_ltv(model, tok, prompts, labels, label_set, site, lr=1e-3, weight_deca
 
     theta = (torch.randn(hidden_size(model), generator=gen) * init_std).to(device).requires_grad_(True)
     opt = torch.optim.AdamW([theta], lr=lr, weight_decay=weight_decay)
-    best_acc, best_theta, bad, log = -1.0, theta.detach().clone(), 0, []
+    best_perf, best_theta, bad, log = (-1.0, float("-inf")), theta.detach().clone(), 0, []
     for epoch in range(epochs):
         sample = rng.sample(train_idx, min(samples_per_epoch, len(train_idx)))
         total = 0.0
@@ -205,19 +219,21 @@ def train_ltv(model, tok, prompts, labels, label_set, site, lr=1e-3, weight_deca
             torch.nn.utils.clip_grad_norm_([theta], 1.0)
             opt.step()
             total += float(loss) * len(b)
-        val_acc = exact_match_accuracy(model, tok, val_prompts, val_labels, label_set,
-                                       sites={site: theta.detach()})
+        val_sites = {site: theta.detach()}
+        val_acc = exact_match_accuracy(model, tok, val_prompts, val_labels, label_set, sites=val_sites)
+        val_loss = mean_answer_nll(model, tok, val_prompts, val_labels, val_sites)
         log.append({"epoch": epoch + 1, "train_loss": total / len(sample), "val_acc": val_acc,
-                    "theta_norm": float(theta.detach().norm())})
+                    "val_loss": val_loss, "theta_norm": float(theta.detach().norm())})
         if verbose:
             print(f"    epoch {epoch + 1}: loss={total / len(sample):.4f} val_acc={val_acc:.4f} "
-                  f"|theta|={float(theta.detach().norm()):.2f}", flush=True)
-        if val_acc > best_acc:
-            best_acc, best_theta, bad = val_acc, theta.detach().clone(), 0
+                  f"val_loss={val_loss:.4f} |theta|={float(theta.detach().norm()):.2f}", flush=True)
+        perf = (val_acc, -val_loss)
+        if perf > best_perf:
+            best_perf, best_theta, bad = perf, theta.detach().clone(), 0
         else:
             bad += 1
             if bad >= patience:
                 if verbose:
                     print(f"    early stop after epoch {epoch + 1}", flush=True)
                 break
-    return best_theta.float().cpu().numpy().astype(np.float32), {"best_val_acc": best_acc, "epochs": log}
+    return best_theta.float().cpu().numpy().astype(np.float32), {"best_val_acc": best_perf[0], "epochs": log}

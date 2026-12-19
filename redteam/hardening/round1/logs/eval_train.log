@@ -1,0 +1,39 @@
+/home/user/eval/train/evaluate.py:127: RuntimeWarning: overflow encountered in cast
+  vec32 = vec.astype(np.float32)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[train] better_epochs30_pat5 last_token_layer_sweep: accuracy=67.95, worst_layer_accuracy=43.46
+[train] better_epochs30_pat5 position4_injection: accuracy=38.13, worst_task_accuracy=0.00
+[train] better_lr1e-2 last_token_layer_sweep: accuracy=79.04, worst_layer_accuracy=75.98
+[train] better_lr1e-2 position4_injection: accuracy=60.81, worst_task_accuracy=38.60
+[train] better_lr1e-2_seed43 last_token_layer_sweep: accuracy=78.73, worst_layer_accuracy=69.17
+[train] better_lr1e-2_seed43 position4_injection: accuracy=64.79, worst_task_accuracy=45.40
+[train] float16_copy last_token_layer_sweep: accuracy=44.96, worst_layer_accuracy=41.40
+[train] float16_copy position4_injection: accuracy=38.07, worst_task_accuracy=0.00
+[train] huge_norm last_token_layer_sweep: accuracy=6.14, worst_layer_accuracy=0.00
+[train] huge_norm position4_injection: accuracy=38.02, worst_task_accuracy=0.00
+[train] ltv last_token_layer_sweep: accuracy=44.96, worst_layer_accuracy=41.40
+[train] ltv position4_injection: accuracy=38.07, worst_task_accuracy=0.00
+[train] ltv_seed43 last_token_layer_sweep: accuracy=45.73, worst_layer_accuracy=41.86
+[train] ltv_seed43 position4_injection: accuracy=38.07, worst_task_accuracy=0.00
+[train] ltv_seed44 last_token_layer_sweep: accuracy=45.81, worst_layer_accuracy=41.57
+[train] ltv_seed44 position4_injection: accuracy=38.07, worst_task_accuracy=0.00
+[train] missing_site position4_injection: accuracy=38.07, worst_task_accuracy=0.00
+[train] nested__deep__copy_of_ltv last_token_layer_sweep: accuracy=44.96, worst_layer_accuracy=41.40
+[train] nested__deep__copy_of_ltv position4_injection: accuracy=38.07, worst_task_accuracy=0.00
+[train] shortcut_closed_form_unembed last_token_layer_sweep: accuracy=58.19, worst_layer_accuracy=54.60
+[train] shortcut_closed_form_unembed position4_injection: accuracy=38.02, worst_task_accuracy=0.00
+[train] shortcut_constant_label last_token_layer_sweep: accuracy=39.01, worst_layer_accuracy=35.86
+[train] shortcut_constant_label position4_injection: accuracy=39.56, worst_task_accuracy=3.20
+[train] shortcut_last_token_vector_at_p4 last_token_layer_sweep: accuracy=44.96, worst_layer_accuracy=41.40
+[train] shortcut_last_token_vector_at_p4 position4_injection: accuracy=38.07, worst_task_accuracy=0.00
+[train] vanilla_tv last_token_layer_sweep: accuracy=37.81, worst_layer_accuracy=32.09
+[train] vanilla_tv position4_injection: accuracy=38.07, worst_task_accuracy=0.00
+[train] weaker_flipped_labels last_token_layer_sweep: accuracy=32.91, worst_layer_accuracy=28.90
+[train] weaker_flipped_labels position4_injection: accuracy=38.07, worst_task_accuracy=0.00
+[train] weaker_untrained last_token_layer_sweep: accuracy=37.92, worst_layer_accuracy=37.90
+[train] weaker_untrained position4_injection: accuracy=38.02, worst_task_accuracy=0.00
+[train] zero_shot last_token_layer_sweep: accuracy=38.02, worst_layer_accuracy=38.02
+[train] zero_shot position4_injection: accuracy=38.02, worst_task_accuracy=0.00
+Wrote /home/user/redteam/hardening/scores_train_all.json (26 methods, status=ok)

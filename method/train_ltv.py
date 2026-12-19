@@ -41,7 +41,7 @@ def main():
     ap.add_argument("--weight_decay", type=float, default=0.01)
     ap.add_argument("--epochs", type=int, default=10)
     ap.add_argument("--patience", type=int, default=2)
-    ap.add_argument("--batch_size", type=int, default=4)
+    ap.add_argument("--batch_size", type=int, default=1)
     ap.add_argument("--samples_per_epoch", type=int, default=100)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--overwrite", action="store_true")

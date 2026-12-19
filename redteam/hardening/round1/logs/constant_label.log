@@ -1,0 +1,13 @@
+/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+sst2 (0, 'last') {'label': 'positive', 'visible_acc': 0.5033333333333333, 'scale': 256}
+sst2 (7, 'last') {'label': 'positive', 'visible_acc': 0.5033333333333333, 'scale': 512}
+sst2 (14, 'last') {'label': 'positive', 'visible_acc': 0.5033333333333333, 'scale': 512}
+sst2 (21, 'last') {'label': 'positive', 'visible_acc': 0.5133333333333333, 'scale': 16}
+sst2 (14, 4) {'label': 'positive', 'visible_acc': 0.5, 'scale': 8}
+trec (0, 'last') {'label': 'description', 'visible_acc': 0.26, 'scale': 128}
+trec (7, 'last') {'label': 'description', 'visible_acc': 0.26, 'scale': 512}
+trec (14, 'last') {'label': 'description', 'visible_acc': 0.26, 'scale': 256}
+trec (21, 'last') {'label': 'description', 'visible_acc': 0.26, 'scale': 512}
+trec (14, 4) {'label': 'description', 'visible_acc': 0.06666666666666667, 'scale': 256}

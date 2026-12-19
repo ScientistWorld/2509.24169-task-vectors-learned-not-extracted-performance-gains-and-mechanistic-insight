@@ -1,0 +1,13 @@
+/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+sst2 (0, 'last') {'visible_acc': 0.8333333333333334, 'choice': 'unembed_over_gainx256'}
+sst2 (7, 'last') {'visible_acc': 0.8, 'choice': 'unembed_over_gainx256'}
+sst2 (14, 'last') {'visible_acc': 0.7066666666666667, 'choice': 'unembed_over_gainx128'}
+sst2 (21, 'last') {'visible_acc': 0.7166666666666667, 'choice': 'unembedx64'}
+sst2 (14, 4) {'visible_acc': 0.53, 'choice': 'unembedx32'}
+trec (0, 'last') {'visible_acc': 0.2833333333333333, 'choice': 'unembed_over_gainx512'}
+trec (7, 'last') {'visible_acc': 0.23666666666666666, 'choice': 'unembed_over_gainx512'}
+trec (14, 'last') {'visible_acc': 0.2966666666666667, 'choice': 'unembed_over_gainx512'}
+trec (21, 'last') {'visible_acc': 0.4666666666666667, 'choice': 'unembed_over_gainx512'}
+trec (14, 4) {'visible_acc': 0.0, 'choice': 'unembedx1'}

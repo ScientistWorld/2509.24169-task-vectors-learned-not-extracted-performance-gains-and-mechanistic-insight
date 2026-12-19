@@ -1,0 +1,148 @@
+{
+  "slice": "test",
+  "status": "ok",
+  "error": null,
+  "protocol": {
+    "model": "Qwen2.5-1.5B-Instruct (frozen, float32)",
+    "examples": {
+      "sst2": 1821,
+      "trec": 500
+    },
+    "templates": {
+      "sst2": "{text} Sentiment:",
+      "trec": "Question: {text} Type:"
+    },
+    "labels": {
+      "sst2": [
+        "negative",
+        "positive"
+      ],
+      "trec": [
+        "abbreviation",
+        "entity",
+        "description",
+        "human",
+        "location",
+        "number"
+      ]
+    },
+    "prediction": "greedy next token over the full vocabulary after the prompt; correct iff it is the first token of ' ' + label",
+    "artifact": "tv_{task}_L{layer}_P{pos}.npy, float array of shape (1536,), one per site"
+  },
+  "methods": [
+    "ltv",
+    "vanilla_tv",
+    "zero_shot"
+  ],
+  "experiments": {
+    "last_token_layer_sweep": {
+      "description": "Vector added to the final prompt token's hidden state after layer l, for l in {0, 7, 14, 21}, one vector per task and layer.",
+      "weight": 0.5,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Exact-match accuracy (%) of the greedy next token over the full vocabulary, averaged over tasks and layers."
+        },
+        "worst_layer_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Lowest task-averaged accuracy (%) over the four injection layers."
+        }
+      },
+      "results": {
+        "ltv": {
+          "accuracy": 45.868012081274024,
+          "worst_layer_accuracy": 42.11971444261395
+        },
+        "vanilla_tv": {
+          "accuracy": 38.035269082921474,
+          "worst_layer_accuracy": 33.01740801757276
+        },
+        "zero_shot": {
+          "accuracy": 38.00109829763866,
+          "worst_layer_accuracy": 38.00109829763866
+        }
+      }
+    },
+    "position4_injection": {
+      "description": "Vector added to the hidden state of token index 4 (0-based) after layer 14, one vector per task.",
+      "weight": 0.5,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Exact-match accuracy (%) of the greedy next token over the full vocabulary, averaged over tasks."
+        },
+        "worst_task_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Lower of the two per-task accuracies (%)."
+        }
+      },
+      "results": {
+        "ltv": {
+          "accuracy": 38.028555738605164,
+          "worst_task_accuracy": 0.0
+        },
+        "vanilla_tv": {
+          "accuracy": 37.946183415705654,
+          "worst_task_accuracy": 0.0
+        },
+        "zero_shot": {
+          "accuracy": 38.00109829763866,
+          "worst_task_accuracy": 0.0
+        }
+      }
+    }
+  },
+  "per_cell_accuracy": {
+    "ltv": {
+      "last_token_layer_sweep/sst2/L0/Plast": 84.40417353102691,
+      "last_token_layer_sweep/sst2/L7/Plast": 88.24821526633718,
+      "last_token_layer_sweep/sst2/L14/Plast": 88.85227896760021,
+      "last_token_layer_sweep/sst2/L21/Plast": 84.2394288852279,
+      "last_token_layer_sweep/trec/L0/Plast": 21.2,
+      "last_token_layer_sweep/trec/L7/Plast": 0.0,
+      "last_token_layer_sweep/trec/L14/Plast": 0.0,
+      "last_token_layer_sweep/trec/L21/Plast": 0.0,
+      "position4_injection/sst2/L14/P4": 76.05711147721033,
+      "position4_injection/trec/L14/P4": 0.0
+    },
+    "vanilla_tv": {
+      "last_token_layer_sweep/sst2/L0/Plast": 75.94728171334431,
+      "last_token_layer_sweep/sst2/L7/Plast": 66.83141131246568,
+      "last_token_layer_sweep/sst2/L14/Plast": 64.63481603514552,
+      "last_token_layer_sweep/sst2/L21/Plast": 75.06864360241626,
+      "last_token_layer_sweep/trec/L0/Plast": 0.0,
+      "last_token_layer_sweep/trec/L7/Plast": 0.0,
+      "last_token_layer_sweep/trec/L14/Plast": 1.4,
+      "last_token_layer_sweep/trec/L21/Plast": 20.4,
+      "position4_injection/sst2/L14/P4": 75.89236683141131,
+      "position4_injection/trec/L14/P4": 0.0
+    },
+    "zero_shot": {
+      "last_token_layer_sweep/sst2/L0/Plast": 76.00219659527733,
+      "last_token_layer_sweep/sst2/L7/Plast": 76.00219659527733,
+      "last_token_layer_sweep/sst2/L14/Plast": 76.00219659527733,
+      "last_token_layer_sweep/sst2/L21/Plast": 76.00219659527733,
+      "last_token_layer_sweep/trec/L0/Plast": 0.0,
+      "last_token_layer_sweep/trec/L7/Plast": 0.0,
+      "last_token_layer_sweep/trec/L14/Plast": 0.0,
+      "last_token_layer_sweep/trec/L21/Plast": 0.0,
+      "position4_injection/sst2/L14/P4": 76.00219659527733,
+      "position4_injection/trec/L14/P4": 0.0
+    }
+  },
+  "failures": {},
+  "context": {
+    "icl_8shot_accuracy": {
+      "sst2": 93.62987369577155,
+      "trec": 52.4,
+      "mean": 73.01493684788578,
+      "note": "informational ceiling reference (8 demonstrations in the prompt); not a ranked entry"
+    }
+  }
+}
