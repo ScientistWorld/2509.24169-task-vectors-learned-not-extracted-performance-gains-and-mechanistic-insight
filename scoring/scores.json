@@ -1,116 +1,148 @@
 {
+  "slice": "train",
+  "status": "ok",
+  "error": null,
+  "protocol": {
+    "model": "Qwen2.5-1.5B-Instruct (frozen, float32)",
+    "examples": {
+      "sst2": 872,
+      "trec": 500
+    },
+    "templates": {
+      "sst2": "{text} Sentiment:",
+      "trec": "Question: {text} Type:"
+    },
+    "labels": {
+      "sst2": [
+        "negative",
+        "positive"
+      ],
+      "trec": [
+        "abbreviation",
+        "entity",
+        "description",
+        "human",
+        "location",
+        "number"
+      ]
+    },
+    "prediction": "greedy next token over the full vocabulary after the prompt; correct iff it is the first token of ' ' + label",
+    "artifact": "tv_{task}_L{layer}_P{pos}.npy, float array of shape (1536,), one per site"
+  },
+  "methods": [
+    "ltv",
+    "vanilla_tv",
+    "zero_shot"
+  ],
   "experiments": {
-    "ltv_layer_sweeping_llama31_8b": {
-      "description": "Scaled reproduction: artifact-scored LTV versus zero-shot at mid-layer last-token injection on Qwen2.5-1.5B-Instruct.",
-      "weight": 1.0,
-      "primary_metric": "dataset_avg_accuracy",
+    "last_token_layer_sweep": {
+      "description": "Vector added to the final prompt token's hidden state after layer l, for l in {0, 7, 14, 21}, one vector per task and layer.",
+      "weight": 0.5,
+      "primary_metric": "accuracy",
       "metrics": {
-        "dataset_avg_accuracy": {
+        "accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Exact-match accuracy (%) of the greedy next token over the full vocabulary, averaged over tasks and layers."
         },
-        "accuracy_gain_over_zero_shot": {
+        "worst_layer_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.7
-        },
-        "trainable_param_count": {
-          "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": 0.5,
+          "description": "Lowest task-averaged accuracy (%) over the four injection layers."
         }
       },
       "results": {
-        "zero_shot": {
-          "dataset_avg_accuracy": 81.19266055045871,
-          "accuracy_gain_over_zero_shot": 0.0,
-          "trainable_param_count": 0.0
-        },
         "ltv": {
-          "dataset_avg_accuracy": 88.18807339449542,
-          "accuracy_gain_over_zero_shot": 6.9954128440366965,
-          "trainable_param_count": 1536
+          "accuracy": 44.96456422018349,
+          "worst_layer_accuracy": 41.39908256880734
         },
         "vanilla_tv": {
-          "dataset_avg_accuracy": 70.41284403669725,
-          "accuracy_gain_over_zero_shot": -10.779816513761464,
-          "trainable_param_count": 1536
+          "accuracy": 37.80871559633027,
+          "worst_layer_accuracy": 32.0940366972477
+        },
+        "zero_shot": {
+          "accuracy": 38.01605504587156,
+          "worst_layer_accuracy": 38.01605504587156
+        }
+      }
+    },
+    "position4_injection": {
+      "description": "Vector added to the hidden state of token index 4 (0-based) after layer 14, one vector per task.",
+      "weight": 0.5,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Exact-match accuracy (%) of the greedy next token over the full vocabulary, averaged over tasks."
+        },
+        "worst_task_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Lower of the two per-task accuracies (%)."
+        }
+      },
+      "results": {
+        "ltv": {
+          "accuracy": 38.07339449541284,
+          "worst_task_accuracy": 0.0
+        },
+        "vanilla_tv": {
+          "accuracy": 38.07339449541284,
+          "worst_task_accuracy": 0.0
+        },
+        "zero_shot": {
+          "accuracy": 38.01605504587156,
+          "worst_task_accuracy": 0.0
         }
       }
     }
   },
-  "per_dataset": {
-    "sst2": {
-      "dataset": "sst2",
-      "layer": 14,
-      "position": -1,
-      "zero_shot": 0.8119266055045872,
-      "ltv": 0.8818807339449541,
-      "improvement": 0.06995412844036697,
-      "trainable_param_count": 1536
+  "per_cell_accuracy": {
+    "ltv": {
+      "last_token_layer_sweep/sst2/L0/Plast": 83.14220183486239,
+      "last_token_layer_sweep/sst2/L7/Plast": 88.18807339449542,
+      "last_token_layer_sweep/sst2/L14/Plast": 88.18807339449542,
+      "last_token_layer_sweep/sst2/L21/Plast": 82.79816513761467,
+      "last_token_layer_sweep/trec/L0/Plast": 17.4,
+      "last_token_layer_sweep/trec/L7/Plast": 0.0,
+      "last_token_layer_sweep/trec/L14/Plast": 0.0,
+      "last_token_layer_sweep/trec/L21/Plast": 0.0,
+      "position4_injection/sst2/L14/P4": 76.14678899082568,
+      "position4_injection/trec/L14/P4": 0.0
+    },
+    "vanilla_tv": {
+      "last_token_layer_sweep/sst2/L0/Plast": 75.45871559633028,
+      "last_token_layer_sweep/sst2/L7/Plast": 65.36697247706422,
+      "last_token_layer_sweep/sst2/L14/Plast": 63.18807339449541,
+      "last_token_layer_sweep/sst2/L21/Plast": 74.6559633027523,
+      "last_token_layer_sweep/trec/L0/Plast": 0.0,
+      "last_token_layer_sweep/trec/L7/Plast": 0.0,
+      "last_token_layer_sweep/trec/L14/Plast": 1.0,
+      "last_token_layer_sweep/trec/L21/Plast": 22.8,
+      "position4_injection/sst2/L14/P4": 76.14678899082568,
+      "position4_injection/trec/L14/P4": 0.0
+    },
+    "zero_shot": {
+      "last_token_layer_sweep/sst2/L0/Plast": 76.03211009174312,
+      "last_token_layer_sweep/sst2/L7/Plast": 76.03211009174312,
+      "last_token_layer_sweep/sst2/L14/Plast": 76.03211009174312,
+      "last_token_layer_sweep/sst2/L21/Plast": 76.03211009174312,
+      "last_token_layer_sweep/trec/L0/Plast": 0.0,
+      "last_token_layer_sweep/trec/L7/Plast": 0.0,
+      "last_token_layer_sweep/trec/L14/Plast": 0.0,
+      "last_token_layer_sweep/trec/L21/Plast": 0.0,
+      "position4_injection/sst2/L14/P4": 76.03211009174312,
+      "position4_injection/trec/L14/P4": 0.0
     }
   },
-  "per_dataset_vanilla_tv": {
-    "sst2": {
-      "dataset": "sst2",
-      "layer": 14,
-      "position": -1,
-      "zero_shot": 0.8119266055045872,
-      "vanilla_tv": 0.7041284403669725,
-      "improvement": -0.10779816513761464,
-      "trainable_param_count": 1536
-    }
-  },
-  "per_dataset_pos4": {
-    "sst2": {
-      "dataset": "sst2",
-      "layer": 14,
-      "position": 4,
-      "zero_shot": 0.8119266055045872,
-      "ltv": 0.8130733944954128,
-      "improvement": 0.0011467889908256534,
-      "trainable_param_count": 1536
-    }
-  },
-  "per_dataset_vanilla_tv_pos4": {
-    "sst2": {
-      "dataset": "sst2",
-      "layer": 14,
-      "position": 4,
-      "zero_shot": 0.8119266055045872,
-      "vanilla_tv": 0.8142201834862385,
-      "improvement": 0.002293577981651307,
-      "trainable_param_count": 1536
-    }
-  },
-  "per_layer_sst2": {
-    "zero_shot_layer0": {
-      "accuracy": 81.19266055045871,
-      "accuracy_gain_over_zero_shot": 0.0,
-      "trainable_param_count": 0.0
-    },
-    "ltv_layer0": {
-      "accuracy": 81.53669724770643,
-      "accuracy_gain_over_zero_shot": 0.34403669724770714,
-      "trainable_param_count": 1536
-    },
-    "zero_shot_layer14": {
-      "accuracy": 81.19266055045871,
-      "accuracy_gain_over_zero_shot": 0.0,
-      "trainable_param_count": 0.0
-    },
-    "ltv_layer14": {
-      "accuracy": 88.18807339449542,
-      "accuracy_gain_over_zero_shot": 6.9954128440366965,
-      "trainable_param_count": 1536
-    },
-    "zero_shot_layer21": {
-      "accuracy": 81.19266055045871,
-      "accuracy_gain_over_zero_shot": 0.0,
-      "trainable_param_count": 0.0
-    },
-    "ltv_layer21": {
-      "accuracy": 81.19266055045871,
-      "accuracy_gain_over_zero_shot": 0.0,
-      "trainable_param_count": 1536
+  "failures": {},
+  "context": {
+    "icl_8shot_accuracy": {
+      "sst2": 92.08715596330275,
+      "trec": 48.8,
+      "mean": 70.44357798165137,
+      "note": "informational ceiling reference (8 demonstrations in the prompt); not a ranked entry"
     }
   }
 }
