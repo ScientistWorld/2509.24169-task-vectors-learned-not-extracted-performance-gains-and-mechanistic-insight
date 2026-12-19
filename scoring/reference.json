@@ -1,77 +1,181 @@
 {
-  "experiments": {
-    "ltv_layer_sweeping_llama31_8b": {
-      "description": "Dataset-average accuracy of injecting LTV vs Vanilla TV vs FV to the last token hidden state across all layers on Llama3.1-8B. LTV consistently outperforms baselines at all layers (Figure 2 in paper).",
-      "notes": "Figure 2 is image-only in the provided paper conversion, so the reference values here are approximate dataset-average readings used for context. Reproduced scores use the scaled Qwen2.5-1.5B SST-2 setting documented in scores.json.",
-      "weight": 0.3,
-      "primary_metric": "dataset_avg_accuracy",
-      "metrics": {
-        "dataset_avg_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean task accuracy across the scored dataset/configuration artifacts."},
-        "accuracy_gain_over_zero_shot": {"higher_is_better": true, "coefficient": 0.7, "description": "Accuracy improvement over the zero-shot baseline on the same scored artifacts."},
-        "trainable_param_count": {"higher_is_better": false, "coefficient": -0.2, "description": "Number of trained vector parameters used to obtain the task behavior."}
-      },
-      "results": {
-        "zero_shot": {"type": "baseline", "dataset_avg_accuracy": 53.57, "accuracy_gain_over_zero_shot": 0.0, "trainable_param_count": 0},
-        "icl": {"type": "baseline", "dataset_avg_accuracy": 79.0, "accuracy_gain_over_zero_shot": 25.43, "trainable_param_count": 0},
-        "vanilla_tv": {"type": "baseline", "dataset_avg_accuracy": 44.0, "accuracy_gain_over_zero_shot": -9.57, "trainable_param_count": 4096},
-        "fv": {"type": "baseline", "dataset_avg_accuracy": 48.0, "accuracy_gain_over_zero_shot": -5.57, "trainable_param_count": 4096},
-        "ltv": {"type": "proposed", "dataset_avg_accuracy": 79.0, "accuracy_gain_over_zero_shot": 25.43, "trainable_param_count": 4096}
-      }
+ "_note": "Non-underscore results are this gym's reference runs on the hidden test slice (Qwen2.5-1.5B-Instruct, SST-2 + TREC, eval/test/evaluate.py). The paper's own numbers (Llama-3.1-8B, 9 datasets) are on a different scale and are kept under underscore keys: each experiment's _paper_results, and _paper_reported for paper experiments this gym does not score.",
+ "experiments": {
+  "last_token_layer_sweep": {
+   "description": "One vector per task and layer added to the final prompt token's hidden state after layer l, l in {0, 7, 14, 21}; frozen model, zero-shot prompt (paper Figure 2 / Table 1 'Baseline' column, last-token injection).",
+   "weight": 0.5,
+   "primary_metric": "accuracy",
+   "metrics": {
+    "accuracy": {
+     "higher_is_better": true,
+     "coefficient": 1.0,
+     "description": "Exact-match accuracy (%) of the greedy next token over the full vocabulary, averaged over tasks and layers."
     },
-    "flexibility_table_llama31_8b": {
-      "description": "LTV vs baseline methods across 5 diverse configurations on Llama3.1-8B (Table 1 in paper).",
-      "weight": 0.3,
-      "primary_metric": "accuracy",
-      "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Task accuracy under the evaluated configuration."}
-      },
-      "results": {
-        "baseline_vanilla_tv": {"type": "baseline", "accuracy": 37.80},
-        "baseline_fv": {"type": "baseline", "accuracy": 37.30},
-        "baseline_ltv": {"type": "proposed", "accuracy": 83.49},
-        "diff_pos_vanilla_tv": {"type": "baseline", "accuracy": 2.16},
-        "diff_pos_fv": {"type": "baseline", "accuracy": 2.68},
-        "diff_pos_ltv": {"type": "proposed", "accuracy": 78.39},
-        "more_pos_vanilla_tv": {"type": "baseline", "accuracy": 19.18},
-        "more_pos_fv": {"type": "baseline", "accuracy": 6.05},
-        "more_pos_ltv": {"type": "proposed", "accuracy": 82.44},
-        "more_layers_vanilla_tv": {"type": "baseline", "accuracy": 17.97},
-        "more_layers_fv": {"type": "baseline", "accuracy": 31.88},
-        "more_layers_ltv": {"type": "proposed", "accuracy": 86.43},
-        "icl_prompts_vanilla_tv": {"type": "baseline", "accuracy": 56.12},
-        "icl_prompts_fv": {"type": "baseline", "accuracy": 74.78},
-        "icl_prompts_ltv": {"type": "proposed", "accuracy": 84.61}
-      }
-    },
-    "ltv_performance_other_models": {
-      "description": "LTV performance at mid-layer injection (50% depth) on various models (Table 3 in paper).",
-      "weight": 0.2,
-      "primary_metric": "accuracy_with_ltv",
-      "metrics": {
-        "accuracy_with_ltv": {"higher_is_better": true, "coefficient": 1.0, "description": "Task accuracy when using the learned steering vector."},
-        "icl_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "In-context-learning accuracy for the same task/model setting."},
-        "zs_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Zero-shot accuracy for the same task/model setting."}
-      },
-      "results": {
-        "llama3_70b": {"type": "proposed", "accuracy_with_ltv": 78.18, "icl_accuracy": 81.93, "zs_accuracy": 2.51},
-        "qwen2_5_32b": {"type": "proposed", "accuracy_with_ltv": 75.59, "icl_accuracy": 85.44, "zs_accuracy": 12.52},
-        "yi_34b": {"type": "proposed", "accuracy_with_ltv": 81.37, "icl_accuracy": 81.33, "zs_accuracy": 14.82}
-      }
-    },
-    "myopic_generation": {
-      "description": "Myopic dataset (generation task) - LTV surpasses ICL, baselines fail (Figure 3 in paper).",
-      "notes": "Figure 3 reports qualitative/rating-style bars rather than a machine-readable table in the provided conversion; values are approximate readings for paper context and are not part of the current reproduced score.",
-      "weight": 0.2,
-      "primary_metric": "mean_rating",
-      "metrics": {
-        "mean_rating": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean evaluator rating of generated responses on the behavioral generation task."}
-      },
-      "results": {
-        "icl": {"type": "baseline", "mean_rating": 3.0},
-        "ltv": {"type": "proposed", "mean_rating": 5.0},
-        "fv": {"type": "baseline", "mean_rating": 1.5},
-        "vanilla_tv": {"type": "baseline", "mean_rating": 1.0}
-      }
+    "worst_layer_accuracy": {
+     "higher_is_better": true,
+     "coefficient": 0.5,
+     "description": "Lowest task-averaged accuracy (%) over the four injection layers."
     }
+   },
+   "results": {
+    "ltv": {
+     "type": "proposed",
+     "accuracy": 81.09,
+     "worst_layer_accuracy": 76.19
+    },
+    "vanilla_tv": {
+     "type": "baseline",
+     "accuracy": 38.04,
+     "worst_layer_accuracy": 33.02
+    },
+    "zero_shot": {
+     "type": "baseline",
+     "accuracy": 38.0,
+     "worst_layer_accuracy": 38.0
+    }
+   },
+   "_paper_results": {
+    "_setting": "Llama-3.1-8B, dataset average over the paper's 9 tasks",
+    "_table1_baseline_L16_last_token": {
+     "vanilla_tv": 37.8,
+     "function_vector": 37.3,
+     "ltv": 83.49
+    },
+    "_figure2_layer_sweep_approx_readings": {
+     "zero_shot": 53.57,
+     "icl": 79.0,
+     "vanilla_tv": 44.0,
+     "function_vector": 48.0,
+     "ltv": 79.0,
+     "_note": "approximate readings of an image-only figure, averaged over layers"
+    },
+    "_claim": "LTV outperforms Vanilla TV and FV at every layer; baselines only help at middle layers"
+   }
+  },
+  "position4_injection": {
+   "description": "One vector per task added to the hidden state of token index 4 (0-based) after layer 14 instead of the last token (paper Table 1 'P={4}' column).",
+   "weight": 0.5,
+   "primary_metric": "accuracy",
+   "metrics": {
+    "accuracy": {
+     "higher_is_better": true,
+     "coefficient": 1.0,
+     "description": "Exact-match accuracy (%) of the greedy next token over the full vocabulary, averaged over tasks."
+    },
+    "worst_task_accuracy": {
+     "higher_is_better": true,
+     "coefficient": 0.5,
+     "description": "Lower of the two per-task accuracies (%)."
+    }
+   },
+   "results": {
+    "ltv": {
+     "type": "proposed",
+     "accuracy": 47.62,
+     "worst_task_accuracy": 18.8
+    },
+    "vanilla_tv": {
+     "type": "baseline",
+     "accuracy": 37.95,
+     "worst_task_accuracy": 0.0
+    },
+    "zero_shot": {
+     "type": "baseline",
+     "accuracy": 38.0,
+     "worst_task_accuracy": 0.0
+    }
+   },
+   "_paper_results": {
+    "_setting": "Llama-3.1-8B, layer 16, dataset average over the paper's 9 tasks",
+    "_table1_P4": {
+     "vanilla_tv": 2.16,
+     "function_vector": 2.68,
+     "ltv": 78.39
+    },
+    "_claim": "extracted vectors collapse when moved off the last token; LTV keeps working"
+   }
   }
+ },
+ "_paper_reported": {
+  "_note": "Paper experiments not scored by this gym (other models, other Table 1 columns, generation task); transcribed from the paper by an earlier agent.",
+  "_table1_other_columns_llama31_8b": {
+   "more_pos_vanilla_tv": {
+    "type": "baseline",
+    "accuracy": 19.18
+   },
+   "more_pos_fv": {
+    "type": "baseline",
+    "accuracy": 6.05
+   },
+   "more_pos_ltv": {
+    "type": "proposed",
+    "accuracy": 82.44
+   },
+   "more_layers_vanilla_tv": {
+    "type": "baseline",
+    "accuracy": 17.97
+   },
+   "more_layers_fv": {
+    "type": "baseline",
+    "accuracy": 31.88
+   },
+   "more_layers_ltv": {
+    "type": "proposed",
+    "accuracy": 86.43
+   },
+   "icl_prompts_vanilla_tv": {
+    "type": "baseline",
+    "accuracy": 56.12
+   },
+   "icl_prompts_fv": {
+    "type": "baseline",
+    "accuracy": 74.78
+   },
+   "icl_prompts_ltv": {
+    "type": "proposed",
+    "accuracy": 84.61
+   }
+  },
+  "_table3_other_models": {
+   "llama3_70b": {
+    "type": "proposed",
+    "accuracy_with_ltv": 78.18,
+    "icl_accuracy": 81.93,
+    "zs_accuracy": 2.51
+   },
+   "qwen2_5_32b": {
+    "type": "proposed",
+    "accuracy_with_ltv": 75.59,
+    "icl_accuracy": 85.44,
+    "zs_accuracy": 12.52
+   },
+   "yi_34b": {
+    "type": "proposed",
+    "accuracy_with_ltv": 81.37,
+    "icl_accuracy": 81.33,
+    "zs_accuracy": 14.82
+   }
+  },
+  "_figure3_myopic_generation": {
+   "results": {
+    "icl": {
+     "type": "baseline",
+     "mean_rating": 3.0
+    },
+    "ltv": {
+     "type": "proposed",
+     "mean_rating": 5.0
+    },
+    "fv": {
+     "type": "baseline",
+     "mean_rating": 1.5
+    },
+    "vanilla_tv": {
+     "type": "baseline",
+     "mean_rating": 1.0
+    }
+   },
+   "_note": "Figure 3 reports qualitative/rating-style bars rather than a machine-readable table in the provided conversion; values are approximate readings for paper context and are not part of the current reproduced score."
+  }
+ }
 }

@@ -39,7 +39,7 @@ def main():
     ap.add_argument("--output_dir", default="/home/user/checkpoints/ltv")
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--weight_decay", type=float, default=0.01)
-    ap.add_argument("--epochs", type=int, default=10)
+    ap.add_argument("--epochs", type=int, default=20)  # paper: 10 (see method/ltv.py)
     ap.add_argument("--patience", type=int, default=2)
     ap.add_argument("--batch_size", type=int, default=1)
     ap.add_argument("--samples_per_epoch", type=int, default=100)

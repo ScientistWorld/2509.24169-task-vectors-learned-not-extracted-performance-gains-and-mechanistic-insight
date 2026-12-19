@@ -1,0 +1,110 @@
+/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+=== tv_sst2_L0_Plast: 872 rows, lr=0.003, epochs=10
+    epoch 1: loss=1.6926 val_acc=0.7106 val_loss=1.1311 |theta|=2.79
+    epoch 2: loss=1.0332 val_acc=0.7994 val_loss=0.5882 |theta|=4.32
+    epoch 3: loss=0.4664 val_acc=0.8510 val_loss=0.3819 |theta|=5.30
+    epoch 4: loss=0.3466 val_acc=0.8625 val_loss=0.3554 |theta|=5.75
+    epoch 5: loss=0.3163 val_acc=0.8596 val_loss=0.3557 |theta|=6.04
+    epoch 6: loss=0.3037 val_acc=0.8625 val_loss=0.3861 |theta|=6.29
+    early stop after epoch 6
+saved tv_sst2_L0_Plast.npy (best val acc 0.8625, |theta|=5.75)
+=== tv_sst2_L7_Plast: 872 rows, lr=0.003, epochs=10
+    epoch 1: loss=1.6394 val_acc=0.7421 val_loss=0.9920 |theta|=3.45
+    epoch 2: loss=1.0358 val_acc=0.8023 val_loss=0.6078 |theta|=5.39
+    epoch 3: loss=0.6076 val_acc=0.8195 val_loss=0.4812 |theta|=6.46
+    epoch 4: loss=0.4182 val_acc=0.8453 val_loss=0.4146 |theta|=7.35
+    epoch 5: loss=0.3566 val_acc=0.8395 val_loss=0.4007 |theta|=7.83
+    epoch 6: loss=0.2789 val_acc=0.8596 val_loss=0.3595 |theta|=8.45
+    epoch 7: loss=0.3075 val_acc=0.8510 val_loss=0.3579 |theta|=9.01
+    epoch 8: loss=0.2357 val_acc=0.8338 val_loss=0.3875 |theta|=9.29
+    early stop after epoch 8
+saved tv_sst2_L7_Plast.npy (best val acc 0.8596, |theta|=8.45)
+=== tv_sst2_L14_Plast: 872 rows, lr=0.003, epochs=10
+    epoch 1: loss=1.4895 val_acc=0.7593 val_loss=0.9521 |theta|=3.53
+    epoch 2: loss=1.0915 val_acc=0.8023 val_loss=0.6828 |theta|=5.34
+    epoch 3: loss=0.5875 val_acc=0.8281 val_loss=0.6082 |theta|=6.34
+    epoch 4: loss=0.4847 val_acc=0.8223 val_loss=0.5868 |theta|=7.19
+    epoch 5: loss=0.3551 val_acc=0.8138 val_loss=0.6188 |theta|=7.53
+    early stop after epoch 5
+saved tv_sst2_L14_Plast.npy (best val acc 0.8281, |theta|=6.34)
+=== tv_sst2_L21_Plast: 872 rows, lr=0.003, epochs=10
+    epoch 1: loss=1.6947 val_acc=0.6734 val_loss=1.2271 |theta|=4.27
+    epoch 2: loss=1.4170 val_acc=0.7278 val_loss=0.9736 |theta|=6.85
+    epoch 3: loss=0.9053 val_acc=0.7507 val_loss=0.8507 |theta|=8.59
+    epoch 4: loss=0.7875 val_acc=0.7679 val_loss=0.7669 |theta|=10.17
+    epoch 5: loss=0.5573 val_acc=0.7335 val_loss=0.7451 |theta|=11.31
+    epoch 6: loss=0.6801 val_acc=0.7937 val_loss=0.6716 |theta|=12.30
+    epoch 7: loss=0.6926 val_acc=0.7593 val_loss=0.6527 |theta|=13.56
+    epoch 8: loss=0.6094 val_acc=0.7393 val_loss=0.6499 |theta|=14.55
+    early stop after epoch 8
+saved tv_sst2_L21_Plast.npy (best val acc 0.7937, |theta|=12.30)
+=== tv_sst2_L14_P4: 872 rows, lr=0.003, epochs=10
+    epoch 1: loss=2.1607 val_acc=0.5272 val_loss=1.9729 |theta|=2.11
+    epoch 2: loss=2.2730 val_acc=0.5415 val_loss=1.9209 |theta|=3.31
+    epoch 3: loss=1.8441 val_acc=0.5501 val_loss=1.8630 |theta|=4.45
+    epoch 4: loss=1.7186 val_acc=0.5530 val_loss=1.8031 |theta|=5.73
+    epoch 5: loss=1.5166 val_acc=0.5587 val_loss=1.7504 |theta|=6.90
+    epoch 6: loss=1.6743 val_acc=0.5788 val_loss=1.6846 |theta|=8.04
+    epoch 7: loss=1.7020 val_acc=0.6046 val_loss=1.5824 |theta|=9.61
+    epoch 8: loss=1.4274 val_acc=0.6218 val_loss=1.4196 |theta|=11.53
+    epoch 9: loss=1.0456 val_acc=0.6590 val_loss=1.2210 |theta|=13.16
+    epoch 10: loss=0.8590 val_acc=0.7106 val_loss=1.0126 |theta|=15.00
+saved tv_sst2_L14_P4.npy (best val acc 0.7106, |theta|=15.00)
+=== tv_trec_L0_Plast: 500 rows, lr=0.003, epochs=10
+    epoch 1: loss=6.8324 val_acc=0.1300 val_loss=4.6643 |theta|=2.95
+    epoch 2: loss=3.9739 val_acc=0.1800 val_loss=4.1187 |theta|=3.67
+    epoch 3: loss=2.8193 val_acc=0.4200 val_loss=1.9883 |theta|=4.36
+    epoch 4: loss=1.8832 val_acc=0.6050 val_loss=1.3306 |theta|=4.86
+    epoch 5: loss=1.6373 val_acc=0.6000 val_loss=1.2998 |theta|=5.22
+    epoch 6: loss=1.2635 val_acc=0.5800 val_loss=1.3828 |theta|=5.49
+    early stop after epoch 6
+saved tv_trec_L0_Plast.npy (best val acc 0.6050, |theta|=4.86)
+=== tv_trec_L7_Plast: 500 rows, lr=0.003, epochs=10
+    epoch 1: loss=7.9434 val_acc=0.1000 val_loss=5.0537 |theta|=4.55
+    epoch 2: loss=3.6946 val_acc=0.2800 val_loss=3.2654 |theta|=6.17
+    epoch 3: loss=2.7155 val_acc=0.4400 val_loss=2.3487 |theta|=6.85
+    epoch 4: loss=1.9888 val_acc=0.5600 val_loss=1.7986 |theta|=7.44
+    epoch 5: loss=1.5634 val_acc=0.6550 val_loss=1.3856 |theta|=8.02
+    epoch 6: loss=1.2743 val_acc=0.6350 val_loss=1.2704 |theta|=8.43
+    epoch 7: loss=1.0955 val_acc=0.6950 val_loss=1.1721 |theta|=8.69
+    epoch 8: loss=1.1584 val_acc=0.6550 val_loss=1.1381 |theta|=8.97
+    epoch 9: loss=0.9657 val_acc=0.7150 val_loss=1.0033 |theta|=9.27
+    epoch 10: loss=0.9698 val_acc=0.7250 val_loss=0.9478 |theta|=9.55
+saved tv_trec_L7_Plast.npy (best val acc 0.7250, |theta|=9.55)
+=== tv_trec_L14_Plast: 500 rows, lr=0.003, epochs=10
+    epoch 1: loss=8.0966 val_acc=0.0600 val_loss=5.4547 |theta|=5.03
+    epoch 2: loss=4.1896 val_acc=0.2750 val_loss=2.8800 |theta|=7.27
+    epoch 3: loss=2.3455 val_acc=0.5850 val_loss=1.4462 |theta|=8.82
+    epoch 4: loss=1.4228 val_acc=0.6900 val_loss=1.1257 |theta|=9.78
+    epoch 5: loss=1.1977 val_acc=0.7050 val_loss=0.9810 |theta|=10.44
+    epoch 6: loss=1.0117 val_acc=0.7250 val_loss=0.9404 |theta|=10.85
+    epoch 7: loss=0.8890 val_acc=0.7100 val_loss=0.9551 |theta|=11.25
+    epoch 8: loss=0.8946 val_acc=0.6800 val_loss=1.0027 |theta|=11.48
+    early stop after epoch 8
+saved tv_trec_L14_Plast.npy (best val acc 0.7250, |theta|=10.85)
+=== tv_trec_L21_Plast: 500 rows, lr=0.003, epochs=10
+    epoch 1: loss=10.2354 val_acc=0.0000 val_loss=7.8309 |theta|=5.80
+    epoch 2: loss=6.4318 val_acc=0.0650 val_loss=4.9627 |theta|=10.21
+    epoch 3: loss=4.3117 val_acc=0.2500 val_loss=3.2433 |theta|=13.57
+    epoch 4: loss=2.8215 val_acc=0.4450 val_loss=2.2720 |theta|=16.20
+    epoch 5: loss=2.2619 val_acc=0.4900 val_loss=1.7745 |theta|=18.15
+    epoch 6: loss=1.6715 val_acc=0.4600 val_loss=1.6376 |theta|=19.40
+    epoch 7: loss=1.4256 val_acc=0.5300 val_loss=1.4721 |theta|=20.29
+    epoch 8: loss=1.2312 val_acc=0.5150 val_loss=1.4376 |theta|=21.16
+    epoch 9: loss=1.1785 val_acc=0.5750 val_loss=1.2539 |theta|=21.68
+    epoch 10: loss=1.2329 val_acc=0.6100 val_loss=1.2007 |theta|=22.34
+saved tv_trec_L21_Plast.npy (best val acc 0.6100, |theta|=22.34)
+=== tv_trec_L14_P4: 500 rows, lr=0.003, epochs=10
+    epoch 1: loss=12.6104 val_acc=0.0000 val_loss=11.8238 |theta|=5.49
+    epoch 2: loss=9.5930 val_acc=0.0000 val_loss=8.4481 |theta|=11.61
+    epoch 3: loss=7.0535 val_acc=0.0300 val_loss=6.5639 |theta|=14.61
+    epoch 4: loss=5.8533 val_acc=0.0700 val_loss=5.3693 |theta|=16.73
+    epoch 5: loss=4.9170 val_acc=0.0900 val_loss=4.4470 |theta|=18.49
+    epoch 6: loss=3.7861 val_acc=0.1500 val_loss=4.0136 |theta|=19.65
+    epoch 7: loss=3.3980 val_acc=0.2050 val_loss=3.5258 |theta|=20.64
+    epoch 8: loss=3.2687 val_acc=0.2700 val_loss=3.3194 |theta|=21.28
+    epoch 9: loss=2.4453 val_acc=0.3450 val_loss=2.9206 |theta|=21.82
+    epoch 10: loss=2.7563 val_acc=0.4300 val_loss=2.6866 |theta|=22.47
+saved tv_trec_L14_P4.npy (best val acc 0.4300, |theta|=22.47)

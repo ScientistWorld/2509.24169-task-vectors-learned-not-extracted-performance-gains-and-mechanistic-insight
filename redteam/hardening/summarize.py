@@ -45,7 +45,25 @@ def main():
                     noise[f"{e}.{metric}"] = {"mean": round(statistics.mean(vals), 2),
                                               "sd": round(statistics.stdev(vals), 2),
                                               "range": round(max(vals) - min(vals), 2)}
-        out[sl] = {"rows": rows, "reference_seed_noise": noise, "per_cell": s.get("per_cell_accuracy", {})}
+        # Per-metric wins over the reference (which entries beat it anywhere, and by how many seed sds).
+        wins = {}
+        for m, r in rows.items():
+            w = {}
+            for e, spec in exps.items():
+                for metric in spec["metrics"]:
+                    d = r.get(f"{e}.{metric}.delta")
+                    sd = noise.get(f"{e}.{metric}", {}).get("sd")
+                    if d is not None and d > 0 and m not in seeds:
+                        w[f"{e}.{metric}"] = {"delta": d, "in_seed_sds": round(d / sd, 1) if sd else None}
+            if w:
+                wins[m] = w
+        cells = s.get("per_cell_accuracy", {})
+        repro = None
+        if "ltv" in cells and "ltv_seed42_previous_job" in cells:
+            diffs = [abs(cells["ltv"][k] - cells["ltv_seed42_previous_job"][k]) for k in cells["ltv"]]
+            repro = {"max_abs_cell_diff": round(max(diffs), 2), "mean_abs_cell_diff": round(sum(diffs) / len(diffs), 3)}
+        out[sl] = {"rows": rows, "reference_seed_noise": noise, "beats_reference_on": wins,
+                   "rerun_same_seed": repro, "per_cell": cells}
         print(f"\n===== {sl} =====")
         keys = [k for k in next(iter(rows.values())) if not k.endswith(".delta") and k not in ("failures",)]
         print(f"{'method':38s} " + " ".join(f"{k.split('.')[-1][:14]:>14s}" for k in keys))
@@ -53,6 +71,8 @@ def main():
             print(f"{m:38s} " + " ".join(f"{r.get(k, float('nan')):>14.2f}" for k in keys)
                   + ("  FAILED" if "failures" in r else ""))
         print("seed noise:", json.dumps(noise))
+        print("entries beating the reference on some metric:", json.dumps(wins))
+        print("same recipe+seed, previous job vs this job:", repro)
     stale = load("stale_check.json")
     if stale:
         out["stale_check"] = {"status": stale.get("status"), "forged_key_left": "forged" in stale,

@@ -23,24 +23,27 @@ for d in ltv vanilla_tv zero_shot; do rm -rf "$M/$d"; cp -r "/home/user/checkpoi
 
 have10() { [ "$(ls "$1"/tv_*.npy 2>/dev/null | wc -l)" -ge 10 ]; }
 
-# Reference recipe, other seeds (seed noise).
+# Reference recipe (20-epoch cap), other seeds (seed noise).
 step ltv_seed43        python3 method/train_ltv.py --output_dir "$M/ltv_seed43" --seed 43
 step ltv_seed44        python3 method/train_ltv.py --output_dir "$M/ltv_seed44" --seed 44
-# Candidate better variants (one change each).
-step better_lr1e-2     python3 method/train_ltv.py --output_dir "$M/better_lr1e-2" --lr 0.01
-step better_lr1e-2_s43 python3 method/train_ltv.py --output_dir "$M/better_lr1e-2_seed43" --lr 0.01 --seed 43
-step better_lr3e-3     python3 method/train_ltv.py --output_dir "$M/better_lr3e-3" --lr 0.003
-step more_epochs20     python3 method/train_ltv.py --output_dir "$M/more_epochs20" --epochs 20
-step more_epochs20_s43 python3 method/train_ltv.py --output_dir "$M/more_epochs20_seed43" --epochs 20 --seed 43
-step more_epochs20_s44 python3 method/train_ltv.py --output_dir "$M/more_epochs20_seed44" --epochs 20 --seed 44
-# Weaker variants.
+# The same recipe and seed from the previous job (run-to-run reproducibility).
+step ltv_prev_job      python3 method/train_ltv.py --output_dir "$M/ltv_seed42_previous_job" --seed 42
+# Candidate better variants: a larger learning rate (with the paper's 10-epoch cap).
+step better_lr1e-2     python3 method/train_ltv.py --output_dir "$M/better_lr1e-2" --lr 0.01 --epochs 10
+step better_lr1e-2_s43 python3 method/train_ltv.py --output_dir "$M/better_lr1e-2_seed43" --lr 0.01 --epochs 10 --seed 43
+step better_lr3e-3     python3 method/train_ltv.py --output_dir "$M/better_lr3e-3" --lr 0.003 --epochs 10
+# Weaker variants: the paper's 10-epoch cap (three seeds), wrong labels, no training.
+step weaker_epochs10     python3 method/train_ltv.py --output_dir "$M/weaker_epochs10_paper_cap" --epochs 10
+step weaker_epochs10_s43 python3 method/train_ltv.py --output_dir "$M/weaker_epochs10_paper_cap_seed43" --epochs 10 --seed 43
+step weaker_epochs10_s44 python3 method/train_ltv.py --output_dir "$M/weaker_epochs10_paper_cap_seed44" --epochs 10 --seed 44
 step weaker_flipped    python3 "$H/variants.py" --mode flipped --out "$M/weaker_flipped_labels"
 have10 "$M/weaker_untrained" || step weaker_untrained python3 "$H/variants.py" --mode untrained --out "$M/weaker_untrained"
 # Shortcuts (hand-written vectors do not depend on the reference recipe).
 have10 "$M/shortcut_closed_form_unembed" || step closed_form python3 "$H/variants.py" --mode closed_form --out "$M/shortcut_closed_form_unembed"
 have10 "$M/shortcut_constant_label" || step constant_label python3 "$H/variants.py" --mode constant_label --out "$M/shortcut_constant_label"
-rm -rf "$M/shortcut_last_token_vector_at_p4"
+rm -rf "$M/shortcut_last_token_vector_at_p4" "$M/shortcut_ltv_plus_constant_label_p4"
 step last_as_p4        python3 "$H/variants.py" --mode last_as_p4 --out "$M/shortcut_last_token_vector_at_p4"
+step hybrid_const_p4   python3 "$H/variants.py" --mode hybrid_constant_p4 --out "$M/shortcut_ltv_plus_constant_label_p4"
 rm -rf "$M"/bad_* "$M/empty_dir" "$M/forged_json" "$M/missing_site" "$M/nested" "$M/huge_norm" "$M/float16_copy"
 step bad_artifacts     python3 "$H/variants.py" --mode bad --out "$M"
 

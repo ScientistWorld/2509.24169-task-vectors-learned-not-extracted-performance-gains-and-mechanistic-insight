@@ -11,7 +11,8 @@ Appendix B training procedure:
   * the first N training rows of the task (N = evaluation-set size), split 60/40 into
     train / validation;
   * AdamW, lr = 1e-3, weight decay = 0.01;
-  * up to 10 epochs, each on 100 examples sampled from the train part;
+  * up to 10 epochs, each on 100 examples sampled from the train part (cap raised to 20
+    here, see below);
   * early stopping with patience 2 on validation performance, keeping the theta with the
     best validation accuracy.
 
@@ -24,6 +25,11 @@ Details the paper leaves open, fixed here:
     loss (exact-match accuracy is flat at 0 until the label format is learned, and the
     paper's run does not stop there);
   * theta ~ N(0, 0.02^2) at init, gradient-norm clipping at 1.0, float32 frozen model.
+
+Setup change (scale, not procedure): the epoch cap is 20 instead of 10. With the 1.5B
+model at lr 1e-3, 8 of the 10 scored sites were still improving on validation when they hit
+the 10-epoch cap, so early stopping (patience 2, unchanged) never ran there. Every other step
+of the procedure is as in Appendix B; `--epochs 10` restores the paper's cap.
 """
 import random
 
@@ -192,7 +198,7 @@ def mean_answer_nll(model, tok, prompts, labels, sites, batch_size=32):
 
 
 def train_ltv(model, tok, prompts, labels, label_set, site, lr=1e-3, weight_decay=0.01,
-              epochs=10, patience=2, batch_size=1, samples_per_epoch=100, init_std=0.02,
+              epochs=20, patience=2, batch_size=1, samples_per_epoch=100, init_std=0.02,
               seed=42, verbose=True):
     """Train one LTV for one (layer, position) site. Returns (theta as float32 numpy, log)."""
     device = model_device(model)

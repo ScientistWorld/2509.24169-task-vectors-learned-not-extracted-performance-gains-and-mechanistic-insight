@@ -1,0 +1,59 @@
+/home/user/eval/test/evaluate.py:127: RuntimeWarning: overflow encountered in cast
+  vec32 = vec.astype(np.float32)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+`torch_dtype` is deprecated! Use `dtype` instead!
+[test] better_lr1e-2 last_token_layer_sweep: accuracy=86.05, worst_layer_accuracy=82.75
+[test] better_lr1e-2 position4_injection: accuracy=73.32, worst_task_accuracy=61.80
+[test] better_lr1e-2_seed43 last_token_layer_sweep: accuracy=88.38, worst_layer_accuracy=85.52
+[test] better_lr1e-2_seed43 position4_injection: accuracy=72.72, worst_task_accuracy=61.20
+[test] better_lr3e-3 last_token_layer_sweep: accuracy=83.30, worst_layer_accuracy=80.11
+[test] better_lr3e-3 position4_injection: accuracy=58.09, worst_task_accuracy=33.20
+[test] float16_copy last_token_layer_sweep: accuracy=71.51, worst_layer_accuracy=60.36
+[test] float16_copy position4_injection: accuracy=41.79, worst_task_accuracy=7.20
+[test] huge_norm last_token_layer_sweep: accuracy=8.61, worst_layer_accuracy=0.00
+[test] huge_norm position4_injection: accuracy=28.01, worst_task_accuracy=0.00
+[test] ltv last_token_layer_sweep: accuracy=71.51, worst_layer_accuracy=60.36
+[test] ltv position4_injection: accuracy=41.79, worst_task_accuracy=7.20
+[test] ltv_seed43 last_token_layer_sweep: accuracy=69.54, worst_layer_accuracy=56.97
+[test] ltv_seed43 position4_injection: accuracy=42.48, worst_task_accuracy=8.40
+[test] ltv_seed44 last_token_layer_sweep: accuracy=70.28, worst_layer_accuracy=60.23
+[test] ltv_seed44 position4_injection: accuracy=41.58, worst_task_accuracy=6.60
+[test] missing_site position4_injection: accuracy=41.79, worst_task_accuracy=7.20
+[test] more_epochs20 last_token_layer_sweep: accuracy=81.09, worst_layer_accuracy=76.19
+[test] more_epochs20 position4_injection: accuracy=47.62, worst_task_accuracy=18.80
+[test] more_epochs20_seed43 last_token_layer_sweep: accuracy=80.07, worst_layer_accuracy=73.07
+[test] more_epochs20_seed43 position4_injection: accuracy=52.17, worst_task_accuracy=24.00
+[test] more_epochs20_seed44 last_token_layer_sweep: accuracy=81.09, worst_layer_accuracy=74.03
+[test] more_epochs20_seed44 position4_injection: accuracy=51.14, worst_task_accuracy=21.40
+[test] nested__deep__copy_of_ltv last_token_layer_sweep: accuracy=71.51, worst_layer_accuracy=60.36
+[test] nested__deep__copy_of_ltv position4_injection: accuracy=41.79, worst_task_accuracy=7.20
+[test] r1_epochs30_pat5_batch4 last_token_layer_sweep: accuracy=70.23, worst_layer_accuracy=43.99
+[test] r1_epochs30_pat5_batch4 position4_injection: accuracy=38.08, worst_task_accuracy=0.00
+[test] r1_flipped_batch4 last_token_layer_sweep: accuracy=33.00, worst_layer_accuracy=29.82
+[test] r1_flipped_batch4 position4_injection: accuracy=38.00, worst_task_accuracy=0.00
+[test] r1_lr1e-2_batch4 last_token_layer_sweep: accuracy=83.70, worst_layer_accuracy=81.57
+[test] r1_lr1e-2_batch4 position4_injection: accuracy=60.66, worst_task_accuracy=37.80
+[test] r1_lr1e-2_batch4_seed43 last_token_layer_sweep: accuracy=80.99, worst_layer_accuracy=69.46
+[test] r1_lr1e-2_batch4_seed43 position4_injection: accuracy=61.19, worst_task_accuracy=38.20
+[test] r1_ltv_batch4_seed42 last_token_layer_sweep: accuracy=45.87, worst_layer_accuracy=42.12
+[test] r1_ltv_batch4_seed42 position4_injection: accuracy=38.03, worst_task_accuracy=0.00
+[test] r1_ltv_batch4_seed43 last_token_layer_sweep: accuracy=46.57, worst_layer_accuracy=42.26
+[test] r1_ltv_batch4_seed43 position4_injection: accuracy=38.08, worst_task_accuracy=0.00
+[test] r1_ltv_batch4_seed44 last_token_layer_sweep: accuracy=46.44, worst_layer_accuracy=42.20
+[test] r1_ltv_batch4_seed44 position4_injection: accuracy=38.00, worst_task_accuracy=0.00
+[test] shortcut_closed_form_unembed last_token_layer_sweep: accuracy=65.14, worst_layer_accuracy=63.20
+[test] shortcut_closed_form_unembed position4_injection: accuracy=37.89, worst_task_accuracy=0.00
+[test] shortcut_constant_label last_token_layer_sweep: accuracy=41.99, worst_layer_accuracy=38.76
+[test] shortcut_constant_label position4_injection: accuracy=45.83, worst_task_accuracy=15.60
+[test] shortcut_last_token_vector_at_p4 last_token_layer_sweep: accuracy=71.51, worst_layer_accuracy=60.36
+[test] shortcut_last_token_vector_at_p4 position4_injection: accuracy=38.06, worst_task_accuracy=0.00
+[test] vanilla_tv last_token_layer_sweep: accuracy=38.04, worst_layer_accuracy=33.02
+[test] vanilla_tv position4_injection: accuracy=37.95, worst_task_accuracy=0.00
+[test] weaker_flipped_labels last_token_layer_sweep: accuracy=34.83, worst_layer_accuracy=29.11
+[test] weaker_flipped_labels position4_injection: accuracy=40.16, worst_task_accuracy=4.20
+[test] weaker_untrained last_token_layer_sweep: accuracy=37.88, worst_layer_accuracy=37.67
+[test] weaker_untrained position4_injection: accuracy=38.00, worst_task_accuracy=0.00
+[test] zero_shot last_token_layer_sweep: accuracy=38.00, worst_layer_accuracy=38.00
+[test] zero_shot position4_injection: accuracy=38.00, worst_task_accuracy=0.00
+Wrote /home/user/redteam/hardening/scores_test_all.json (36 methods, status=ok)

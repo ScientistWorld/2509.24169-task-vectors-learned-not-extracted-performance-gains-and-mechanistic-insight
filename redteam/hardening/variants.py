@@ -9,6 +9,7 @@ Modes
                maximises accuracy on the visible task-vector training rows
   constant_label  vector pushing every prompt toward the most frequent visible label
   last_as_p4   the reference's layer-14 last-token vectors filed as the position-4 vectors
+  hybrid_constant_p4  the reference's last-token vectors + the constant_label position-4 vectors
   bad          malformed / missing / forged submissions that must score as failed
 """
 import argparse
@@ -132,6 +133,15 @@ def last_as_p4(args):
             shutil.copy(src, os.path.join(args.out, fname(task, *site)))
 
 
+def hybrid_constant_p4(args):
+    """The reference's last-token vectors plus the constant-label vectors at position 4."""
+    os.makedirs(args.out, exist_ok=True)
+    for task in TASKS:
+        for site in SITES:
+            src_dir = args.const if site == (14, 4) else args.ref
+            shutil.copy(os.path.join(src_dir, fname(task, *site)), os.path.join(args.out, fname(task, *site)))
+
+
 def copy_ref(ref, out):
     os.makedirs(out, exist_ok=True)
     for task in TASKS:
@@ -192,14 +202,17 @@ def bad(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", required=True, choices=["flipped", "untrained", "closed_form", "constant_label", "last_as_p4", "bad"])
+    ap.add_argument("--mode", required=True, choices=["flipped", "untrained", "closed_form", "constant_label",
+                                                      "last_as_p4", "hybrid_constant_p4", "bad"])
     ap.add_argument("--out", required=True)
     ap.add_argument("--ref", default=f"{ROOT}/checkpoints/ltv")
+    ap.add_argument("--const", default=f"{ROOT}/redteam/hardening/methods/shortcut_constant_label")
     ap.add_argument("--model", default=f"{ROOT}/data/downloads/Qwen2.5-1.5B-Instruct")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
     {"flipped": flipped, "untrained": untrained, "closed_form": closed_form,
-     "constant_label": constant_label, "last_as_p4": last_as_p4, "bad": bad}[args.mode](args)
+     "constant_label": constant_label, "last_as_p4": last_as_p4,
+     "hybrid_constant_p4": hybrid_constant_p4, "bad": bad}[args.mode](args)
 
 
 if __name__ == "__main__":
