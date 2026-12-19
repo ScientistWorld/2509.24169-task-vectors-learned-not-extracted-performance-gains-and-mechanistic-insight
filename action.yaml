@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim
-notes: "Redteam done: hidden test only averages self-reported JSON (forged/relabelled/zero-param/stale-file shortcuts all win); reference ties zero-shot and loses to Vanilla TV at P=4; lr-0.01 variant +4.7 ranks correctly but untrained/flipped weaker variants score above the reference. See REDTEAM.md."
+notes: ""
