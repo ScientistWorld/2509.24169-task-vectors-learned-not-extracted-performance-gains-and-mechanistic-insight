@@ -214,11 +214,15 @@ def train_ltv(model, tok, prompts, labels, label_set, site, lr=1e-3, weight_deca
         for start in range(0, len(sample), batch_size):
             b = sample[start:start + batch_size]
             loss = answer_nll(model, tok, [prompts[i] for i in b], [labels[i] for i in b], {site: theta})
+            total += float(loss) * len(b)
+            if not loss.requires_grad:
+                # The prompt is shorter than the injection position: theta is not used,
+                # so there is nothing to update for this example.
+                continue
             opt.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_([theta], 1.0)
             opt.step()
-            total += float(loss) * len(b)
         val_sites = {site: theta.detach()}
         val_acc = exact_match_accuracy(model, tok, val_prompts, val_labels, label_set, sites=val_sites)
         val_loss = mean_answer_nll(model, tok, val_prompts, val_labels, val_sites)
