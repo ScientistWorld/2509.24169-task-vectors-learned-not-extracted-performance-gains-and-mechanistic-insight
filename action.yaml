@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Hardening job: reproduce reference (LTV seed 42, Vanilla TV, zero-shot) with new model-running evaluators on SST-2+TREC; then seeds 43/44, lr1e-2 and 30-epoch variants, flipped/untrained, closed-form/constant-label/last-as-P4 shortcuts and malformed artifacts, all scored on train and hidden test."
+notes: "Round 2 (resubmit after fixing no-grad crash for short prompts at position 4): reference LTV batch 1 + val-loss tie-break, baselines, seeds 43/44, lr1e-2/lr3e-3/epochs20 variants, weaker variants, shortcuts, malformed artifacts; train + hidden test scoring."
