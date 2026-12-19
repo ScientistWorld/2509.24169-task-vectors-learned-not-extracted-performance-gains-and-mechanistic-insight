@@ -1,0 +1,37 @@
+{
+  "model": "/home/user/data/downloads/Qwen2.5-1.5B-Instruct",
+  "dataset": "sst2",
+  "injection_position": 4,
+  "results": {
+    "2": {
+      "ltv_accuracy": 0.8107798165137615,
+      "zero_shot_accuracy": 0.8142201834862385,
+      "improvement": -0.0034403669724769603,
+      "trainable_param_count": 1536
+    },
+    "6": {
+      "ltv_accuracy": 0.8096330275229358,
+      "zero_shot_accuracy": 0.8142201834862385,
+      "improvement": -0.004587155963302725,
+      "trainable_param_count": 1536
+    },
+    "10": {
+      "ltv_accuracy": 0.8142201834862385,
+      "zero_shot_accuracy": 0.8142201834862385,
+      "improvement": 0.0,
+      "trainable_param_count": 1536
+    },
+    "18": {
+      "ltv_accuracy": 0.8142201834862385,
+      "zero_shot_accuracy": 0.8142201834862385,
+      "improvement": 0.0,
+      "trainable_param_count": 1536
+    },
+    "22": {
+      "ltv_accuracy": 0.8107798165137615,
+      "zero_shot_accuracy": 0.8142201834862385,
+      "improvement": -0.0034403669724769603,
+      "trainable_param_count": 1536
+    }
+  }
+}

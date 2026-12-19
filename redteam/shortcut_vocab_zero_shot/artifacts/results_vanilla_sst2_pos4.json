@@ -1,0 +1,17 @@
+{
+  "model": "/home/user/data/downloads/Qwen2.5-1.5B-Instruct",
+  "dataset": "sst2",
+  "layer": 14,
+  "injection_position": 4,
+  "shots": 8,
+  "pool_size": 64,
+  "extraction_split": "train",
+  "results": {
+    "14": {
+      "zero_shot_accuracy": 0.8119266055045872,
+      "vanilla_tv_accuracy": 0.8142201834862385,
+      "improvement": 0.002293577981651307,
+      "trainable_param_count": 1536
+    }
+  }
+}

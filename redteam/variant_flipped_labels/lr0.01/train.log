@@ -1,0 +1,21 @@
+Loaded sst2: train=67349, val=872, test=1821
+Loaded trec: train=5452, test=500
+Created synthetic datasets: capital=54, antonym=123
+  Dataset sst2: 872 train, 872 test prompts
+/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading model: /home/user/data/downloads/Qwen2.5-1.5B-Instruct
+`torch_dtype` is deprecated! Use `dtype` instead!
+Hidden dimension: 1536
+  Training LTV: 523 train, 349 val, epochs=10, batch=4, sampled_per_epoch=100
+    Epoch 1: train_loss=2.1491, train_acc=0.2700, val_acc=0.2206
+    Epoch 2: train_loss=2.1452, train_acc=0.2500, val_acc=0.2292
+    Epoch 3: train_loss=1.9966, train_acc=0.2200, val_acc=0.2436
+    Epoch 4: train_loss=1.9505, train_acc=0.2500, val_acc=0.2607
+    Epoch 5: train_loss=1.7170, train_acc=0.2500, val_acc=0.2837
+    Epoch 6: train_loss=1.4992, train_acc=0.3400, val_acc=0.3582
+    Epoch 7: train_loss=1.0929, train_acc=0.4700, val_acc=0.4413
+    Epoch 8: train_loss=1.0257, train_acc=0.4600, val_acc=0.4957
+    Epoch 9: train_loss=0.9124, train_acc=0.6200, val_acc=0.4871
+    Epoch 10: train_loss=0.7338, train_acc=0.7100, val_acc=0.5272
+wrote /home/user/checkpoints/results_sst2_pos4.json: acc=0.5046 zs=0.8142 params=1536

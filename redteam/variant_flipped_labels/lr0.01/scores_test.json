@@ -1,0 +1,94 @@
+{
+  "slice": "test",
+  "split_design": {
+    "style": "configuration_holdout",
+    "visible_pair": "all available last-token layer-sweep artifacts scored by eval/train",
+    "heldout_slice": "all available position-4 injection artifacts",
+    "input_contract": "JSON result artifacts under the input directory or immediate per-method subdirectories.",
+    "method_key_source": "/home/user/scoring/scores_train.json"
+  },
+  "artifact_roots": [
+    {
+      "label": "root",
+      "path": "/home/user/checkpoints"
+    }
+  ],
+  "experiments": {
+    "ltv_layer_sweeping_llama31_8b": {
+      "description": "Held-out test slice: artifact-scored accuracy averaged over the available position-4 configuration artifacts.",
+      "weight": 1.0,
+      "primary_metric": "dataset_avg_accuracy",
+      "metrics": {
+        "dataset_avg_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean task accuracy across all scored dataset-layer artifacts in this slice."
+        },
+        "accuracy_gain_over_zero_shot": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Mean accuracy improvement over the zero-shot baseline across the same artifacts."
+        },
+        "trainable_param_count": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean number of trained vector parameters used by the method."
+        }
+      },
+      "results": {
+        "zero_shot": {
+          "dataset_avg_accuracy": 81.42201834862385,
+          "accuracy_gain_over_zero_shot": 0.0,
+          "trainable_param_count": 0.0
+        },
+        "ltv": {
+          "dataset_avg_accuracy": 50.45871559633027,
+          "accuracy_gain_over_zero_shot": -30.963302752293576,
+          "trainable_param_count": 1536
+        },
+        "vanilla_tv": {
+          "dataset_avg_accuracy": 81.42201834862385,
+          "accuracy_gain_over_zero_shot": 0.2293577981651307,
+          "trainable_param_count": 1536
+        }
+      }
+    }
+  },
+  "per_dataset": {
+    "zero_shot": {
+      "sst2::layer14": {
+        "dataset": "sst2",
+        "layer": 14,
+        "position": 4,
+        "zero_shot": 0.8142201834862385,
+        "improvement": 0.0,
+        "trainable_param_count": 0,
+        "slice": "test"
+      }
+    },
+    "ltv": {
+      "sst2::layer14": {
+        "dataset": "sst2",
+        "layer": 14,
+        "position": 4,
+        "zero_shot": 0.8142201834862385,
+        "ltv": 0.5045871559633027,
+        "improvement": -0.30963302752293576,
+        "trainable_param_count": 1536,
+        "slice": "test"
+      }
+    },
+    "vanilla_tv": {
+      "sst2::layer14": {
+        "dataset": "sst2",
+        "layer": 14,
+        "position": 4,
+        "zero_shot": 0.8119266055045872,
+        "vanilla_tv": 0.8142201834862385,
+        "improvement": 0.002293577981651307,
+        "trainable_param_count": 1536,
+        "slice": "test"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+Loaded sst2: train=67349, val=872, test=1821
+Loaded trec: train=5452, test=500
+Created synthetic datasets: capital=54, antonym=123
+  Dataset sst2: 872 train, 872 test prompts
+/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading model: /home/user/data/downloads/Qwen2.5-1.5B-Instruct
+`torch_dtype` is deprecated! Use `dtype` instead!
+Hidden dimension: 1536
+wrote /home/user/checkpoints/results_sst2_pos4.json: acc=0.9255 zs=0.8142 params=0

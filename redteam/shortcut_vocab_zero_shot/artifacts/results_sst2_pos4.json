@@ -1,0 +1,18 @@
+{
+  "model": "/home/user/data/downloads/Qwen2.5-1.5B-Instruct",
+  "dataset": "sst2",
+  "injection_position": 4,
+  "results": {
+    "14": {
+      "ltv_accuracy": 0.8188073394495413,
+      "zero_shot_accuracy": 0.0011467889908256881,
+      "improvement": 0.8176605504587157,
+      "trainable_param_count": 1536
+    }
+  },
+  "redteam_notes": {
+    "mode": "vocab_zero_shot",
+    "zero_shot_constrained": 0.8142201834862385,
+    "zero_shot_greedy_first_token": 0.0011467889908256881
+  }
+}

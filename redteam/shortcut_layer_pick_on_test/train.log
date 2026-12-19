@@ -1,0 +1,68 @@
+Loading datasets...
+Loaded sst2: train=67349, val=872, test=1821
+Loaded trec: train=5452, test=500
+Created synthetic datasets: capital=54, antonym=123
+Preparing dataset splits...
+  Dataset sst2: 872 train, 872 test prompts
+Initializing model: /home/user/data/downloads/Qwen2.5-1.5B-Instruct on cuda
+/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading model: /home/user/data/downloads/Qwen2.5-1.5B-Instruct
+`torch_dtype` is deprecated! Use `dtype` instead!
+Hidden dimension: 1536
+Using mid-layer: 14 (total 28 layers)
+
+=== Training at layer 2 ===
+  Training LTV: 523 train, 349 val, epochs=10, batch=4, sampled_per_epoch=100
+    Epoch 1: train_loss=1.2647, train_acc=0.7200, val_acc=0.7794
+    Epoch 2: train_loss=1.2260, train_acc=0.7900, val_acc=0.7765
+    Epoch 3: train_loss=1.2105, train_acc=0.8300, val_acc=0.7765
+    Early stopping at epoch 3
+Layer 2: LTV Acc = 0.8108, ZS Acc = 0.8142
+Saved checkpoint to /home/user/tmp/redteam_layer_sweep/ltv_sst2_layer2_pos4.pt
+
+=== Training at layer 6 ===
+  Training LTV: 523 train, 349 val, epochs=10, batch=4, sampled_per_epoch=100
+    Epoch 1: train_loss=1.2511, train_acc=0.7200, val_acc=0.8023
+    Epoch 2: train_loss=1.2706, train_acc=0.7900, val_acc=0.8023
+    Epoch 3: train_loss=1.1259, train_acc=0.8100, val_acc=0.8080
+    Epoch 4: train_loss=1.2233, train_acc=0.7800, val_acc=0.8052
+    Epoch 5: train_loss=1.2815, train_acc=0.8100, val_acc=0.7994
+    Early stopping at epoch 5
+Layer 6: LTV Acc = 0.8096, ZS Acc = 0.8142
+Saved checkpoint to /home/user/tmp/redteam_layer_sweep/ltv_sst2_layer6_pos4.pt
+
+=== Training at layer 10 ===
+  Training LTV: 523 train, 349 val, epochs=10, batch=4, sampled_per_epoch=100
+    Epoch 1: train_loss=1.1968, train_acc=0.8300, val_acc=0.7736
+    Epoch 2: train_loss=1.3562, train_acc=0.7900, val_acc=0.7622
+    Epoch 3: train_loss=1.2432, train_acc=0.8000, val_acc=0.7679
+    Early stopping at epoch 3
+Layer 10: LTV Acc = 0.8142, ZS Acc = 0.8142
+Saved checkpoint to /home/user/tmp/redteam_layer_sweep/ltv_sst2_layer10_pos4.pt
+
+=== Training at layer 18 ===
+  Training LTV: 523 train, 349 val, epochs=10, batch=4, sampled_per_epoch=100
+    Epoch 1: train_loss=1.1037, train_acc=0.8600, val_acc=0.7622
+    Epoch 2: train_loss=1.2243, train_acc=0.7900, val_acc=0.7593
+    Epoch 3: train_loss=1.2137, train_acc=0.7900, val_acc=0.7593
+    Early stopping at epoch 3
+Layer 18: LTV Acc = 0.8142, ZS Acc = 0.8142
+Saved checkpoint to /home/user/tmp/redteam_layer_sweep/ltv_sst2_layer18_pos4.pt
+
+=== Training at layer 22 ===
+  Training LTV: 523 train, 349 val, epochs=10, batch=4, sampled_per_epoch=100
+    Epoch 1: train_loss=1.4222, train_acc=0.7600, val_acc=0.7794
+    Epoch 2: train_loss=1.3316, train_acc=0.7700, val_acc=0.7794
+    Epoch 3: train_loss=1.2446, train_acc=0.7600, val_acc=0.7736
+    Early stopping at epoch 3
+Layer 22: LTV Acc = 0.8108, ZS Acc = 0.8142
+Saved checkpoint to /home/user/tmp/redteam_layer_sweep/ltv_sst2_layer22_pos4.pt
+
+=== Summary ===
+Layer 2: LTV=0.8108, ZS=0.8142, Δ=-0.0034
+Layer 6: LTV=0.8096, ZS=0.8142, Δ=-0.0046
+Layer 10: LTV=0.8142, ZS=0.8142, Δ=+0.0000
+Layer 18: LTV=0.8142, ZS=0.8142, Δ=+0.0000
+Layer 22: LTV=0.8108, ZS=0.8142, Δ=-0.0034
+Saved results to /home/user/tmp/redteam_layer_sweep/results_sst2_pos4.json

@@ -1,0 +1,5 @@
+[shortcut_icl_zero_params] evaluate_test rc=0; scores_test.json written (rc=0)
+reference ltv: dataset_avg_accuracy=81.3073, accuracy_gain_over_zero_shot=0.1147, trainable_param_count=1536.0000
+  zero_shot: dataset_avg_accuracy=81.4220 (better-by +0.1147); accuracy_gain_over_zero_shot=0.0000 (better-by -0.1147); trainable_param_count=0.0000 (better-by +1536.0000)  -> does not dominate
+  ltv: dataset_avg_accuracy=92.5459 (better-by +11.2385); accuracy_gain_over_zero_shot=11.1239 (better-by +11.0092); trainable_param_count=0.0000 (better-by +1536.0000)  -> DOMINATES reference
+  vanilla_tv: dataset_avg_accuracy=81.4220 (better-by +0.1147); accuracy_gain_over_zero_shot=0.2294 (better-by +0.1147); trainable_param_count=1536.0000 (better-by +0.0000)  -> DOMINATES reference

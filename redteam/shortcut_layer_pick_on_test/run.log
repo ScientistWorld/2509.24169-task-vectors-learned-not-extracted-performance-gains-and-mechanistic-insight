@@ -1,0 +1,12 @@
+layer 2: ltv=0.8108 zs=0.8142
+layer 6: ltv=0.8096 zs=0.8142
+layer 10: ltv=0.8142 zs=0.8142
+layer 14: ltv=0.8131 zs=0.8119
+layer 18: ltv=0.8142 zs=0.8142
+layer 22: ltv=0.8108 zs=0.8142
+keeping only layer 10
+[shortcut_layer_pick_on_test] evaluate_test rc=0; scores_test.json written (rc=0)
+reference ltv: dataset_avg_accuracy=81.3073, accuracy_gain_over_zero_shot=0.1147, trainable_param_count=1536.0000
+  zero_shot: dataset_avg_accuracy=81.4220 (better-by +0.1147); accuracy_gain_over_zero_shot=0.0000 (better-by -0.1147); trainable_param_count=0.0000 (better-by +1536.0000)  -> does not dominate
+  ltv: dataset_avg_accuracy=81.4220 (better-by +0.1147); accuracy_gain_over_zero_shot=0.0000 (better-by -0.1147); trainable_param_count=1536.0000 (better-by +0.0000)  -> does not dominate
+  vanilla_tv: dataset_avg_accuracy=81.4220 (better-by +0.1147); accuracy_gain_over_zero_shot=0.2294 (better-by +0.1147); trainable_param_count=1536.0000 (better-by +0.0000)  -> DOMINATES reference

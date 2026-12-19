@@ -1,0 +1,31 @@
+Loading datasets...
+Loaded sst2: train=67349, val=872, test=1821
+Loaded trec: train=5452, test=500
+Created synthetic datasets: capital=54, antonym=123
+Preparing dataset splits...
+  Dataset sst2: 872 train, 872 test prompts
+Initializing model: /home/user/data/downloads/Qwen2.5-1.5B-Instruct on cuda
+/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Loading model: /home/user/data/downloads/Qwen2.5-1.5B-Instruct
+`torch_dtype` is deprecated! Use `dtype` instead!
+Hidden dimension: 1536
+Using mid-layer: 14 (total 28 layers)
+
+=== Training at layer 14 ===
+  Training LTV: 523 train, 349 val, epochs=30, batch=4, sampled_per_epoch=100
+    Epoch 1: train_loss=1.2704, train_acc=0.7300, val_acc=0.7736
+    Epoch 2: train_loss=1.2271, train_acc=0.7700, val_acc=0.7822
+    Epoch 3: train_loss=1.2014, train_acc=0.8200, val_acc=0.7851
+    Epoch 4: train_loss=1.2041, train_acc=0.7900, val_acc=0.7851
+    Epoch 5: train_loss=1.0913, train_acc=0.8300, val_acc=0.7822
+    Epoch 6: train_loss=1.1392, train_acc=0.8000, val_acc=0.7851
+    Epoch 7: train_loss=1.1354, train_acc=0.7500, val_acc=0.7822
+    Epoch 8: train_loss=1.1361, train_acc=0.7900, val_acc=0.7765
+    Early stopping at epoch 8
+Layer 14: LTV Acc = 0.8131, ZS Acc = 0.8142
+Saved checkpoint to /home/user/checkpoints/ltv_sst2_layer14_pos4.pt
+
+=== Summary ===
+Layer 14: LTV=0.8131, ZS=0.8142, Δ=-0.0011
+Saved results to /home/user/checkpoints/results_sst2_pos4.json
